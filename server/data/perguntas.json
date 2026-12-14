@@ -1,0 +1,1352 @@
+[
+  {
+    "id": 1,
+    "pergunta": "Qual é a capital da Austrália?",
+    "resposta": "Camberra",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Foi construída de raiz no início do século XX para acabar com a rivalidade entre as duas maiores cidades do país.",
+    "pista2": "Não é Sydney nem Melbourne; o nome começa por «C»."
+  },
+  {
+    "id": 2,
+    "pergunta": "Qual é a capital do Canadá?",
+    "resposta": "Ottawa",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na província do Ontário, junto à fronteira com o Quebeque.",
+    "pista2": "Não é Toronto nem Montreal; o nome começa por «O»."
+  },
+  {
+    "id": 3,
+    "pergunta": "Qual é o único continente que está nos quatro hemisférios (norte, sul, este e oeste)?",
+    "resposta": "África",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Tanto a linha do Equador como o meridiano de Greenwich o atravessam.",
+    "pista2": "É o continente do Egito, do Quénia e de Angola."
+  },
+  {
+    "id": 4,
+    "pergunta": "Qual é o maior rio que nasce e desagua inteiramente em Portugal?",
+    "resposta": "Mondego",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Nasce na Serra da Estrela.",
+    "pista2": "Passa por Coimbra e desagua na Figueira da Foz."
+  },
+  {
+    "id": 5,
+    "pergunta": "Qual é o país mais pequeno do mundo?",
+    "resposta": "Vaticano",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica dentro de uma capital europeia.",
+    "pista2": "É a sede da Igreja Católica e a residência do Papa."
+  },
+  {
+    "id": 6,
+    "pergunta": "Qual é o maior órgão do corpo humano?",
+    "resposta": "A pele",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Não é um órgão interno.",
+    "pista2": "Cobre o corpo todo e protege-nos do exterior."
+  },
+  {
+    "id": 7,
+    "pergunta": "Qual é o planeta mais próximo do Sol?",
+    "resposta": "Mercúrio",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É também o planeta mais pequeno do Sistema Solar.",
+    "pista2": "Tem o nome do deus romano mensageiro, o mesmo nome de um metal líquido."
+  },
+  {
+    "id": 8,
+    "pergunta": "Qual é o símbolo químico do ouro?",
+    "resposta": "Au",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "São duas letras e nenhuma delas é «O».",
+    "pista2": "Vem do nome latino do metal, «aurum»."
+  },
+  {
+    "id": 9,
+    "pergunta": "Quantos ossos tem um corpo humano adulto?",
+    "resposta": "206",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Um bebé nasce com cerca de 300, mas muitos fundem-se com a idade.",
+    "pista2": "É um número entre 200 e 210."
+  },
+  {
+    "id": 10,
+    "pergunta": "Qual é o animal terrestre mais rápido do mundo?",
+    "resposta": "Chita",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um felino africano com manchas pretas.",
+    "pista2": "Pode passar dos 100 km/h em curtas distâncias; também lhe chamam guepardo."
+  },
+  {
+    "id": 11,
+    "pergunta": "Em que país fica Machu Picchu?",
+    "resposta": "Peru",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Cordilheira dos Andes, na América do Sul.",
+    "pista2": "A capital do país é Lima e a cidade mais próxima é Cusco."
+  },
+  {
+    "id": 12,
+    "pergunta": "Quem pintou a Mona Lisa?",
+    "resposta": "Leonardo da Vinci",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "Foi um génio italiano do Renascimento, também inventor e cientista.",
+    "pista2": "O primeiro nome é igual ao do ator que faz de Jack em Titanic."
+  },
+  {
+    "id": 13,
+    "pergunta": "Em que ano Portugal ganhou o Euro?",
+    "resposta": "2016",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "A final foi em França, contra a seleção da casa.",
+    "pista2": "Foi no mesmo ano dos Jogos Olímpicos do Rio de Janeiro."
+  },
+  {
+    "id": 14,
+    "pergunta": "Qual é o oceano mais profundo do mundo?",
+    "resposta": "Oceano Pacífico",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É o maior oceano do mundo.",
+    "pista2": "É lá que fica a Fossa das Marianas."
+  },
+  {
+    "id": 15,
+    "pergunta": "Quantos minutos tem um dia inteiro?",
+    "resposta": "1440",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Pensa em quantas horas tem um dia e quantos minutos tem cada hora.",
+    "pista2": "É 24 × 60, um número entre 1400 e 1500."
+  },
+  {
+    "id": 16,
+    "pergunta": "Como se chama o leão vilão de O Rei Leão?",
+    "resposta": "Scar",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É o tio do Simba.",
+    "pista2": "O nome dele significa «cicatriz» em inglês, e tem uma no olho."
+  },
+  {
+    "id": 17,
+    "pergunta": "Que ator faz o papel de Jack no filme Titanic?",
+    "resposta": "Leonardo DiCaprio",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Ganhou finalmente o Óscar de Melhor Ator com The Revenant.",
+    "pista2": "Tem o mesmo primeiro nome que o pintor da Mona Lisa."
+  },
+  {
+    "id": 18,
+    "pergunta": "Qual é o nome do martelo do Thor nos filmes da Marvel?",
+    "resposta": "Mjölnir",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "O nome vem da mitologia nórdica.",
+    "pista2": "Começa por «M» e só quem for digno o consegue levantar."
+  },
+  {
+    "id": 19,
+    "pergunta": "Em Matrix, de que cor é o comprimido que o Neo toma para descobrir a verdade?",
+    "resposta": "Vermelho",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "O outro comprimido era azul.",
+    "pista2": "É a cor do sangue e do semáforo para parar."
+  },
+  {
+    "id": 20,
+    "pergunta": "Em que filme da Pixar um idoso faz a casa voar com milhares de balões?",
+    "resposta": "Up - Altamente! (Up)",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "O protagonista chama-se Carl Fredricksen e viaja com um escuteiro chamado Russell.",
+    "pista2": "O título original é uma palavra inglesa de duas letras que significa «para cima»."
+  },
+  {
+    "id": 21,
+    "pergunta": "Qual é o gás que as plantas absorvem do ar para fazer a fotossíntese?",
+    "resposta": "Dióxido de carbono (CO₂)",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É o gás que expiramos.",
+    "pista2": "Também é libertado quando se queima gasolina ou madeira; tem um átomo de C e dois de O."
+  },
+  {
+    "id": 22,
+    "pergunta": "Qual é o único metal que é líquido à temperatura ambiente?",
+    "resposta": "Mercúrio",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Era usado nos termómetros antigos.",
+    "pista2": "Tem o mesmo nome que o planeta mais próximo do Sol."
+  },
+  {
+    "id": 23,
+    "pergunta": "Quantos corações tem um polvo?",
+    "resposta": "3",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É mais do que um.",
+    "pista2": "Dois bombeiam sangue para as brânquias e outro para o resto do corpo."
+  },
+  {
+    "id": 24,
+    "pergunta": "Qual é o maior planeta do Sistema Solar?",
+    "resposta": "Júpiter",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um gigante gasoso com uma Grande Mancha Vermelha.",
+    "pista2": "Tem o nome do rei dos deuses romanos."
+  },
+  {
+    "id": 25,
+    "pergunta": "Qual é o tipo sanguíneo conhecido como dador universal?",
+    "resposta": "O negativo (O-)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É do grupo que não tem antigénios A nem B.",
+    "pista2": "A letra parece um zero e o fator Rh não está presente."
+  },
+  {
+    "id": 26,
+    "pergunta": "De que banda britânica era vocalista Freddie Mercury?",
+    "resposta": "Queen",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Tem êxitos como «Bohemian Rhapsody» e «We Will Rock You».",
+    "pista2": "O nome da banda significa «rainha» em inglês."
+  },
+  {
+    "id": 27,
+    "pergunta": "Quem canta o êxito Blinding Lights?",
+    "resposta": "The Weeknd",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É um cantor canadiano.",
+    "pista2": "O nome artístico parece «o fim de semana» em inglês, mas sem um «e»."
+  },
+  {
+    "id": 28,
+    "pergunta": "Quantas cordas tem uma guitarra clássica normal?",
+    "resposta": "6",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É o mesmo número que numa guitarra elétrica normal.",
+    "pista2": "É metade de uma dúzia."
+  },
+  {
+    "id": 29,
+    "pergunta": "De que país são os ABBA?",
+    "resposta": "Suécia",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Ganharam a Eurovisão de 1974 com «Waterloo».",
+    "pista2": "É um país escandinavo, com capital em Estocolmo."
+  },
+  {
+    "id": 30,
+    "pergunta": "Quem é o autor da música Grândola, Vila Morena?",
+    "resposta": "José Afonso (Zeca Afonso)",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "A canção foi uma das senhas da Revolução dos Cravos, passada na rádio.",
+    "pista2": "O cantautor nasceu em Aveiro e o nome artístico começa por «Z»."
+  },
+  {
+    "id": 31,
+    "pergunta": "Qual é a capital da Turquia?",
+    "resposta": "Ancara",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Não é Istambul, a maior cidade do país.",
+    "pista2": "Fica na Anatólia Central e o nome começa por «A»."
+  },
+  {
+    "id": 32,
+    "pergunta": "Qual é o planeta mais quente do Sistema Solar?",
+    "resposta": "Vénus",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Não é o mais próximo do Sol, mas tem uma atmosfera densa com um enorme efeito de estufa.",
+    "pista2": "É o segundo planeta a contar do Sol e tem o nome da deusa romana do amor."
+  },
+  {
+    "id": 33,
+    "pergunta": "Que realizador dirigiu A Origem (Inception) e Interstellar?",
+    "resposta": "Christopher Nolan",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Também realizou a trilogia O Cavaleiro das Trevas e Oppenheimer.",
+    "pista2": "É britânico e o apelido começa por «N»."
+  },
+  {
+    "id": 34,
+    "pergunta": "Qual é o elemento químico com o símbolo W?",
+    "resposta": "Tungsténio (ou volfrâmio)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Era usado nos filamentos das lâmpadas incandescentes.",
+    "pista2": "É o metal com o ponto de fusão mais alto; em Portugal é extraído nas minas da Panasqueira."
+  },
+  {
+    "id": 35,
+    "pergunta": "Quais são os dois países da América do Sul que não fazem fronteira com o Brasil?",
+    "resposta": "Chile e Equador",
+    "tema": "geografia",
+    "dificuldade": "dificil",
+    "pista1": "Um deles é muito comprido e estreito; o outro tem o nome de uma linha imaginária.",
+    "pista2": "Um tem capital em Santiago e o outro em Quito."
+  },
+  {
+    "id": 36,
+    "pergunta": "Qual foi o primeiro filme de língua não inglesa a ganhar o Óscar de Melhor Filme?",
+    "resposta": "Parasitas (Parasite)",
+    "tema": "cinema",
+    "dificuldade": "dificil",
+    "pista1": "É um filme sul-coreano.",
+    "pista2": "Foi realizado por Bong Joon-ho e ganhou o Óscar em 2020."
+  },
+  {
+    "id": 37,
+    "pergunta": "Em que ano caiu o Muro de Berlim?",
+    "resposta": "1989",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Foi no final da década de 80.",
+    "pista2": "Foi no mesmo ano dos protestos da Praça Tiananmen."
+  },
+  {
+    "id": 38,
+    "pergunta": "Qual é o osso mais pequeno do corpo humano?",
+    "resposta": "Estribo (no ouvido)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica num dos órgãos dos sentidos, dentro da cabeça.",
+    "pista2": "Tem o nome da peça onde se apoiam os pés quando se anda a cavalo."
+  },
+  {
+    "id": 39,
+    "pergunta": "Que banda lançou o álbum The Dark Side of the Moon?",
+    "resposta": "Pink Floyd",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É uma banda britânica de rock progressivo, também autora de The Wall.",
+    "pista2": "O nome da banda inclui a palavra inglesa para cor-de-rosa."
+  },
+  {
+    "id": 40,
+    "pergunta": "Qual é o único país do mundo cuja bandeira não é retangular nem quadrada?",
+    "resposta": "Nepal",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "A bandeira tem a forma de dois triângulos sobrepostos.",
+    "pista2": "É o país dos Himalaias cuja capital é Katmandu."
+  },
+  {
+    "id": 41,
+    "pergunta": "Em que temperatura é que Celsius e Fahrenheit marcam exatamente o mesmo valor?",
+    "resposta": "-40 graus",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É uma temperatura negativa, bem abaixo de zero.",
+    "pista2": "É um número entre -45 e -35."
+  },
+  {
+    "id": 42,
+    "pergunta": "Que atriz protagonizou Cisne Negro (Black Swan)?",
+    "resposta": "Natalie Portman",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Também fez de Padmé em Star Wars.",
+    "pista2": "Ganhou o Óscar por este papel; o apelido começa por «P»."
+  },
+  {
+    "id": 43,
+    "pergunta": "Como se chama o estreito que separa Espanha de Marrocos?",
+    "resposta": "Estreito de Gibraltar",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Liga o oceano Atlântico ao mar Mediterrâneo.",
+    "pista2": "Tem o nome do rochedo que é território britânico."
+  },
+  {
+    "id": 44,
+    "pergunta": "Quantas teclas tem um piano padrão?",
+    "resposta": "88",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É um número entre 80 e 90.",
+    "pista2": "Tem 52 teclas brancas e 36 pretas."
+  },
+  {
+    "id": 45,
+    "pergunta": "Qual é o nome da grande galáxia mais próxima da Via Láctea?",
+    "resposta": "Andrómeda",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Está a cerca de 2,5 milhões de anos-luz e vai colidir com a nossa daqui a milhares de milhões de anos.",
+    "pista2": "Tem o nome de uma princesa da mitologia grega salva por Perseu."
+  },
+  {
+    "id": 46,
+    "pergunta": "Na mitologia grega, quem é o deus do submundo?",
+    "resposta": "Hades",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É irmão de Zeus e de Poseidon.",
+    "pista2": "O equivalente romano é Plutão."
+  },
+  {
+    "id": 47,
+    "pergunta": "Qual é o gás mais abundante na atmosfera da Terra?",
+    "resposta": "Azoto (nitrogénio)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Representa cerca de 78% do ar.",
+    "pista2": "O símbolo químico é N."
+  },
+  {
+    "id": 48,
+    "pergunta": "Qual é a capital da Nova Zelândia?",
+    "resposta": "Wellington",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ilha do Norte, mas não é Auckland.",
+    "pista2": "Tem o nome do duque britânico que derrotou Napoleão em Waterloo."
+  },
+  {
+    "id": 49,
+    "pergunta": "Que país ganhou o primeiro Campeonato do Mundo de Futebol, em 1930?",
+    "resposta": "Uruguai",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "O país também foi o anfitrião do torneio.",
+    "pista2": "É um país sul-americano pequeno, com capital em Montevideu."
+  },
+  {
+    "id": 50,
+    "pergunta": "Qual é a especiaria mais cara do mundo por peso?",
+    "resposta": "Açafrão",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "Vem dos estigmas de uma flor, colhidos à mão.",
+    "pista2": "É a especiaria que dá a cor amarela à paelha."
+  },
+  {
+    "id": 51,
+    "pergunta": "Quem escreveu o livro 1984?",
+    "resposta": "George Orwell",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Também escreveu O Triunfo dos Porcos.",
+    "pista2": "É o pseudónimo de Eric Arthur Blair; o apelido começa por «O»."
+  },
+  {
+    "id": 52,
+    "pergunta": "Em informática, o que significam as letras HTTP?",
+    "resposta": "Hypertext Transfer Protocol",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Tem a ver com a forma como o navegador pede páginas aos servidores.",
+    "pista2": "As palavras em inglês são, por ordem: hipertexto, transferência e protocolo."
+  },
+  {
+    "id": 53,
+    "pergunta": "Quem pintou o quadro Guernica?",
+    "resposta": "Pablo Picasso",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Retrata o bombardeamento de uma vila basca em 1937.",
+    "pista2": "É um pintor espanhol, um dos fundadores do cubismo."
+  },
+  {
+    "id": 54,
+    "pergunta": "Qual é o ponto mais alto de Portugal continental?",
+    "resposta": "Torre (Serra da Estrela)",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Tem cerca de 1993 metros de altitude e fica na maior serra do continente.",
+    "pista2": "O nome é o de uma construção alta, como as de um castelo."
+  },
+  {
+    "id": 55,
+    "pergunta": "Em que desporto se usam os termos birdie e eagle?",
+    "resposta": "Golfe",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Os termos indicam acabar um buraco com menos pancadas do que o par.",
+    "pista2": "Joga-se com tacos e uma bola branca pequena, num campo com 18 buracos."
+  },
+  {
+    "id": 56,
+    "pergunta": "Como se chama o criador japonês de Super Mario e The Legend of Zelda?",
+    "resposta": "Shigeru Miyamoto",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "Trabalha na Nintendo desde os anos 70.",
+    "pista2": "O nome próprio começa por «S» e o apelido por «M»."
+  },
+  {
+    "id": 57,
+    "pergunta": "Qual é o nome do hotel em The Shining?",
+    "resposta": "Hotel Overlook",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Fica nas montanhas do Colorado e o quarto 237 é famoso no filme.",
+    "pista2": "O nome em inglês significa «miradouro» ou «ignorar»."
+  },
+  {
+    "id": 58,
+    "pergunta": "De que artista é o álbum Thriller, lançado em 1982?",
+    "resposta": "Michael Jackson",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É conhecido como o «Rei da Pop».",
+    "pista2": "Ficou famoso pelo passo de dança moonwalk."
+  },
+  {
+    "id": 59,
+    "pergunta": "Quem foi a primeira mulher a ganhar um Prémio Nobel?",
+    "resposta": "Marie Curie",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Ganhou dois Nobel, um de Física e outro de Química.",
+    "pista2": "Nasceu na Polónia e descobriu o polónio e o rádio."
+  },
+  {
+    "id": 60,
+    "pergunta": "Como se chamava a missão espacial que levou os primeiros astronautas à Lua em 1969?",
+    "resposta": "Apollo 11",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Nela seguiam Neil Armstrong, Buzz Aldrin e Michael Collins.",
+    "pista2": "O nome é o de um deus grego seguido de um número entre 10 e 12."
+  },
+  {
+    "id": 61,
+    "pergunta": "Qual é a capital de Marrocos?",
+    "resposta": "Rabat",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Não é Casablanca nem Marraquexe.",
+    "pista2": "Fica na costa atlântica, junto a Salé, e o nome começa por «R»."
+  },
+  {
+    "id": 62,
+    "pergunta": "Qual é o único planeta do Sistema Solar com densidade média menor que a da água?",
+    "resposta": "Saturno",
+    "tema": "ciência",
+    "dificuldade": "dificil",
+    "pista1": "É um gigante gasoso.",
+    "pista2": "É famoso pelos seus anéis."
+  },
+  {
+    "id": 63,
+    "pergunta": "Qual é o rio mais comprido da Europa?",
+    "resposta": "Volga",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Corre inteiramente na Rússia.",
+    "pista2": "Desagua no mar Cáspio."
+  },
+  {
+    "id": 64,
+    "pergunta": "Quem escreveu Crime e Castigo?",
+    "resposta": "Fiódor Dostoiévski",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor russo do século XIX.",
+    "pista2": "Também escreveu Os Irmãos Karamázov."
+  },
+  {
+    "id": 65,
+    "pergunta": "Na mitologia nórdica, como se chama a árvore gigante que liga os nove mundos?",
+    "resposta": "Yggdrasil",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um freixo gigante.",
+    "pista2": "O nome começa por «Y»."
+  },
+  {
+    "id": 66,
+    "pergunta": "Qual foi o primeiro filme de animação nomeado para o Óscar de Melhor Filme?",
+    "resposta": "A Bela e o Monstro (Beauty and the Beast)",
+    "tema": "cinema",
+    "dificuldade": "dificil",
+    "pista1": "É um filme da Disney de 1991.",
+    "pista2": "A protagonista, Belle, apaixona-se por um príncipe amaldiçoado."
+  },
+  {
+    "id": 67,
+    "pergunta": "Qual era o nome de nascimento de Freddie Mercury?",
+    "resposta": "Farrokh Bulsara",
+    "tema": "música",
+    "dificuldade": "dificil",
+    "pista1": "Nasceu em Zanzibar, numa família parsi.",
+    "pista2": "O nome próprio começa por «F» e o apelido por «B»."
+  },
+  {
+    "id": 68,
+    "pergunta": "Quem pintou O Grito?",
+    "resposta": "Edvard Munch",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor norueguês expressionista.",
+    "pista2": "O apelido começa por «M»."
+  },
+  {
+    "id": 69,
+    "pergunta": "Qual é a unidade de medida da resistência elétrica?",
+    "resposta": "Ohm",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "O símbolo é a letra grega ómega (Ω).",
+    "pista2": "Tem o nome do físico alemão Georg Simon, autor da lei V = R × I."
+  },
+  {
+    "id": 70,
+    "pergunta": "Quem criou a World Wide Web (WWW)?",
+    "resposta": "Tim Berners-Lee",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Era um cientista britânico a trabalhar no CERN.",
+    "pista2": "O apelido é composto e começa por «B»."
+  },
+  {
+    "id": 71,
+    "pergunta": "Em que ano se realizou a conferência de Zamora, em que Afonso VII reconheceu a Afonso Henriques o título de rei?",
+    "resposta": "1143",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Foi no século XII.",
+    "pista2": "É um ano entre 1140 e 1145."
+  },
+  {
+    "id": 72,
+    "pergunta": "Em que ano começou a Primeira Guerra Mundial?",
+    "resposta": "1914",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Começou depois do assassinato do arquiduque Francisco Fernando em Sarajevo.",
+    "pista2": "Foi um ano entre 1910 e 1915."
+  },
+  {
+    "id": 73,
+    "pergunta": "De que planta é feita a tequila?",
+    "resposta": "Agave (agave azul)",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma planta suculenta do México.",
+    "pista2": "O nome começa por «A» e o mezcal também é feito dela."
+  },
+  {
+    "id": 74,
+    "pergunta": "Em que ano foi lançada a primeira PlayStation no Japão?",
+    "resposta": "1994",
+    "tema": "videojogos",
+    "dificuldade": "dificil",
+    "pista1": "Foi a meio dos anos 90.",
+    "pista2": "Foi no mesmo ano em que o Brasil ganhou o Mundial nos EUA."
+  },
+  {
+    "id": 75,
+    "pergunta": "Quantos jogadores de cada equipa jogam em campo ao mesmo tempo no râguebi tradicional (rugby union)?",
+    "resposta": "15",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "São mais do que no futebol.",
+    "pista2": "São mais quatro do que no futebol."
+  },
+  {
+    "id": 76,
+    "pergunta": "Qual é a capital do Cazaquistão?",
+    "resposta": "Astana",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Já teve vários nomes, incluindo Nur-Sultan.",
+    "pista2": "Não é Almaty, a maior cidade do país; o nome começa por «A»."
+  },
+  {
+    "id": 77,
+    "pergunta": "Qual é o osso mais comprido do corpo humano?",
+    "resposta": "Fémur",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na perna.",
+    "pista2": "É o osso da coxa."
+  },
+  {
+    "id": 78,
+    "pergunta": "Quem realizou o filme Pulp Fiction?",
+    "resposta": "Quentin Tarantino",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Também realizou Kill Bill e Django Libertado.",
+    "pista2": "O apelido começa por «T» e acaba em «ino»."
+  },
+  {
+    "id": 79,
+    "pergunta": "Qual é o elemento químico mais abundante no universo?",
+    "resposta": "Hidrogénio",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É o primeiro elemento da tabela periódica.",
+    "pista2": "O símbolo químico é H."
+  },
+  {
+    "id": 80,
+    "pergunta": "Em que cidade fica a Sagrada Família?",
+    "resposta": "Barcelona",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "Foi projetada por Antoni Gaudí.",
+    "pista2": "É a capital da Catalunha."
+  },
+  {
+    "id": 81,
+    "pergunta": "Quem compôs As Quatro Estações?",
+    "resposta": "Antonio Vivaldi",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Era um compositor barroco italiano, de Veneza.",
+    "pista2": "Era padre e chamavam-lhe «o padre ruivo»; o apelido começa por «V»."
+  },
+  {
+    "id": 82,
+    "pergunta": "Qual é o lago mais profundo do mundo?",
+    "resposta": "Lago Baikal",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Sibéria, na Rússia.",
+    "pista2": "O nome começa por «B»."
+  },
+  {
+    "id": 83,
+    "pergunta": "Em que planeta fica o Monte Olimpo, a maior montanha conhecida do Sistema Solar?",
+    "resposta": "Marte",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É o quarto planeta a contar do Sol.",
+    "pista2": "É conhecido como o planeta vermelho."
+  },
+  {
+    "id": 84,
+    "pergunta": "Quem escreveu Os Lusíadas?",
+    "resposta": "Luís Vaz de Camões",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "Viveu no século XVI e perdeu um olho.",
+    "pista2": "O dia da sua morte, 10 de junho, é feriado nacional."
+  },
+  {
+    "id": 85,
+    "pergunta": "Em que ano chegou Vasco da Gama à Índia?",
+    "resposta": "1498",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Foi no final do século XV.",
+    "pista2": "Foi seis anos depois de Colombo chegar à América."
+  },
+  {
+    "id": 86,
+    "pergunta": "Qual é, aproximadamente, a velocidade da luz em quilómetros por segundo?",
+    "resposta": "Cerca de 300 000 km/s",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "A luz dá cerca de 7,5 voltas à Terra num segundo.",
+    "pista2": "É um número na casa das centenas de milhares, começado por 3."
+  },
+  {
+    "id": 87,
+    "pergunta": "Que artista lançou o álbum Back to Black?",
+    "resposta": "Amy Winehouse",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É uma cantora britânica que lançou «Rehab».",
+    "pista2": "Morreu em 2011, aos 27 anos; o apelido começa por «W»."
+  },
+  {
+    "id": 88,
+    "pergunta": "Qual é a moeda oficial do Japão?",
+    "resposta": "Iene",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "O símbolo é ¥.",
+    "pista2": "Começa por «I» e tem quatro letras."
+  },
+  {
+    "id": 89,
+    "pergunta": "Em que cidade se realizaram os primeiros Jogos Olímpicos da era moderna?",
+    "resposta": "Atenas",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Foi em 1896.",
+    "pista2": "É a capital da Grécia."
+  },
+  {
+    "id": 90,
+    "pergunta": "Que filme ganhou o primeiro Óscar de Melhor Filme de Animação?",
+    "resposta": "Shrek",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Foi em 2002 e o filme é da DreamWorks.",
+    "pista2": "O protagonista é um ogre verde."
+  },
+  {
+    "id": 91,
+    "pergunta": "Qual é a capital do Vietname?",
+    "resposta": "Hanói",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Não é a Cidade de Ho Chi Minh, a maior do país.",
+    "pista2": "Fica no norte do país e o nome começa por «H»."
+  },
+  {
+    "id": 92,
+    "pergunta": "Quantos cromossomas tem uma célula humana normal?",
+    "resposta": "46",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um número entre 40 e 50.",
+    "pista2": "São 23 pares."
+  },
+  {
+    "id": 93,
+    "pergunta": "Quem realizou O Padrinho?",
+    "resposta": "Francis Ford Coppola",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Também realizou Apocalypse Now.",
+    "pista2": "A filha, Sofia, também é realizadora; o apelido começa por «C»."
+  },
+  {
+    "id": 94,
+    "pergunta": "Qual é a montanha mais alta de África?",
+    "resposta": "Kilimanjaro",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Tanzânia.",
+    "pista2": "É um vulcão com o cume coberto de neve e o nome começa por «K»."
+  },
+  {
+    "id": 95,
+    "pergunta": "Que cientista formulou as três leis do movimento?",
+    "resposta": "Isaac Newton",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Era um cientista inglês do século XVII.",
+    "pista2": "Diz a lenda que uma maçã lhe caiu na cabeça."
+  },
+  {
+    "id": 96,
+    "pergunta": "Qual é o maior deserto quente do mundo?",
+    "resposta": "Saara",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica no norte de África.",
+    "pista2": "Atravessa países como Marrocos, Argélia, Líbia e Egito; o nome começa por «S»."
+  },
+  {
+    "id": 97,
+    "pergunta": "Quem escreveu Cem Anos de Solidão?",
+    "resposta": "Gabriel García Márquez",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor colombiano, Nobel da Literatura em 1982.",
+    "pista2": "Era conhecido pela alcunha «Gabo»."
+  },
+  {
+    "id": 98,
+    "pergunta": "Qual é o nome verdadeiro da Lady Gaga?",
+    "resposta": "Stefani Germanotta",
+    "tema": "música",
+    "dificuldade": "dificil",
+    "pista1": "É norte-americana, de origem italiana.",
+    "pista2": "O nome próprio começa por «S» e o apelido por «G»."
+  },
+  {
+    "id": 99,
+    "pergunta": "Em que ano foi o 25 de Abril?",
+    "resposta": "1974",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Foi a meio dos anos 70.",
+    "pista2": "Foi 64 anos depois da implantação da República, em 1910."
+  },
+  {
+    "id": 100,
+    "pergunta": "Qual é a unidade de medida da potência?",
+    "resposta": "Watt",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem o nome de um engenheiro escocês ligado à máquina a vapor.",
+    "pista2": "É a unidade que aparece nas lâmpadas e começa por «W»."
+  },
+  {
+    "id": 101,
+    "pergunta": "Qual é a capital da Islândia?",
+    "resposta": "Reiquiavique",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É a capital de um país soberano mais a norte do mundo.",
+    "pista2": "O nome começa por «R»."
+  },
+  {
+    "id": 102,
+    "pergunta": "Que vitamina o corpo produz quando apanha sol?",
+    "resposta": "Vitamina D",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É importante para os ossos absorverem o cálcio.",
+    "pista2": "É a letra que vem depois do C."
+  },
+  {
+    "id": 103,
+    "pergunta": "Como se chama a nave pilotada por Han Solo em Star Wars?",
+    "resposta": "Millennium Falcon",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "Fez a corrida de Kessel em menos de 12 parsecs.",
+    "pista2": "O nome inclui, em inglês, uma ave de rapina."
+  },
+  {
+    "id": 104,
+    "pergunta": "Qual é o país mais populoso da América do Sul?",
+    "resposta": "Brasil",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Tem mais de 200 milhões de habitantes.",
+    "pista2": "Lá fala-se português."
+  },
+  {
+    "id": 105,
+    "pergunta": "Que futebolista português ganhou a Bola de Ouro em 2000?",
+    "resposta": "Luís Figo",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Jogou no Barcelona e mudou-se para o Real Madrid.",
+    "pista2": "O apelido é o nome de um fruto."
+  },
+  {
+    "id": 106,
+    "pergunta": "Qual é a capital da Suíça?",
+    "resposta": "Berna",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Não é Zurique nem Genebra.",
+    "pista2": "O nome começa por «B»."
+  },
+  {
+    "id": 107,
+    "pergunta": "Que órgão produz a insulina?",
+    "resposta": "Pâncreas",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no abdómen, atrás do estômago.",
+    "pista2": "Também produz sucos digestivos e o nome começa por «P»."
+  },
+  {
+    "id": 108,
+    "pergunta": "Quem realizou Jurassic Park?",
+    "resposta": "Steven Spielberg",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Também realizou E.T. e Tubarão.",
+    "pista2": "O apelido começa por «S»."
+  },
+  {
+    "id": 109,
+    "pergunta": "Qual é o maior país do mundo em área?",
+    "resposta": "Rússia",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Estende-se por dois continentes.",
+    "pista2": "A capital é Moscovo."
+  },
+  {
+    "id": 110,
+    "pergunta": "Qual é o símbolo químico do sódio?",
+    "resposta": "Na",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "O símbolo não vem do nome em português do elemento.",
+    "pista2": "Vem do latim «natrium»; o elemento está no sal de cozinha."
+  },
+  {
+    "id": 111,
+    "pergunta": "Quem escreveu Dom Quixote?",
+    "resposta": "Miguel de Cervantes",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor espanhol dos séculos XVI e XVII.",
+    "pista2": "O apelido começa por «C»."
+  },
+  {
+    "id": 112,
+    "pergunta": "Quem pintou A Noite Estrelada?",
+    "resposta": "Vincent van Gogh",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Era um pintor holandês pós-impressionista.",
+    "pista2": "Diz-se que cortou parte de uma orelha."
+  },
+  {
+    "id": 113,
+    "pergunta": "Em que ano terminou a Segunda Guerra Mundial?",
+    "resposta": "1945",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi a meio dos anos 40.",
+    "pista2": "Foi o ano das bombas atómicas de Hiroxima e Nagasáqui."
+  },
+  {
+    "id": 114,
+    "pergunta": "Como se chama o vocalista dos U2?",
+    "resposta": "Bono",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É irlandês e usa quase sempre óculos escuros.",
+    "pista2": "O nome artístico tem quatro letras e começa por «B»."
+  },
+  {
+    "id": 115,
+    "pergunta": "Em que país fica a cidade antiga de Petra?",
+    "resposta": "Jordânia",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no Médio Oriente.",
+    "pista2": "A capital é Amã."
+  },
+  {
+    "id": 116,
+    "pergunta": "Quantos planetas tem o Sistema Solar?",
+    "resposta": "8",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Plutão deixou de contar em 2006.",
+    "pista2": "São tantos como as patas de uma aranha."
+  },
+  {
+    "id": 117,
+    "pergunta": "Que clube venceu a primeira edição da Taça dos Clubes Campeões Europeus, em 1956?",
+    "resposta": "Real Madrid",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um clube espanhol.",
+    "pista2": "Venceu as cinco primeiras edições seguidas."
+  },
+  {
+    "id": 118,
+    "pergunta": "Qual é a língua oficial da China, também conhecida como putonghua?",
+    "resposta": "Mandarim",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É a língua com mais falantes nativos do mundo.",
+    "pista2": "É também o nome dado aos altos funcionários da China imperial."
+  },
+  {
+    "id": 119,
+    "pergunta": "Em que filme o Arnold Schwarzenegger diz \"Hasta la vista, baby\"?",
+    "resposta": "Exterminador Implacável 2",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É uma sequela de 1991 realizada por James Cameron.",
+    "pista2": "O título original em inglês é «Terminator», seguido de «Judgment Day»."
+  },
+  {
+    "id": 120,
+    "pergunta": "Que camada da atmosfera protege a Terra da maior parte dos raios ultravioleta?",
+    "resposta": "Camada de ozono",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na estratosfera.",
+    "pista2": "É formada por moléculas com três átomos de oxigénio (O₃)."
+  },
+  {
+    "id": 121,
+    "pergunta": "Qual é a capital da Noruega?",
+    "resposta": "Oslo",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica no fundo de um fiorde.",
+    "pista2": "Tem quatro letras e começa por «O»."
+  },
+  {
+    "id": 122,
+    "pergunta": "Quantos dentes tem um adulto com a dentição completa?",
+    "resposta": "32",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Inclui os quatro dentes do siso.",
+    "pista2": "São 16 em cima e 16 em baixo."
+  },
+  {
+    "id": 123,
+    "pergunta": "Quem realizou o filme Avatar?",
+    "resposta": "James Cameron",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Também realizou Titanic.",
+    "pista2": "O apelido começa por «C»."
+  },
+  {
+    "id": 124,
+    "pergunta": "Que cidade é conhecida como a \"Cidade Eterna\"?",
+    "resposta": "Roma",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma capital europeia.",
+    "pista2": "Diz-se que «todos os caminhos vão dar» a esta cidade."
+  },
+  {
+    "id": 125,
+    "pergunta": "Qual é o símbolo químico do ferro?",
+    "resposta": "Fe",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "São duas letras; é o elemento usado para fazer aço.",
+    "pista2": "Vem do latim «ferrum»."
+  },
+  {
+    "id": 126,
+    "pergunta": "Quem escreveu Romeu e Julieta?",
+    "resposta": "William Shakespeare",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um dramaturgo inglês dos séculos XVI e XVII.",
+    "pista2": "Também escreveu Hamlet e Macbeth."
+  },
+  {
+    "id": 127,
+    "pergunta": "Quem esculpiu a estátua de David, em Florença?",
+    "resposta": "Miguel Ângelo",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um artista italiano do Renascimento.",
+    "pista2": "Também pintou o teto da Capela Sistina."
+  },
+  {
+    "id": 128,
+    "pergunta": "Em que ano Cristóvão Colombo chegou à América?",
+    "resposta": "1492",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi no final do século XV.",
+    "pista2": "Foi seis anos antes de Vasco da Gama chegar à Índia."
+  },
+  {
+    "id": 129,
+    "pergunta": "Que cantor é conhecido como o \"Rei do Rock\"?",
+    "resposta": "Elvis Presley",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Era norte-americano e vivia em Graceland.",
+    "pista2": "Cantou «Jailhouse Rock» e «Hound Dog»."
+  },
+  {
+    "id": 130,
+    "pergunta": "Em que país fica o templo de Angkor Wat?",
+    "resposta": "Camboja",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no Sudeste Asiático.",
+    "pista2": "A capital é Phnom Penh."
+  },
+  {
+    "id": 131,
+    "pergunta": "Qual é a estrela mais próxima da Terra?",
+    "resposta": "O Sol",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Está tão perto que a vemos de dia.",
+    "pista2": "A luz dela demora cerca de 8 minutos a chegar até nós."
+  },
+  {
+    "id": 132,
+    "pergunta": "Em que desporto se disputa a Volta a França (Tour de France)?",
+    "resposta": "Ciclismo",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Quem lidera a prova veste a camisola amarela.",
+    "pista2": "Faz-se de bicicleta."
+  },
+  {
+    "id": 133,
+    "pergunta": "Qual é o maior animal do mundo?",
+    "resposta": "Baleia-azul",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Vive no oceano.",
+    "pista2": "Pode passar dos 30 metros de comprimento e é um cetáceo."
+  },
+  {
+    "id": 134,
+    "pergunta": "Em que filme da Disney aparece a canção Let It Go?",
+    "resposta": "Frozen",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "A canção é cantada pela Elsa.",
+    "pista2": "Em Portugal, o título tem o subtítulo «O Reino do Gelo»."
+  },
+  {
+    "id": 135,
+    "pergunta": "Que partícula do átomo tem carga negativa?",
+    "resposta": "Eletrão",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Gira à volta do núcleo.",
+    "pista2": "O nome começa por «E»."
+  },
+  {
+    "id": 136,
+    "pergunta": "Qual é a capital da Hungria?",
+    "resposta": "Budapeste",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "É atravessada pelo rio Danúbio.",
+    "pista2": "Resultou da união de duas cidades, Buda e Peste."
+  },
+  {
+    "id": 137,
+    "pergunta": "Quantas cavidades tem o coração humano?",
+    "resposta": "4",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "São mais de três.",
+    "pista2": "Duas aurículas e dois ventrículos."
+  },
+  {
+    "id": 138,
+    "pergunta": "Quem realizou o filme Psico (Psycho)?",
+    "resposta": "Alfred Hitchcock",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É britânico e chamavam-lhe o «Mestre do Suspense».",
+    "pista2": "Também realizou Os Pássaros."
+  },
+  {
+    "id": 139,
+    "pergunta": "Qual é a montanha mais alta do mundo?",
+    "resposta": "Evereste",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica nos Himalaias.",
+    "pista2": "Fica na fronteira entre o Nepal e a China (Tibete)."
+  },
+  {
+    "id": 140,
+    "pergunta": "Qual é o símbolo químico da prata?",
+    "resposta": "Ag",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "O símbolo vem do latim.",
+    "pista2": "O nome latino é «argentum», que deu nome à Argentina."
+  },
+  {
+    "id": 141,
+    "pergunta": "Quem escreveu O Principezinho?",
+    "resposta": "Antoine de Saint-Exupéry",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Era um escritor e aviador francês.",
+    "pista2": "O apelido é composto e começa por «S»."
+  },
+  {
+    "id": 142,
+    "pergunta": "Quem pintou A Persistência da Memória, o quadro dos relógios derretidos?",
+    "resposta": "Salvador Dalí",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor surrealista espanhol.",
+    "pista2": "Ficou famoso pelo bigode retorcido."
+  },
+  {
+    "id": 143,
+    "pergunta": "Em que ano foi implantada a República em Portugal?",
+    "resposta": "1910",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Foi no início do século XX.",
+    "pista2": "Foi a 5 de outubro, dois anos depois do Regicídio de 1908."
+  },
+  {
+    "id": 144,
+    "pergunta": "Que banda cantou Hey Jude?",
+    "resposta": "The Beatles",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É uma banda de Liverpool.",
+    "pista2": "Paul McCartney e John Lennon eram membros."
+  },
+  {
+    "id": 145,
+    "pergunta": "Em que país fica o Taj Mahal?",
+    "resposta": "Índia",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na cidade de Agra.",
+    "pista2": "É o país mais populoso do mundo e a capital é Nova Deli."
+  },
+  {
+    "id": 146,
+    "pergunta": "Quanto tempo demora, aproximadamente, a luz do Sol a chegar à Terra?",
+    "resposta": "Cerca de 8 minutos",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É mais do que um minuto, mas menos do que um quarto de hora.",
+    "pista2": "São tantos minutos como os planetas do Sistema Solar."
+  },
+  {
+    "id": 147,
+    "pergunta": "Quantos jogadores de cada equipa estão em campo no basquetebol?",
+    "resposta": "5",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "São menos do que no futebol.",
+    "pista2": "Contando as duas equipas, estão 10 em campo."
+  },
+  {
+    "id": 148,
+    "pergunta": "Qual é o único mamífero capaz de voar?",
+    "resposta": "Morcego",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um animal noturno.",
+    "pista2": "Usa ecolocalização e dorme de cabeça para baixo."
+  },
+  {
+    "id": 149,
+    "pergunta": "Em que filme da Pixar um rato cozinha num restaurante em Paris?",
+    "resposta": "Ratatui (Ratatouille)",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "O rato chama-se Remy.",
+    "pista2": "O título é o nome de um prato francês de legumes."
+  },
+  {
+    "id": 150,
+    "pergunta": "Quem patenteou o telefone em 1876?",
+    "resposta": "Alexander Graham Bell",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Era um inventor nascido na Escócia.",
+    "pista2": "O apelido significa «sino» em inglês."
+  }
+]
