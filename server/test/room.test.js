@@ -1,0 +1,370 @@
+import { afterEach, beforeEach, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { GameError, PHASES } from '../src/game/Room.js';
+import { fakeTime, makeBank, makeRoom, sequenceRng, startAndSkipDraw } from './helpers.js';
+
+let time;
+beforeEach(() => {
+  time = fakeTime();
+});
+afterEach(() => time.restore());
+
+/** Any connected player who is not the presenter. */
+const nonPresenters = (room) => room.connectedPlayers().map((p) => p.id).filter((id) => id !== room.presenterId);
+
+describe('players and lobby', () => {
+  test('the first player is the host and names must be unique', () => {
+    const room = makeRoom({ players: ['Ana'], time });
+    assert.equal(room.hostId, 'ana');
+    assert.throws(() => room.addPlayer({ id: 'other', name: 'ana' }), { code: 'NAME_TAKEN' });
+    assert.throws(() => room.addPlayer({ id: 'x', name: '   ' }), { code: 'NAME_REQUIRED' });
+  });
+
+  test('the match only starts with at least 2 ready players, and only by the host', () => {
+    const room = makeRoom({ players: ['Ana'], time });
+    room.addPlayer({ id: 'bruno', name: 'Bruno' });
+    assert.equal(room.canStart(), false);
+    assert.throws(() => room.startMatch('ana'), { code: 'NOT_ENOUGH_PLAYERS' });
+    room.setReady('bruno', true);
+    assert.equal(room.canStart(), true);
+    assert.throws(() => room.startMatch('bruno'), { code: 'NOT_HOST' });
+    room.startMatch('ana');
+    assert.equal(room.phase, PHASES.DRAW);
+  });
+
+  test('a player who reconnects (same id, or same name) keeps their score', () => {
+    const room = makeRoom({ time });
+    room.players.get('bruno').score = 2;
+    room.disconnect('bruno');
+    assert.equal(room.players.get('bruno').connected, false);
+    room.addPlayer({ id: 'bruno', name: 'Bruno' });
+    assert.equal(room.players.get('bruno').connected, true);
+
+    room.disconnect('bruno');
+    const back = room.addPlayer({ id: 'new-device-id', name: 'bruno' });
+    assert.equal(back.id, 'bruno');
+    assert.equal(back.score, 2);
+  });
+
+  test('the host role moves to another player when the host disconnects', () => {
+    const room = makeRoom({ time });
+    room.disconnect('ana');
+    assert.equal(room.hostId, 'bruno');
+  });
+});
+
+describe('presenter draw', () => {
+  test('the presenter is drawn at random among connected players, and can repeat', () => {
+    const room = makeRoom({ rng: () => 0, time });
+    room.disconnect('ana');
+    startAndSkipDraw(room, time);
+    assert.equal(room.presenterId, 'bruno', 'disconnected players are not drawn');
+    assert.equal(room.phase, PHASES.QUESTION);
+  });
+
+  test('every round draws again, so the same person may present twice in a row', () => {
+    const room = makeRoom({ rng: () => 0, time });
+    startAndSkipDraw(room, time);
+    const first = room.presenterId;
+    room.closeQuestion(first);
+    time.advance(room.config.roundEndMs);
+    time.advance(room.config.drawMs);
+    assert.equal(room.round, 2);
+    assert.equal(room.presenterId, first);
+  });
+
+  test('the draw phase lasts drawMs before the question appears', () => {
+    const room = makeRoom({ time });
+    room.startMatch('ana');
+    time.advance(room.config.drawMs - 1);
+    assert.equal(room.phase, PHASES.DRAW);
+    time.advance(1);
+    assert.equal(room.phase, PHASES.QUESTION);
+  });
+});
+
+describe('buzzing', () => {
+  test('nobody can buzz before the presenter opens, and the presenter cannot buzz', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    assert.equal(room.buzz(p1), false);
+    room.openBuzz(room.presenterId);
+    assert.equal(room.buzz(room.presenterId), false);
+  });
+
+  test('the first buzz wins and locks everyone else', () => {
+    const room = makeRoom({ players: ['Ana', 'Bruno', 'Carla', 'Duarte'], time });
+    startAndSkipDraw(room, time);
+    const [p1, p2, p3] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    assert.equal(room.buzz(p2), true);
+    assert.equal(room.buzz(p1), false);
+    assert.equal(room.buzz(p3), false);
+    assert.equal(room.question.buzzedBy, p2);
+    assert.equal(room.viewFor(p1).question.buzzedByName, room.players.get(p2).name);
+  });
+
+  test('only the presenter can open buzzing or judge', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    assert.throws(() => room.openBuzz(p1), { code: 'NOT_PRESENTER' });
+    room.openBuzz(room.presenterId);
+    room.buzz(p1);
+    assert.throws(() => room.judge(p1, true), { code: 'NOT_PRESENTER' });
+  });
+});
+
+describe('answers and scoring', () => {
+  test('a correct answer gives +1, ends the round and the next round starts with a new draw', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    room.buzz(p1);
+    room.judge(room.presenterId, true);
+    assert.equal(room.players.get(p1).score, 1);
+    assert.equal(room.phase, PHASES.ROUND_END);
+    assert.equal(room.lastResult.winnerId, p1);
+    assert.equal(room.ranking()[0].id, p1);
+
+    const draws = room.drawCount;
+    time.advance(room.config.roundEndMs);
+    assert.equal(room.round, 2);
+    assert.equal(room.phase, PHASES.DRAW);
+    assert.equal(room.drawCount, draws + 1);
+  });
+
+  test('a wrong answer reopens buzzing and gives no points', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1, p2] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    room.buzz(p1);
+    room.judge(room.presenterId, false);
+    assert.equal(room.players.get(p1).score, 0);
+    assert.equal(room.question.buzzOpen, true);
+    assert.equal(room.question.buzzedBy, null);
+    assert.equal(room.buzz(p2), true);
+  });
+
+  test('after 3 consecutive wrong attempts a player is blocked for the rest of the question', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1, p2] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    for (let i = 0; i < 3; i++) {
+      assert.equal(room.buzz(p1), true, 'attempt ' + (i + 1));
+      room.judge(room.presenterId, false);
+    }
+    assert.equal(room.buzz(p1), false);
+    assert.equal(room.viewFor(p1).question.youBlocked, true);
+    const row = room.viewFor(room.presenterId).question.attempts.find((a) => a.id === p1);
+    assert.deepEqual({ total: row.total, blocked: row.blocked }, { total: 3, blocked: true });
+    assert.equal(room.buzz(p2), true, 'others can still answer');
+  });
+
+  test('another player answering in between resets the consecutive count', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1, p2] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    const wrong = (id) => {
+      assert.equal(room.buzz(id), true);
+      room.judge(room.presenterId, false);
+    };
+    wrong(p1);
+    wrong(p1);
+    wrong(p2);
+    wrong(p1);
+    assert.equal(room.question.blocked.has(p1), false);
+    assert.equal(room.question.attempts.get(p1), 3);
+  });
+
+  test('the block only lasts for that question', () => {
+    const room = makeRoom({ rng: () => 0, time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    for (let i = 0; i < 3; i++) {
+      room.buzz(p1);
+      room.judge(room.presenterId, false);
+    }
+    room.closeQuestion(room.presenterId);
+    time.advance(room.config.roundEndMs);
+    time.advance(room.config.drawMs);
+    room.openBuzz(room.presenterId);
+    assert.equal(room.buzz(p1), true);
+  });
+
+  test('closing the question gives no points; only the presenter can close it', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    assert.throws(() => room.closeQuestion(p1), { code: 'NOT_PRESENTER' });
+    room.closeQuestion(room.presenterId);
+    assert.equal(room.lastResult.reason, 'closed');
+    assert.ok(room.ranking().every((p) => p.score === 0));
+  });
+});
+
+describe('timer and hints', () => {
+  test('hint 1 unlocks 60 s after buzzing opens and hint 2 30 s later, only for the presenter', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+
+    time.advance(120_000);
+    assert.equal(room.question.hintsUnlocked, 0, 'the countdown only starts with "Iniciar resposta"');
+    assert.equal(room.timerInfo(), null);
+
+    room.openBuzz(room.presenterId);
+    time.advance(59_999);
+    assert.equal(room.question.hintsUnlocked, 0);
+    assert.equal(room.timerInfo().nextHintInMs, 1);
+
+    time.advance(1);
+    assert.equal(room.question.hintsUnlocked, 1);
+    assert.equal(room.viewFor(room.presenterId).question.hints.length, 1);
+    assert.equal(room.viewFor(p1).question.hints, undefined, 'players never get the hint text');
+    assert.equal(room.viewFor(p1).question.hintsUnlocked, 1);
+
+    time.advance(29_999);
+    assert.equal(room.question.hintsUnlocked, 1);
+    time.advance(1);
+    assert.equal(room.question.hintsUnlocked, 2);
+    assert.equal(room.viewFor(room.presenterId).question.hints.length, 2);
+    assert.equal(room.timerInfo().nextHintInMs, null);
+
+    time.advance(10 * 60_000);
+    assert.equal(room.phase, PHASES.QUESTION, 'no limit after hint 2: the presenter decides when to close');
+  });
+
+  test('the countdown keeps running through wrong answers and does not restart', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    time.advance(40_000);
+    room.buzz(p1);
+    room.judge(room.presenterId, false);
+    time.advance(20_000);
+    assert.equal(room.question.hintsUnlocked, 1);
+  });
+
+  test('a correct answer before 60 s cancels the hints', () => {
+    const changes = [];
+    const room = makeRoom({ time });
+    room.onChange = () => changes.push(room.phase);
+    startAndSkipDraw(room, time);
+    const [p1] = nonPresenters(room);
+    room.openBuzz(room.presenterId);
+    room.buzz(p1);
+    room.judge(room.presenterId, true);
+    room.config = { ...room.config, roundEndMs: 10 * 60_000 }; // keep the round-end screen
+    time.advance(120_000);
+    assert.equal(room.question.hintsUnlocked, 0);
+  });
+});
+
+describe('match progression', () => {
+  function playRound(room, winner) {
+    time.advance(room.config.drawMs);
+    room.openBuzz(room.presenterId);
+    const id = winner ?? nonPresenters(room)[0];
+    room.buzz(id);
+    room.judge(room.presenterId, true);
+    time.advance(room.config.roundEndMs);
+  }
+
+  test('a match has 5 rounds of one question each, all different, then the podium', () => {
+    const room = makeRoom({ time });
+    room.startMatch('ana');
+    const questions = [];
+    for (let r = 1; r <= 5; r++) {
+      assert.equal(room.round, r);
+      questions.push(room.question.data.id);
+      playRound(room);
+    }
+    assert.equal(room.phase, PHASES.FINISHED);
+    assert.equal(new Set(questions).size, 5);
+    const total = room.ranking().reduce((sum, p) => sum + p.score, 0);
+    assert.equal(total, 5);
+  });
+
+  test('"Nova partida" resets the ranking and the next match avoids questions already played', () => {
+    const room = makeRoom({ time });
+    room.startMatch('ana');
+    const first = new Set();
+    for (let r = 0; r < 5; r++) {
+      first.add(room.question.data.id);
+      playRound(room);
+    }
+    assert.throws(() => room.newMatch('bruno'), { code: 'NOT_HOST' });
+    room.newMatch('ana');
+    assert.equal(room.phase, PHASES.LOBBY);
+    assert.ok(room.ranking().every((p) => p.score === 0));
+
+    room.startMatch('ana');
+    for (let r = 0; r < 5; r++) {
+      assert.equal(first.has(room.question.data.id), false);
+      playRound(room);
+    }
+  });
+
+  test('questions start repeating only after the whole bank was used, never within a match', () => {
+    const room = makeRoom({ time, bank: makeBank(7) });
+    const seen = [];
+    for (let match = 0; match < 3; match++) {
+      room.startMatch('ana');
+      const ids = new Set();
+      for (let r = 0; r < 5; r++) {
+        ids.add(room.question.data.id);
+        seen.push(room.question.data.id);
+        playRound(room);
+      }
+      assert.equal(ids.size, 5, 'no repeats within match ' + (match + 1));
+      room.newMatch('ana');
+    }
+    assert.equal(new Set(seen.slice(0, 7)).size, 7, 'the first 7 questions are all different');
+  });
+});
+
+describe('presenter disconnects', () => {
+  test('if the presenter drops, anyone can re-draw and a new question is used', () => {
+    const room = makeRoom({ rng: sequenceRng([0, 0.5, 0.9, 0.2]), time });
+    startAndSkipDraw(room, time);
+    const oldPresenter = room.presenterId;
+    const oldQuestion = room.question.data.id;
+    const [p1] = nonPresenters(room);
+
+    assert.throws(() => room.redraw(p1), { code: 'PRESENTER_HERE' });
+    room.disconnect(oldPresenter);
+    assert.equal(room.viewFor(p1).presenterAway, true);
+    room.redraw(p1);
+    assert.notEqual(room.presenterId, oldPresenter);
+    assert.notEqual(room.question.data.id, oldQuestion);
+    assert.equal(room.round, 1, 'still the same round');
+  });
+
+  test('the host can close the question for an absent presenter', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    if (room.presenterId === room.hostId) room.hostId = nonPresenters(room)[0];
+    room.disconnect(room.presenterId);
+    room.closeQuestion(room.hostId);
+    assert.equal(room.phase, PHASES.ROUND_END);
+  });
+});
+
+test('errors are GameError instances with a pt-PT message', () => {
+  const room = makeRoom({ time });
+  try {
+    room.startMatch('bruno');
+    assert.fail('should throw');
+  } catch (err) {
+    assert.ok(err instanceof GameError);
+    assert.match(err.message, /anfitrião/);
+  }
+});
