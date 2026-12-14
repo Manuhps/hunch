@@ -1,0 +1,244 @@
+/**
+ * End-to-end smoke test: starts the real server with short timers and plays a
+ * full match with 4 simulated phones (socket.io-client).
+ *
+ *   npm run smoke            (from the project root)
+ */
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { io } from 'socket.io-client';
+
+const PORT = 4000 + Math.floor(Math.random() * 1000);
+const URL_BASE = 'http://localhost:' + PORT;
+const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300 };
+
+const serverEntry = fileURLToPath(new URL('../src/index.js', import.meta.url));
+const server = spawn(process.execPath, [serverEntry], {
+  env: { ...process.env, PORT: String(PORT), ...Object.fromEntries(Object.entries(TIMERS).map(([k, v]) => [k, String(v)])) },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const step = (msg) => console.log('  [ok] ' + msg);
+
+/** One simulated phone. */
+class Phone {
+  constructor(name) {
+    this.name = name;
+    this.playerId = 'smoke-' + name.toLowerCase() + '-' + Math.random().toString(36).slice(2, 8);
+    this.state = null;
+    this.timer = null;
+    this.connect();
+  }
+
+  connect() {
+    this.socket = io(URL_BASE, { transports: ['websocket'], forceNew: true });
+    this.socket.on('state', (s) => (this.state = s));
+    this.socket.on('timer', (t) => (this.timer = t));
+    return new Promise((resolve) => this.socket.once('connect', resolve));
+  }
+
+  send(event, payload = {}) {
+    return new Promise((resolve) => this.socket.emit(event, payload, resolve));
+  }
+
+  async must(event, payload) {
+    const res = await this.send(event, payload);
+    assert.equal(res.ok, true, this.name + ' ' + event + ': ' + res.error);
+    return res;
+  }
+
+  async waitFor(predicate, label, timeoutMs = 5000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      if (this.state && predicate(this.state)) return this.state;
+      await sleep(20);
+    }
+    throw new Error(this.name + ': timed out waiting for ' + label + ' (phase=' + this.state?.phase + ')');
+  }
+}
+
+async function waitForServer() {
+  for (let i = 0; i < 100; i++) {
+    try {
+      const res = await fetch(URL_BASE + '/api/health');
+      if (res.ok) return res.json();
+    } catch {
+      // not up yet
+    }
+    await sleep(100);
+  }
+  throw new Error('server did not start');
+}
+
+async function main() {
+  const health = await waitForServer();
+  assert.equal(health.questions, 150);
+  step('servidor arrancou com 150 perguntas');
+
+  const page = await fetch(URL_BASE + '/');
+  if (page.ok && (page.headers.get('content-type') || '').includes('text/html')) step('o servidor serve a app Vue compilada em /');
+  else console.log('  - client/dist não existe (corre npm run build para testar também a página)');
+
+  const names = ['Ana', 'Bruno', 'Carla', 'Duarte'];
+  const phones = names.map((n) => new Phone(n));
+  await Promise.all(phones.map((p) => new Promise((r) => (p.socket.connected ? r() : p.socket.once('connect', r)))));
+  const [ana, ...others] = phones;
+  const byId = (id) => phones.find((p) => p.playerId === id);
+
+  // Unknown room code gives a friendly error.
+  const bad = await ana.send('room:join', { code: 'ZZZZ', name: 'Ana', playerId: ana.playerId });
+  assert.equal(bad.ok, false);
+  step('código de sala inválido é rejeitado: "' + bad.error + '"');
+
+  const { code } = await ana.must('room:create', { name: 'Ana', playerId: ana.playerId });
+  for (const p of others) await p.must('room:join', { code: code.toLowerCase(), name: p.name, playerId: p.playerId });
+  const dup = await new Phone('Intruso').send('room:join', { code, name: 'ana', playerId: 'smoke-intruso-123456' });
+  assert.equal(dup.ok, false);
+  await ana.waitFor((s) => s.players.length === 4, '4 players');
+  step('sala ' + code + ' criada, 3 jogadores entraram pelo código; nome repetido rejeitado');
+
+  // Not enough ready players yet.
+  await ana.must('player:ready', { ready: true });
+  const early = await ana.send('match:start');
+  assert.equal(early.ok, false);
+  for (const p of others) await p.must('player:ready', { ready: true });
+  const notHost = await phones[1].send('match:start');
+  assert.equal(notHost.ok, false);
+  await ana.waitFor((s) => s.canStart, 'canStart');
+  await ana.must('match:start');
+  step('só o anfitrião pode começar, e só com 2+ prontos');
+
+  const questionIds = new Set();
+  let blockedChecked = false;
+  let hintsChecked = false;
+  let redrawChecked = false;
+  let rejoinChecked = false;
+
+  for (let round = 1; round <= 5; round++) {
+    await ana.waitFor((s) => s.phase === 'draw' && s.round === round || s.phase === 'question' && s.round === round, 'round ' + round);
+    await ana.waitFor((s) => s.phase === 'question', 'question phase');
+    let presenter = byId(ana.state.presenterId);
+    await presenter.waitFor((s) => s.isPresenter && s.question?.pergunta, 'presenter view');
+
+    // Presenter disconnects mid-round in round 2: the others re-draw.
+    if (round === 2 && !redrawChecked) {
+      const gone = presenter;
+      const oldQuestion = gone.state.question.id;
+      gone.socket.disconnect();
+      const watcher = phones.find((p) => p !== gone);
+      await watcher.waitFor((s) => s.presenterAway, 'presenterAway');
+      await watcher.must('round:redraw');
+      await watcher.waitFor((s) => s.phase === 'question' && !s.presenterAway, 'new presenter');
+      presenter = byId(watcher.state.presenterId);
+      assert.notEqual(presenter, gone);
+      await presenter.waitFor((s) => s.isPresenter && s.question?.pergunta, 'new presenter view');
+      assert.notEqual(presenter.state.question.id, oldQuestion);
+      step('ronda 2: apresentador desligou-se, novo sorteio com pergunta nova');
+
+      // The dropped player reloads (new socket, same playerId) and rejoins the same room.
+      await gone.connect();
+      const back = await gone.must('room:join', { code, name: gone.name, playerId: gone.playerId });
+      assert.equal(back.playerId, gone.playerId);
+      await gone.waitFor((s) => s.phase === 'question' && s.round === 2, 'rejoined state');
+      rejoinChecked = true;
+      redrawChecked = true;
+      step(gone.name + ' voltou a entrar com o mesmo id e continua na partida');
+    }
+
+    questionIds.add(presenter.state.question.id);
+    const players = phones.filter((p) => p !== presenter);
+    for (const p of players) await p.waitFor((s) => s.question && s.question.pergunta === undefined, 'no answer leak');
+    assert.equal(players[0].state.question.resposta, undefined);
+
+    // Buttons stay locked until the presenter opens.
+    const tooSoon = await players[0].send('buzz:press');
+    assert.equal(tooSoon.won, false);
+
+    await presenter.must('buzz:open');
+
+    if (round === 1) {
+      // Everybody buzzes at once: exactly one wins.
+      const results = await Promise.all(players.map((p) => p.send('buzz:press')));
+      assert.equal(results.filter((r) => r.won).length, 1);
+      const first = players[results.findIndex((r) => r.won)];
+      await first.waitFor((s) => s.question.buzzedBy === first.playerId, 'first buzz state');
+      for (const p of players) if (p !== first) await p.waitFor((s) => s.question.buzzedByName === first.name, 'sees who buzzed');
+      step('ronda 1: 3 jogadores carregam ao mesmo tempo, só um ganha (' + first.name + ')');
+
+      // Three consecutive wrong answers block that player.
+      await presenter.must('answer:judge', { correct: false });
+      for (let i = 0; i < 2; i++) {
+        await presenter.waitFor((s) => s.question.buzzOpen, 'reopened');
+        assert.equal((await first.send('buzz:press')).won, true);
+        await presenter.waitFor((s) => s.question.buzzedBy === first.playerId, 'buzz registered');
+        await presenter.must('answer:judge', { correct: false });
+      }
+      await first.waitFor((s) => s.question.youBlocked, 'blocked');
+      assert.equal((await first.send('buzz:press')).won, false);
+      const row = presenter.state.question.attempts.find((a) => a.id === first.playerId);
+      assert.equal(row.total, 3);
+      blockedChecked = true;
+      step('"Errada" reabre os botões; à 3.ª resposta errada seguida ' + first.name + ' fica com o botão bloqueado');
+
+      // Hints fire on the presenter's phone only (shortened timers).
+      await presenter.waitFor((s) => s.question.hints?.length === 1, 'hint 1', 3000);
+      const other = players.find((p) => p !== first);
+      assert.equal(other.state.question.hints, undefined);
+      for (let i = 0; i < 75 && !(presenter.timer && presenter.timer.hintsUnlocked >= 1); i++) await sleep(20);
+      assert.ok(presenter.timer && presenter.timer.hintsUnlocked >= 1, 'countdown ticks reach the phones');
+      await presenter.waitFor((s) => s.question.hints?.length === 2, 'hint 2', 3000);
+      hintsChecked = true;
+      step('pista 1 aos ' + TIMERS.HINT1_MS + ' ms e pista 2 ' + TIMERS.HINT2_MS + ' ms depois, só no ecrã do apresentador');
+
+      assert.equal((await other.send('buzz:press')).won, true);
+      await presenter.waitFor((s) => s.question.buzzedBy === other.playerId, 'other buzz');
+      await presenter.must('answer:judge', { correct: true });
+      await other.waitFor((s) => s.phase === 'roundEnd' && s.lastResult.winnerId === other.playerId, 'round end');
+      assert.equal(other.state.ranking.find((r) => r.id === other.playerId).score, 1);
+      step('"Correta" dá +1 a ' + other.name + ' e a classificação atualiza');
+      continue;
+    }
+
+    if (round === 4) {
+      await presenter.must('question:close');
+      await presenter.waitFor((s) => s.phase === 'roundEnd' && s.lastResult.reason === 'closed', 'closed');
+      step('ronda 4: "Fechar pergunta" termina sem pontos');
+      continue;
+    }
+
+    const winner = players[round % players.length];
+    assert.equal((await winner.send('buzz:press')).won, true);
+    await presenter.waitFor((s) => s.question.buzzedBy === winner.playerId, 'buzz');
+    await presenter.must('answer:judge', { correct: true });
+    await presenter.waitFor((s) => s.phase === 'roundEnd', 'round end');
+    step('ronda ' + round + ': ' + winner.name + ' acertou (apresentador: ' + presenter.name + ')');
+  }
+
+  await ana.waitFor((s) => s.phase === 'finished', 'podium');
+  const ranking = ana.state.ranking;
+  const total = ranking.reduce((sum, p) => sum + p.score, 0);
+  assert.equal(total, 4, '4 correct answers (round 4 was closed)');
+  assert.equal(questionIds.size, 5, '5 different questions');
+  step('pódio: ' + ranking.map((p) => p.name + ' ' + p.score).join(', ') + ' (5 perguntas diferentes)');
+
+  // The host may have changed if the original host dropped during the match.
+  await byId(ana.state.hostId).must('match:new');
+  await ana.waitFor((s) => s.phase === 'lobby' && s.ranking.every((p) => p.score === 0), 'new match lobby');
+  step('"Nova partida" volta ao lobby com a classificação a zero');
+
+  assert.ok(blockedChecked && hintsChecked && redrawChecked && rejoinChecked);
+  for (const p of phones) p.socket.disconnect();
+  console.log('\nSmoke test OK');
+}
+
+main()
+  .catch((err) => {
+    console.error('\nSmoke test FALHOU:', err);
+    process.exitCode = 1;
+  })
+  .finally(() => {
+    server.kill();
+    setTimeout(() => process.exit(), 200);
+  });
