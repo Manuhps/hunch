@@ -1,0 +1,32 @@
+<script setup>
+import { computed } from 'vue';
+import { store } from './store.js';
+import HomeView from './components/HomeView.vue';
+import LobbyView from './components/LobbyView.vue';
+import DrawView from './components/DrawView.vue';
+import PresenterView from './components/PresenterView.vue';
+import PlayerView from './components/PlayerView.vue';
+import RoundEndView from './components/RoundEndView.vue';
+import PodiumView from './components/PodiumView.vue';
+
+const view = computed(() => {
+  const s = store.state;
+  if (!s) return HomeView;
+  switch (s.phase) {
+    case 'lobby': return LobbyView;
+    case 'draw': return DrawView;
+    case 'question': return s.isPresenter ? PresenterView : PlayerView;
+    case 'roundEnd': return RoundEndView;
+    case 'finished': return PodiumView;
+    default: return HomeView;
+  }
+});
+</script>
+
+<template>
+  <main class="app">
+    <div v-if="!store.connected" class="banner banner--warn">A ligar ao servidor…</div>
+    <div v-if="store.error" class="banner banner--error" @click="store.error = ''">{{ store.error }}</div>
+    <component :is="view" />
+  </main>
+</template>

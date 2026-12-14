@@ -1,0 +1,55 @@
+/*
+ * Design tokens. Every colour, spacing, radius and font used by the app lives
+ * here, so a future design system can replace this file without touching the
+ * components.
+ */
+:root {
+  /* Colours */
+  --color-bg: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efefec;
+  --color-border: #dcdcd7;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b6b66;
+  --color-primary: #1a1a1a;
+  --color-on-primary: #ffffff;
+  --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-warning-soft: #fef3c7;
+  --color-buzzer: #b91c1c;
+  --color-buzzer-idle: #c9c9c4;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-xxl: 2.5rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-full: 999px;
+  --border-width: 1px;
+
+  /* Layout */
+  --content-max-width: 480px;
+  --touch-target: 52px;
+}
