@@ -1,0 +1,85 @@
+import { readFileSync } from 'node:fs';
+
+const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2'];
+
+/** Lowercase and strip accents, so "Vénus" and "venus" compare equal. */
+export function normalize(text) {
+  return String(text)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+/** The core of an answer: without the text in brackets and without a leading article. */
+export function answerCore(answer) {
+  return normalize(answer)
+    .replace(/\(.*?\)/g, '')
+    .replace(/^(o|a|os|as)\s+/, '')
+    .trim();
+}
+
+/** True when the hint contains the answer as a whole word or phrase. */
+export function hintRevealsAnswer(hint, answer) {
+  const core = answerCore(answer);
+  if (!core) return false;
+  const escaped = core.replace(/[.*+?^$\{}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^\\p{L}\\p{N}])' + escaped + '($|[^\\p{L}\\p{N}])', 'u').test(normalize(hint));
+}
+
+/** Throws with every problem found, so a broken question bank fails fast at startup. */
+export function validateBank(bank) {
+  const problems = [];
+  if (!Array.isArray(bank) || bank.length === 0) {
+    throw new Error('O banco de perguntas tem de ser uma lista não vazia.');
+  }
+  const ids = new Set();
+  for (const q of bank) {
+    if (!Number.isInteger(q.id)) problems.push('Pergunta sem id numérico: ' + JSON.stringify(q).slice(0, 60));
+    if (ids.has(q.id)) problems.push('id repetido: ' + q.id);
+    ids.add(q.id);
+    for (const field of REQUIRED_FIELDS) {
+      if (typeof q[field] !== 'string' || q[field].trim() === '') problems.push(q.id + ': campo vazio "' + field + '"');
+    }
+    if (q.pista1 && q.pista1 === q.pista2) problems.push(q.id + ': pista1 igual à pista2');
+    for (const field of ['pista1', 'pista2']) {
+      if (q[field] && q.resposta && hintRevealsAnswer(q[field], q.resposta)) {
+        problems.push(q.id + ': a ' + field + ' contém a resposta');
+      }
+    }
+  }
+  if (problems.length) throw new Error('Banco de perguntas inválido:\n' + problems.join('\n'));
+  return bank;
+}
+
+export function loadBank(path) {
+  return validateBank(JSON.parse(readFileSync(path, 'utf8')));
+}
+
+/** Fisher–Yates shuffle on a copy. rng returns a number in [0, 1). */
+export function shuffle(items, rng = Math.random) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * Picks "count" distinct questions. Questions whose id is in usedIds are only
+ * used when there are not enough unused ones left; ids in exclude are never used.
+ */
+export function pickQuestions(bank, { count, usedIds = new Set(), exclude = new Set(), rng = Math.random }) {
+  const allowed = bank.filter((q) => !exclude.has(q.id));
+  const unused = allowed.filter((q) => !usedIds.has(q.id));
+  if (unused.length >= count) return shuffle(unused, rng).slice(0, count);
+  const used = allowed.filter((q) => usedIds.has(q.id));
+  return [...shuffle(unused, rng), ...shuffle(used, rng)].slice(0, count);
+}
+
+/** Uniform random pick, e.g. for the presenter draw. Repeats across rounds are allowed. */
+export function randomItem(items, rng = Math.random) {
+  if (items.length === 0) return undefined;
+  return items[Math.floor(rng() * items.length)];
+}
