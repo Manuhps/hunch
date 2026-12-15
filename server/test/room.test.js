@@ -572,7 +572,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     assert.equal(room.players.get(p2).score, 1);
   });
 
-  test('if the presenter drops the countdown stops, and it restarts when the presenter comes back', () => {
+  test('if the presenter drops during the 3 s the countdown stops, and on return the answer awaits judgement (no new 3 s)', () => {
     const room = setup();
     const presenter = room.presenterId;
     const [p1] = nonPresenters(room);
@@ -585,13 +585,16 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     assert.equal(room.viewFor(p1).question.answerRemainingMs, null);
 
     room.addPlayer({ id: presenter, name: room.players.get(presenter).name });
-    assert.equal(room.viewFor(p1).question.answerRemainingMs, 3000);
-    time.advance(room.config.answerMs);
     assert.equal(awaiting(room, p1), true);
+    assert.equal(room.viewFor(p1).question.answerRemainingMs, null, 'no fresh countdown');
+    assert.equal(room.answerTimer, null);
+    time.advance(60_000);
     assert.equal(room.question.buzzedBy, p1);
+    room.judge(room.presenterId, true, room.question.answerSeq);
+    assert.equal(room.players.get(p1).score, 1);
   });
 
-  test('if the presenter drops while awaiting judgement, coming back gives a fresh 3 s', () => {
+  test('if the presenter drops while awaiting judgement, coming back keeps it awaiting judgement', () => {
     const room = setup();
     const presenter = room.presenterId;
     const [p1] = nonPresenters(room);
@@ -599,9 +602,14 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     time.advance(room.config.answerMs);
     assert.equal(awaiting(room, p1), true);
     room.disconnect(presenter);
+    assert.equal(awaiting(room, p1), true);
     room.addPlayer({ id: presenter, name: room.players.get(presenter).name });
-    assert.equal(awaiting(room, p1), false);
-    assert.equal(room.viewFor(p1).question.answerRemainingMs, 3000);
+    assert.equal(awaiting(room, p1), true);
+    assert.equal(room.viewFor(p1).question.answerRemainingMs, null);
+    assert.equal(room.answerTimer, null);
+    room.judge(room.presenterId, false, room.question.answerSeq);
+    assert.equal(attemptsOf(room, p1), 1);
+    assert.equal(room.question.buzzOpen, true);
   });
 
   test('re-drawing the presenter and destroying the room cancel the countdown', () => {

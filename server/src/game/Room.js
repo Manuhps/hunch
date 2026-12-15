@@ -66,9 +66,10 @@ export class Room {
     if (player) {
       const wasConnected = player.connected;
       player.connected = true;
-      // The presenter came back while someone was answering: give a fresh answer countdown.
+      // The presenter came back while someone was answering: no new 3 s, the answer
+      // goes straight to awaiting judgement so the presenter just judges it.
       if (!wasConnected && player.id === this.presenterId && this.phase === PHASES.QUESTION && this.question?.buzzedBy) {
-        this._startAnswerTimer();
+        this.question.awaitingJudgement = true;
       }
     } else {
       player = { id, name: cleanName, ready: false, connected: true, score: 0, joinedAt: this.now() };
