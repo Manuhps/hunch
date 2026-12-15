@@ -229,3 +229,10 @@ input::placeholder { color: var(--color-text-3); }
 .legend { display: flex; align-items: center; gap: 6px; }
 .legend .mk { background: var(--color-heading); color: var(--color-ink); }
 .sheet__win .dot { color: var(--color-ink); }
+
+/* ---- Phase 5: draw, round end, presenter away ---- */
+.status--you { border-style: solid; border-color: var(--color-highlight); color: var(--color-highlight); }
+.plus { color: var(--color-highlight); }
+.tcard { text-align: left; }
+.card--warn p { margin: 0 0 var(--space-2); }
+.card--warn .tag { margin-left: 0; margin-right: var(--space-1); }

@@ -10,13 +10,19 @@ const isLast = computed(() => s.value.round >= s.value.totalRounds);
 
 <template>
   <section class="screen center">
-    <p class="muted">Ronda {{ s.round }} de {{ s.totalRounds }}</p>
-    <h2 v-if="r.reason === 'correct'" class="ok">{{ r.winnerId === s.you ? 'Acertaste!' : r.winnerName + ' acertou!' }} +1</h2>
+    <header class="round-header">
+      <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
+      <span class="count"><i></i>fim da ronda</span>
+    </header>
+    <h2 v-if="r.reason === 'correct'">{{ r.winnerId === s.you ? 'Acertaste!' : r.winnerName + ' acertou!' }} <span class="plus">+1</span></h2>
     <h2 v-else>Pergunta fechada sem pontos</h2>
 
-    <div class="card">
-      <p class="question">{{ r.pergunta }}</p>
-      <p class="answer">{{ r.resposta }}</p>
+    <div class="tabwrap">
+      <span class="tab" :class="{ 'tab--first': r.reason === 'correct' }">{{ r.reason === 'correct' ? 'Resposta certa' : 'Sem pontos' }}</span>
+      <div class="card tcard">
+        <p class="question">{{ r.pergunta }}</p>
+        <p class="answer"><span class="answer__tag">{{ r.resposta }}</span></p>
+      </div>
     </div>
 
     <RankingList :ranking="s.ranking" :you="s.you" />

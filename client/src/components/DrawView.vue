@@ -34,10 +34,13 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="screen center draw">
-    <p class="muted">Ronda {{ s.round }} de {{ s.totalRounds }}</p>
+    <header class="round-header">
+      <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
+      <span class="count"><i></i>{{ s.players.length }} na sala</span>
+    </header>
     <h2>Quem vai apresentar?</h2>
     <div class="draw__name" :class="{ 'draw__name--revealed': revealed }">{{ shown }}</div>
-    <p v-if="revealed && s.isPresenter" class="ok big">És tu! Prepara-te para ler a pergunta.</p>
-    <p v-else-if="revealed" class="muted">{{ s.presenterName }} vai ler a pergunta.</p>
+    <p v-if="revealed && s.isPresenter" class="status status--you">És tu! Prepara-te para ler a pergunta.</p>
+    <p v-else-if="revealed" class="status">{{ s.presenterName }} vai ler a pergunta.</p>
   </section>
 </template>

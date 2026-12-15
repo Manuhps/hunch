@@ -4,8 +4,8 @@ import { actions, store } from '../store.js';
 
 <template>
   <div v-if="store.state.presenterAway" class="card card--warn">
-    <p><strong>{{ store.state.presenterName }}</strong> (apresentador) desligou-se.</p>
+    <p><span class="tag tag--wait">Ausente</span> <strong>{{ store.state.presenterName }}</strong> (apresentador) desligou-se.</p>
     <p class="muted small">Podem esperar que volte ou sortear outro apresentador (com uma pergunta nova).</p>
-    <button class="btn btn--accent" @click="actions.redraw()">Sortear novo apresentador</button>
+    <button class="btn btn--primary" @click="actions.redraw()">Sortear novo apresentador</button>
   </div>
 </template>
