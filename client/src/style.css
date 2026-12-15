@@ -236,3 +236,7 @@ input::placeholder { color: var(--color-text-3); }
 .tcard { text-align: left; }
 .card--warn p { margin: 0 0 var(--space-2); }
 .card--warn .tag { margin-left: 0; margin-right: var(--space-1); }
+
+/* Header row: label, dashed rule, counter (as on the Page) */
+.round-header > :first-child { flex: 1; display: flex; align-items: center; gap: 10px; }
+.round-header > :first-child::after { content: ''; flex: 1; border-top: 2px dashed var(--color-rule); }
