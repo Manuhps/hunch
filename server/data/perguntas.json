@@ -1,0 +1,1502 @@
+[
+  {
+    "id": 1,
+    "pergunta": "Qual é a capital da Austrália?",
+    "resposta": "Camberra",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no hemisfério sul, na Oceânia.",
+    "pista2": "Fica no interior, no sudeste do país.",
+    "pista3": "Começa por «C» e tem 8 letras."
+  },
+  {
+    "id": 2,
+    "pergunta": "Qual é a capital do Canadá?",
+    "resposta": "Ottawa",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na América do Norte.",
+    "pista2": "Fica no sudeste do país, na região mais povoada.",
+    "pista3": "Começa por «O» e tem 6 letras."
+  },
+  {
+    "id": 3,
+    "pergunta": "Qual é o único continente que está nos quatro hemisférios (norte, sul, este e oeste)?",
+    "resposta": "África",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica a sul da Europa, do outro lado do Mediterrâneo.",
+    "pista2": "É o segundo continente com mais área.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 4,
+    "pergunta": "Qual é o maior rio que nasce e desagua inteiramente em Portugal?",
+    "resposta": "Mondego",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "O rio corre na região Centro de Portugal.",
+    "pista2": "Desagua no Atlântico, a sul do Douro e a norte do Tejo.",
+    "pista3": "Começa por «M» e tem 7 letras."
+  },
+  {
+    "id": 5,
+    "pergunta": "Qual é o país mais pequeno do mundo?",
+    "resposta": "Vaticano",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "É um país da Europa.",
+    "pista2": "Está totalmente rodeado por um só país, a Itália.",
+    "pista3": "Começa por «V» e tem 8 letras."
+  },
+  {
+    "id": 6,
+    "pergunta": "Qual é o maior órgão do corpo humano?",
+    "resposta": "A pele",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na parte de fora do corpo.",
+    "pista2": "Cobre o corpo inteiro, da cabeça aos pés.",
+    "pista3": "Escrita com o artigo, tem 2 palavras (1 letra e 4 letras) e começa por «A»."
+  },
+  {
+    "id": 7,
+    "pergunta": "Qual é o planeta mais próximo do Sol?",
+    "resposta": "Mercúrio",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um dos quatro planetas rochosos do Sistema Solar.",
+    "pista2": "Fica a menos de metade da distância da Terra ao Sol.",
+    "pista3": "Começa por «M» e tem 8 letras."
+  },
+  {
+    "id": 8,
+    "pergunta": "Qual é o símbolo químico do ouro?",
+    "resposta": "Au",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um metal.",
+    "pista2": "É um metal precioso de cor amarela.",
+    "pista3": "Começa por «A» e tem 2 letras."
+  },
+  {
+    "id": 9,
+    "pergunta": "Quantos ossos tem um corpo humano adulto?",
+    "resposta": "206",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 3 algarismos.",
+    "pista2": "Está entre 200 e 250.",
+    "pista3": "Está entre 205 e 210 e termina em 6."
+  },
+  {
+    "id": 10,
+    "pergunta": "Qual é o animal terrestre mais rápido do mundo?",
+    "resposta": "Chita",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um mamífero carnívoro.",
+    "pista2": "É um felino que vive sobretudo em África.",
+    "pista3": "Começa por «C» e tem 5 letras."
+  },
+  {
+    "id": 11,
+    "pergunta": "Em que país fica Machu Picchu?",
+    "resposta": "Peru",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na América do Sul.",
+    "pista2": "Tem costa no Pacífico e faz fronteira com o Brasil.",
+    "pista3": "Começa por «P» e tem 4 letras."
+  },
+  {
+    "id": 12,
+    "pergunta": "Quem pintou a Mona Lisa?",
+    "resposta": "Leonardo da Vinci",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XV.",
+    "pista2": "É italiano, nascido na década de 1450.",
+    "pista3": "Tem 3 palavras (8, 2 e 5 letras) e começa por «L»."
+  },
+  {
+    "id": 13,
+    "pergunta": "Em que ano Portugal ganhou o Euro?",
+    "resposta": "2016",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XXI.",
+    "pista2": "É um ano da década de 2010.",
+    "pista3": "Está depois de 2013 e antes de 2019 e termina em 6."
+  },
+  {
+    "id": 14,
+    "pergunta": "Qual é o oceano mais profundo do mundo?",
+    "resposta": "Oceano Pacífico",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Tem costa nas Américas, na Ásia e na Oceânia.",
+    "pista2": "Banha o Havai e a costa leste do Japão.",
+    "pista3": "Tem 2 palavras (6 e 8 letras) e começa por «O»."
+  },
+  {
+    "id": 15,
+    "pergunta": "Quantos minutos tem um dia inteiro?",
+    "resposta": "1440",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 4 algarismos.",
+    "pista2": "Está entre 1400 e 1500.",
+    "pista3": "Está entre 1430 e 1450 e termina em 0."
+  },
+  {
+    "id": 16,
+    "pergunta": "Como se chama o leão vilão de O Rei Leão?",
+    "resposta": "Scar",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É uma palavra da língua inglesa.",
+    "pista2": "É uma palavra de uma só sílaba.",
+    "pista3": "Começa por «S» e tem 4 letras."
+  },
+  {
+    "id": 17,
+    "pergunta": "Que ator faz o papel de Jack no filme Titanic?",
+    "resposta": "Leonardo DiCaprio",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1970.",
+    "pista3": "Tem 2 palavras (8 e 8 letras) e começa por «L»."
+  },
+  {
+    "id": 18,
+    "pergunta": "Qual é o nome do martelo do Thor nos filmes da Marvel?",
+    "resposta": "Mjölnir",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É o nome de uma arma, não de uma pessoa.",
+    "pista2": "É um nome da mitologia nórdica.",
+    "pista3": "Começa por «M» e tem 7 letras."
+  },
+  {
+    "id": 19,
+    "pergunta": "Em Matrix, de que cor é o comprimido que o Neo toma para descobrir a verdade?",
+    "resposta": "Vermelho",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É uma cor.",
+    "pista2": "É uma cor quente, como a do sangue.",
+    "pista3": "Começa por «V» e tem 8 letras."
+  },
+  {
+    "id": 20,
+    "pergunta": "Em que filme da Pixar um idoso faz a casa voar com milhares de balões?",
+    "resposta": "Up - Altamente! (Up)",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É um filme estreado no século XXI.",
+    "pista2": "Estreou-se na década de 2000.",
+    "pista3": "O título curto começa por «U» e tem 2 letras."
+  },
+  {
+    "id": 21,
+    "pergunta": "Qual é o gás que as plantas absorvem do ar para fazer a fotossíntese?",
+    "resposta": "Dióxido de carbono (CO₂)",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um composto químico, não um elemento.",
+    "pista2": "É uma molécula formada por três átomos.",
+    "pista3": "Por extenso, tem 3 palavras (7, 2 e 7 letras) e começa por «D»."
+  },
+  {
+    "id": 22,
+    "pergunta": "Qual é o único metal que é líquido à temperatura ambiente?",
+    "resposta": "Mercúrio",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um elemento químico metálico.",
+    "pista2": "Partilha o nome com um planeta.",
+    "pista3": "Começa por «M» e tem 8 letras."
+  },
+  {
+    "id": 23,
+    "pergunta": "Quantos corações tem um polvo?",
+    "resposta": "3",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 1 algarismo.",
+    "pista2": "É maior do que 1 e menor do que 6.",
+    "pista3": "É ímpar e está entre 2 e 4."
+  },
+  {
+    "id": 24,
+    "pergunta": "Qual é o maior planeta do Sistema Solar?",
+    "resposta": "Júpiter",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Fica depois do cinturão de asteroides.",
+    "pista2": "É o quinto planeta a contar do Sol.",
+    "pista3": "Começa por «J» e tem 7 letras."
+  },
+  {
+    "id": 25,
+    "pergunta": "Qual é o tipo sanguíneo conhecido como dador universal?",
+    "resposta": "O negativo (O-)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um dos oito tipos de sangue principais.",
+    "pista2": "Pertence ao grupo O, que não tem antigénios A nem B nos glóbulos vermelhos.",
+    "pista3": "Com o artigo, tem 2 palavras (1 letra e 8 letras) e começa por «O»."
+  },
+  {
+    "id": 26,
+    "pergunta": "De que banda britânica era vocalista Freddie Mercury?",
+    "resposta": "Queen",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Formou-se no século XX.",
+    "pista2": "Formou-se em Londres, na década de 1970.",
+    "pista3": "Começa por «Q» e tem 5 letras."
+  },
+  {
+    "id": 27,
+    "pergunta": "Quem canta o êxito Blinding Lights?",
+    "resposta": "The Weeknd",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É canadiano, nascido na década de 1990.",
+    "pista3": "Tem 2 palavras (3 e 6 letras) e começa por «T»."
+  },
+  {
+    "id": 28,
+    "pergunta": "Quantas cordas tem uma guitarra clássica normal?",
+    "resposta": "6",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Tem 1 algarismo.",
+    "pista2": "Está entre 3 e 9.",
+    "pista3": "É par e está entre 5 e 7."
+  },
+  {
+    "id": 29,
+    "pergunta": "De que país são os ABBA?",
+    "resposta": "Suécia",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Fica na Europa.",
+    "pista2": "É um país nórdico, vizinho da Noruega.",
+    "pista3": "Começa por «S» e tem 6 letras."
+  },
+  {
+    "id": 30,
+    "pergunta": "Quem é o autor da música Grândola, Vila Morena?",
+    "resposta": "José Afonso (Zeca Afonso)",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É português, nascido na década de 1920.",
+    "pista3": "Numa das formas aceites, tem 2 palavras (4 e 6 letras) e começa por «J»."
+  },
+  {
+    "id": 31,
+    "pergunta": "Qual é a capital da Turquia?",
+    "resposta": "Ancara",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica no interior do país, no planalto central.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 32,
+    "pergunta": "Qual é o planeta mais quente do Sistema Solar?",
+    "resposta": "Vénus",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um planeta rochoso.",
+    "pista2": "Fica entre Mercúrio e a Terra, a contar do Sol.",
+    "pista3": "Começa por «V» e tem 5 letras."
+  },
+  {
+    "id": 33,
+    "pergunta": "Que realizador dirigiu A Origem (Inception) e Interstellar?",
+    "resposta": "Christopher Nolan",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É britânico, nascido na década de 1970.",
+    "pista3": "Tem 2 palavras (11 e 5 letras) e começa por «C»."
+  },
+  {
+    "id": 34,
+    "pergunta": "Qual é o elemento químico com o símbolo W?",
+    "resposta": "Tungsténio (ou volfrâmio)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um metal.",
+    "pista2": "Tem número atómico entre 70 e 80.",
+    "pista3": "Numa das formas aceites, começa por «T» e tem 10 letras."
+  },
+  {
+    "id": 35,
+    "pergunta": "Quais são os dois países da América do Sul que não fazem fronteira com o Brasil?",
+    "resposta": "Chile e Equador",
+    "tema": "geografia",
+    "dificuldade": "dificil",
+    "pista1": "São dois países da América do Sul.",
+    "pista2": "Ambos têm costa no Pacífico.",
+    "pista3": "Tem 3 palavras (5 letras, 1 letra e 7 letras) e começa por «C»."
+  },
+  {
+    "id": 36,
+    "pergunta": "Qual foi o primeiro filme de língua não inglesa a ganhar o Óscar de Melhor Filme?",
+    "resposta": "Parasitas (Parasite)",
+    "tema": "cinema",
+    "dificuldade": "dificil",
+    "pista1": "O título em português está no plural.",
+    "pista2": "É um filme da Coreia do Sul.",
+    "pista3": "O título em português começa por «P» e tem 9 letras."
+  },
+  {
+    "id": 37,
+    "pergunta": "Em que ano caiu o Muro de Berlim?",
+    "resposta": "1989",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1980.",
+    "pista3": "Está depois de 1986 e antes de 1990 e termina em 9."
+  },
+  {
+    "id": 38,
+    "pergunta": "Qual é o osso mais pequeno do corpo humano?",
+    "resposta": "Estribo (no ouvido)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na zona da cabeça.",
+    "pista2": "Faz parte de uma cadeia de três ossos que transmitem o som.",
+    "pista3": "Começa por «E» e tem 7 letras."
+  },
+  {
+    "id": 39,
+    "pergunta": "Que banda lançou o álbum The Dark Side of the Moon?",
+    "resposta": "Pink Floyd",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Formou-se no século XX.",
+    "pista2": "Formou-se em Londres, na década de 1960.",
+    "pista3": "Tem 2 palavras (4 e 5 letras) e começa por «P»."
+  },
+  {
+    "id": 40,
+    "pergunta": "Qual é o único país do mundo cuja bandeira não é retangular nem quadrada?",
+    "resposta": "Nepal",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica entre a China e a Índia.",
+    "pista3": "Começa por «N» e tem 5 letras."
+  },
+  {
+    "id": 41,
+    "pergunta": "Em que temperatura é que Celsius e Fahrenheit marcam exatamente o mesmo valor?",
+    "resposta": "-40 graus",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um número negativo.",
+    "pista2": "Está entre -50 e -30.",
+    "pista3": "Está entre -41 e -39 e termina em 0."
+  },
+  {
+    "id": 42,
+    "pergunta": "Que atriz protagonizou Cisne Negro (Black Swan)?",
+    "resposta": "Natalie Portman",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É uma mulher nascida no século XX.",
+    "pista2": "Nasceu no Médio Oriente, na década de 1980.",
+    "pista3": "Tem 2 palavras (7 e 7 letras) e começa por «N»."
+  },
+  {
+    "id": 43,
+    "pergunta": "Como se chama o estreito que separa Espanha de Marrocos?",
+    "resposta": "Estreito de Gibraltar",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma passagem de água entre dois continentes.",
+    "pista2": "Liga o Atlântico ao Mediterrâneo.",
+    "pista3": "Tem 3 palavras (8, 2 e 9 letras) e começa por «E»."
+  },
+  {
+    "id": 44,
+    "pergunta": "Quantas teclas tem um piano padrão?",
+    "resposta": "88",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 2 algarismos.",
+    "pista2": "Está entre 80 e 99.",
+    "pista3": "Está entre 85 e 90 e termina em 8."
+  },
+  {
+    "id": 45,
+    "pergunta": "Qual é o nome da grande galáxia mais próxima da Via Láctea?",
+    "resposta": "Andrómeda",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "O nome vem da mitologia grega.",
+    "pista2": "É uma galáxia espiral.",
+    "pista3": "Começa por «A» e tem 9 letras."
+  },
+  {
+    "id": 46,
+    "pergunta": "Na mitologia grega, quem é o deus do submundo?",
+    "resposta": "Hades",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma divindade masculina da mitologia clássica.",
+    "pista2": "É um dos irmãos mais velhos de Zeus.",
+    "pista3": "Começa por «H» e tem 5 letras."
+  },
+  {
+    "id": 47,
+    "pergunta": "Qual é o gás mais abundante na atmosfera da Terra?",
+    "resposta": "Azoto (nitrogénio)",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um elemento químico não metálico.",
+    "pista2": "Tem número atómico entre 5 e 10.",
+    "pista3": "Numa das formas aceites, começa por «A» e tem 5 letras."
+  },
+  {
+    "id": 48,
+    "pergunta": "Qual é a capital da Nova Zelândia?",
+    "resposta": "Wellington",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma cidade portuária.",
+    "pista2": "Fica no extremo sul da Ilha do Norte.",
+    "pista3": "Começa por «W» e tem 10 letras."
+  },
+  {
+    "id": 49,
+    "pergunta": "Que país ganhou o primeiro Campeonato do Mundo de Futebol, em 1930?",
+    "resposta": "Uruguai",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na América do Sul.",
+    "pista2": "Fica entre a Argentina e o Brasil.",
+    "pista3": "Começa por «U» e tem 7 letras."
+  },
+  {
+    "id": 50,
+    "pergunta": "Qual é a especiaria mais cara do mundo por peso?",
+    "resposta": "Açafrão",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "Vem de uma flor.",
+    "pista2": "A flor é lilás e só se usa uma pequena parte dela.",
+    "pista3": "Começa por «A» e tem 7 letras."
+  },
+  {
+    "id": 51,
+    "pergunta": "Quem escreveu o livro 1984?",
+    "resposta": "George Orwell",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É britânico, nascido na década de 1900.",
+    "pista3": "Tem 2 palavras (6 e 6 letras) e começa por «G»."
+  },
+  {
+    "id": 52,
+    "pergunta": "Em informática, o que significam as letras HTTP?",
+    "resposta": "Hypertext Transfer Protocol",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma expressão em inglês.",
+    "pista2": "Tem a ver com a forma como se acede a páginas da Web.",
+    "pista3": "Tem 3 palavras (9, 8 e 8 letras) e começa por «H»."
+  },
+  {
+    "id": 53,
+    "pergunta": "Quem pintou o quadro Guernica?",
+    "resposta": "Pablo Picasso",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É espanhol, nascido na década de 1880.",
+    "pista3": "Tem 2 palavras (5 e 7 letras) e começa por «P»."
+  },
+  {
+    "id": 54,
+    "pergunta": "Qual é o ponto mais alto de Portugal continental?",
+    "resposta": "Torre (Serra da Estrela)",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no interior do país, na região Centro.",
+    "pista2": "Fica a mais de 1900 metros de altitude.",
+    "pista3": "A palavra principal começa por «T» e tem 5 letras."
+  },
+  {
+    "id": 55,
+    "pergunta": "Em que desporto se usam os termos birdie e eagle?",
+    "resposta": "Golfe",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um desporto jogado ao ar livre.",
+    "pista2": "Usa tacos e uma bola pequena.",
+    "pista3": "Começa por «G» e tem 5 letras."
+  },
+  {
+    "id": 56,
+    "pergunta": "Como se chama o criador japonês de Super Mario e The Legend of Zelda?",
+    "resposta": "Shigeru Miyamoto",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É japonês, nascido na década de 1950.",
+    "pista3": "Tem 2 palavras (7 e 8 letras) e começa por «S»."
+  },
+  {
+    "id": 57,
+    "pergunta": "Qual é o nome do hotel em The Shining?",
+    "resposta": "Hotel Overlook",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um lugar fictício.",
+    "pista2": "É um edifício isolado nas montanhas, nos Estados Unidos.",
+    "pista3": "Tem 2 palavras (5 e 8 letras) e começa por «H»."
+  },
+  {
+    "id": 58,
+    "pergunta": "De que artista é o álbum Thriller, lançado em 1982?",
+    "resposta": "Michael Jackson",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1950.",
+    "pista3": "Tem 2 palavras (7 e 7 letras) e começa por «M»."
+  },
+  {
+    "id": 59,
+    "pergunta": "Quem foi a primeira mulher a ganhar um Prémio Nobel?",
+    "resposta": "Marie Curie",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "É uma mulher nascida no século XIX.",
+    "pista2": "Nasceu na Polónia, na década de 1860.",
+    "pista3": "Tem 2 palavras (5 e 5 letras) e começa por «M»."
+  },
+  {
+    "id": 60,
+    "pergunta": "Como se chamava a missão espacial que levou os primeiros astronautas à Lua em 1969?",
+    "resposta": "Apollo 11",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É uma missão espacial dos Estados Unidos.",
+    "pista2": "Fez parte de um programa que decorreu entre 1961 e 1972.",
+    "pista3": "Começa por «A» e tem 6 letras, seguidas de um número."
+  },
+  {
+    "id": 61,
+    "pergunta": "Qual é a capital de Marrocos?",
+    "resposta": "Rabat",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no norte de África.",
+    "pista2": "Fica na costa do Atlântico.",
+    "pista3": "Começa por «R» e tem 5 letras."
+  },
+  {
+    "id": 62,
+    "pergunta": "Qual é o único planeta do Sistema Solar com densidade média menor que a da água?",
+    "resposta": "Saturno",
+    "tema": "ciência",
+    "dificuldade": "dificil",
+    "pista1": "É um planeta exterior.",
+    "pista2": "É o sexto planeta a contar do Sol.",
+    "pista3": "Começa por «S» e tem 7 letras."
+  },
+  {
+    "id": 63,
+    "pergunta": "Qual é o rio mais comprido da Europa?",
+    "resposta": "Volga",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É um rio da Europa.",
+    "pista2": "Corre no maior país do mundo.",
+    "pista3": "Começa por «V» e tem 5 letras."
+  },
+  {
+    "id": 64,
+    "pergunta": "Quem escreveu Crime e Castigo?",
+    "resposta": "Fiódor Dostoiévski",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É russo, nascido na década de 1820.",
+    "pista3": "Tem 2 palavras (6 e 11 letras) e começa por «F»."
+  },
+  {
+    "id": 65,
+    "pergunta": "Na mitologia nórdica, como se chama a árvore gigante que liga os nove mundos?",
+    "resposta": "Yggdrasil",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "O nome é de origem nórdica.",
+    "pista2": "É uma árvore sagrada, um freixo.",
+    "pista3": "Começa por «Y» e tem 9 letras."
+  },
+  {
+    "id": 66,
+    "pergunta": "Qual foi o primeiro filme de animação nomeado para o Óscar de Melhor Filme?",
+    "resposta": "A Bela e o Monstro (Beauty and the Beast)",
+    "tema": "cinema",
+    "dificuldade": "dificil",
+    "pista1": "É um filme baseado num conto de fadas francês.",
+    "pista2": "Estreou-se na década de 1990.",
+    "pista3": "O título em português tem 5 palavras (1 letra, 4 letras, 1 letra, 1 letra e 7 letras) e começa por «A»."
+  },
+  {
+    "id": 67,
+    "pergunta": "Qual era o nome de nascimento de Freddie Mercury?",
+    "resposta": "Farrokh Bulsara",
+    "tema": "música",
+    "dificuldade": "dificil",
+    "pista1": "É o nome de um homem nascido no século XX.",
+    "pista2": "Nasceu em África, na década de 1940.",
+    "pista3": "Tem 2 palavras (7 e 7 letras) e começa por «F»."
+  },
+  {
+    "id": 68,
+    "pergunta": "Quem pintou O Grito?",
+    "resposta": "Edvard Munch",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É norueguês, nascido na década de 1860.",
+    "pista3": "Tem 2 palavras (6 e 5 letras) e começa por «E»."
+  },
+  {
+    "id": 69,
+    "pergunta": "Qual é a unidade de medida da resistência elétrica?",
+    "resposta": "Ohm",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem o nome de uma pessoa.",
+    "pista2": "Tem o nome de um físico alemão.",
+    "pista3": "Começa por «O» e tem 3 letras."
+  },
+  {
+    "id": 70,
+    "pergunta": "Quem criou a World Wide Web (WWW)?",
+    "resposta": "Tim Berners-Lee",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É britânico, nascido na década de 1950.",
+    "pista3": "Tem 2 palavras (3 e 10 letras, sem contar o hífen) e começa por «T»."
+  },
+  {
+    "id": 71,
+    "pergunta": "Em que ano se realizou a conferência de Zamora, em que Afonso VII reconheceu a Afonso Henriques o título de rei?",
+    "resposta": "1143",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XII.",
+    "pista2": "É um ano da década de 1140.",
+    "pista3": "Está depois de 1140 e antes de 1146 e termina em 3."
+  },
+  {
+    "id": 72,
+    "pergunta": "Em que ano começou a Primeira Guerra Mundial?",
+    "resposta": "1914",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1910.",
+    "pista3": "Está depois de 1911 e antes de 1917 e termina em 4."
+  },
+  {
+    "id": 73,
+    "pergunta": "De que planta é feita a tequila?",
+    "resposta": "Agave (agave azul)",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma planta de regiões áridas.",
+    "pista2": "É originária do México.",
+    "pista3": "A palavra principal começa por «A» e tem 5 letras."
+  },
+  {
+    "id": 74,
+    "pergunta": "Em que ano foi lançada a primeira PlayStation no Japão?",
+    "resposta": "1994",
+    "tema": "videojogos",
+    "dificuldade": "dificil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1990.",
+    "pista3": "Está depois de 1991 e antes de 1997 e termina em 4."
+  },
+  {
+    "id": 75,
+    "pergunta": "Quantos jogadores de cada equipa jogam em campo ao mesmo tempo no râguebi tradicional (rugby union)?",
+    "resposta": "15",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 2 algarismos.",
+    "pista2": "Está entre 10 e 20.",
+    "pista3": "Está entre 13 e 17 e termina em 5."
+  },
+  {
+    "id": 76,
+    "pergunta": "Qual é a capital do Cazaquistão?",
+    "resposta": "Astana",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia Central.",
+    "pista2": "Fica no norte do país.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 77,
+    "pergunta": "Qual é o osso mais comprido do corpo humano?",
+    "resposta": "Fémur",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na metade inferior do corpo.",
+    "pista2": "Fica entre a anca e o joelho.",
+    "pista3": "Começa por «F» e tem 5 letras."
+  },
+  {
+    "id": 78,
+    "pergunta": "Quem realizou o filme Pulp Fiction?",
+    "resposta": "Quentin Tarantino",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1960.",
+    "pista3": "Tem 2 palavras (7 e 9 letras) e começa por «Q»."
+  },
+  {
+    "id": 79,
+    "pergunta": "Qual é o elemento químico mais abundante no universo?",
+    "resposta": "Hidrogénio",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um gás à temperatura ambiente.",
+    "pista2": "Tem número atómico entre 1 e 5.",
+    "pista3": "Começa por «H» e tem 10 letras."
+  },
+  {
+    "id": 80,
+    "pergunta": "Em que cidade fica a Sagrada Família?",
+    "resposta": "Barcelona",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "Fica no sul da Europa.",
+    "pista2": "Fica no nordeste de Espanha, junto ao mar.",
+    "pista3": "Começa por «B» e tem 9 letras."
+  },
+  {
+    "id": 81,
+    "pergunta": "Quem compôs As Quatro Estações?",
+    "resposta": "Antonio Vivaldi",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XVII.",
+    "pista2": "É italiano, nascido na década de 1670.",
+    "pista3": "Tem 2 palavras (7 e 7 letras) e começa por «A»."
+  },
+  {
+    "id": 82,
+    "pergunta": "Qual é o lago mais profundo do mundo?",
+    "resposta": "Lago Baikal",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma massa de água na Ásia.",
+    "pista2": "Fica no sul da Sibéria.",
+    "pista3": "Tem 2 palavras (4 e 6 letras) e começa por «L»."
+  },
+  {
+    "id": 83,
+    "pergunta": "Em que planeta fica o Monte Olimpo, a maior montanha conhecida do Sistema Solar?",
+    "resposta": "Marte",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um planeta rochoso.",
+    "pista2": "Fica logo depois da Terra, a contar do Sol.",
+    "pista3": "Começa por «M» e tem 5 letras."
+  },
+  {
+    "id": 84,
+    "pergunta": "Quem escreveu Os Lusíadas?",
+    "resposta": "Luís Vaz de Camões",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um homem que terá nascido no século XVI.",
+    "pista2": "É português e terá nascido na década de 1520.",
+    "pista3": "Tem 4 palavras (4, 3, 2 e 6 letras) e começa por «L»."
+  },
+  {
+    "id": 85,
+    "pergunta": "Em que ano chegou Vasco da Gama à Índia?",
+    "resposta": "1498",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XV.",
+    "pista2": "É um ano da década de 1490.",
+    "pista3": "Está depois de 1495 e antes de 1500 e termina em 8."
+  },
+  {
+    "id": 86,
+    "pergunta": "Qual é, aproximadamente, a velocidade da luz em quilómetros por segundo?",
+    "resposta": "Cerca de 300 000 km/s",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 6 algarismos.",
+    "pista2": "Está entre 250 000 e 350 000 km/s.",
+    "pista3": "Está entre 295 000 e 305 000 km/s."
+  },
+  {
+    "id": 87,
+    "pergunta": "Que artista lançou o álbum Back to Black?",
+    "resposta": "Amy Winehouse",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "É uma mulher nascida no século XX.",
+    "pista2": "É britânica, nascida na década de 1980.",
+    "pista3": "Tem 2 palavras (3 e 9 letras) e começa por «A»."
+  },
+  {
+    "id": 88,
+    "pergunta": "Qual é a moeda oficial do Japão?",
+    "resposta": "Iene",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "É uma moeda da Ásia.",
+    "pista2": "É a moeda de um país formado por ilhas.",
+    "pista3": "Começa por «I» e tem 4 letras."
+  },
+  {
+    "id": 89,
+    "pergunta": "Em que cidade se realizaram os primeiros Jogos Olímpicos da era moderna?",
+    "resposta": "Atenas",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Europa.",
+    "pista2": "Fica no sudeste da Europa, num país com muitas ilhas.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 90,
+    "pergunta": "Que filme ganhou o primeiro Óscar de Melhor Filme de Animação?",
+    "resposta": "Shrek",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um filme estreado no século XXI.",
+    "pista2": "Estreou-se na década de 2000.",
+    "pista3": "Começa por «S» e tem 5 letras."
+  },
+  {
+    "id": 91,
+    "pergunta": "Qual é a capital do Vietname?",
+    "resposta": "Hanói",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica no norte do país, no Sudeste Asiático.",
+    "pista3": "Começa por «H» e tem 5 letras."
+  },
+  {
+    "id": 92,
+    "pergunta": "Quantos cromossomas tem uma célula humana normal?",
+    "resposta": "46",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 2 algarismos.",
+    "pista2": "Está entre 40 e 50.",
+    "pista3": "Está entre 45 e 47 e termina em 6."
+  },
+  {
+    "id": 93,
+    "pergunta": "Quem realizou O Padrinho?",
+    "resposta": "Francis Ford Coppola",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1930.",
+    "pista3": "Tem 3 palavras (7, 4 e 7 letras) e começa por «F»."
+  },
+  {
+    "id": 94,
+    "pergunta": "Qual é a montanha mais alta de África?",
+    "resposta": "Kilimanjaro",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica em África.",
+    "pista2": "Fica no leste de África.",
+    "pista3": "Começa por «K» e tem 11 letras."
+  },
+  {
+    "id": 95,
+    "pergunta": "Que cientista formulou as três leis do movimento?",
+    "resposta": "Isaac Newton",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XVII.",
+    "pista2": "É inglês, nascido na década de 1640.",
+    "pista3": "Tem 2 palavras (5 e 6 letras) e começa por «I»."
+  },
+  {
+    "id": 96,
+    "pergunta": "Qual é o maior deserto quente do mundo?",
+    "resposta": "Saara",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica em África.",
+    "pista2": "Ocupa grande parte do norte de África.",
+    "pista3": "Começa por «S» e tem 5 letras."
+  },
+  {
+    "id": 97,
+    "pergunta": "Quem escreveu Cem Anos de Solidão?",
+    "resposta": "Gabriel García Márquez",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É colombiano, nascido na década de 1920.",
+    "pista3": "Tem 3 palavras (7, 6 e 7 letras) e começa por «G»."
+  },
+  {
+    "id": 98,
+    "pergunta": "Qual é o nome verdadeiro da Lady Gaga?",
+    "resposta": "Stefani Germanotta",
+    "tema": "música",
+    "dificuldade": "dificil",
+    "pista1": "É o nome de uma mulher nascida no século XX.",
+    "pista2": "É norte-americana, nascida na década de 1980.",
+    "pista3": "Tem 2 palavras (7 e 10 letras) e começa por «S»."
+  },
+  {
+    "id": 99,
+    "pergunta": "Em que ano foi o 25 de Abril?",
+    "resposta": "1974",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1970.",
+    "pista3": "Está depois de 1971 e antes de 1977 e termina em 4."
+  },
+  {
+    "id": 100,
+    "pergunta": "Qual é a unidade de medida da potência?",
+    "resposta": "Watt",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem o nome de uma pessoa.",
+    "pista2": "Tem o nome de um engenheiro escocês.",
+    "pista3": "Começa por «W» e tem 4 letras."
+  },
+  {
+    "id": 101,
+    "pergunta": "Qual é a capital da Islândia?",
+    "resposta": "Reiquiavique",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Europa.",
+    "pista2": "Fica numa ilha do Atlântico Norte.",
+    "pista3": "Começa por «R» e tem 12 letras."
+  },
+  {
+    "id": 102,
+    "pergunta": "Que vitamina o corpo produz quando apanha sol?",
+    "resposta": "Vitamina D",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um nutriente de que o corpo precisa em pequenas quantidades.",
+    "pista2": "Dissolve-se em gorduras, não em água.",
+    "pista3": "Tem 2 palavras (8 letras e 1 letra) e começa por «V»."
+  },
+  {
+    "id": 103,
+    "pergunta": "Como se chama a nave pilotada por Han Solo em Star Wars?",
+    "resposta": "Millennium Falcon",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É uma nave de uma saga de ficção científica.",
+    "pista2": "A segunda palavra é o nome de uma ave, em inglês.",
+    "pista3": "Tem 2 palavras (10 e 6 letras) e começa por «M»."
+  },
+  {
+    "id": 104,
+    "pergunta": "Qual é o país mais populoso da América do Sul?",
+    "resposta": "Brasil",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica no hemisfério ocidental.",
+    "pista2": "Fala-se a mesma língua que em Portugal.",
+    "pista3": "Começa por «B» e tem 6 letras."
+  },
+  {
+    "id": 105,
+    "pergunta": "Que futebolista português ganhou a Bola de Ouro em 2000?",
+    "resposta": "Luís Figo",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É português, nascido na década de 1970.",
+    "pista3": "Tem 2 palavras (4 e 4 letras) e começa por «L»."
+  },
+  {
+    "id": 106,
+    "pergunta": "Qual é a capital da Suíça?",
+    "resposta": "Berna",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Europa.",
+    "pista2": "Fica num país sem acesso ao mar.",
+    "pista3": "Começa por «B» e tem 5 letras."
+  },
+  {
+    "id": 107,
+    "pergunta": "Que órgão produz a insulina?",
+    "resposta": "Pâncreas",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica dentro do tronco.",
+    "pista2": "Fica na parte superior do abdómen.",
+    "pista3": "Começa por «P» e tem 8 letras."
+  },
+  {
+    "id": 108,
+    "pergunta": "Quem realizou Jurassic Park?",
+    "resposta": "Steven Spielberg",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1940.",
+    "pista3": "Tem 2 palavras (6 e 9 letras) e começa por «S»."
+  },
+  {
+    "id": 109,
+    "pergunta": "Qual é o maior país do mundo em área?",
+    "resposta": "Rússia",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica no hemisfério norte.",
+    "pista2": "Tem fronteira com a Noruega e com a China.",
+    "pista3": "Começa por «R» e tem 6 letras."
+  },
+  {
+    "id": 110,
+    "pergunta": "Qual é o símbolo químico do sódio?",
+    "resposta": "Na",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um metal.",
+    "pista2": "É um metal alcalino.",
+    "pista3": "Começa por «N» e tem 2 letras."
+  },
+  {
+    "id": 111,
+    "pergunta": "Quem escreveu Dom Quixote?",
+    "resposta": "Miguel de Cervantes",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XVI.",
+    "pista2": "É espanhol, nascido na década de 1540.",
+    "pista3": "Tem 3 palavras (6, 2 e 9 letras) e começa por «M»."
+  },
+  {
+    "id": 112,
+    "pergunta": "Quem pintou A Noite Estrelada?",
+    "resposta": "Vincent van Gogh",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É holandês, nascido na década de 1850.",
+    "pista3": "Tem 3 palavras (7, 3 e 4 letras) e começa por «V»."
+  },
+  {
+    "id": 113,
+    "pergunta": "Em que ano terminou a Segunda Guerra Mundial?",
+    "resposta": "1945",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1940.",
+    "pista3": "Está depois de 1942 e antes de 1948 e termina em 5."
+  },
+  {
+    "id": 114,
+    "pergunta": "Como se chama o vocalista dos U2?",
+    "resposta": "Bono",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É um nome artístico, não o nome de registo.",
+    "pista2": "É de um cantor irlandês, nascido na década de 1960.",
+    "pista3": "Começa por «B» e tem 4 letras."
+  },
+  {
+    "id": 115,
+    "pergunta": "Em que país fica a cidade antiga de Petra?",
+    "resposta": "Jordânia",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica no Médio Oriente, a sul da Síria.",
+    "pista3": "Começa por «J» e tem 8 letras."
+  },
+  {
+    "id": 116,
+    "pergunta": "Quantos planetas tem o Sistema Solar?",
+    "resposta": "8",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Tem 1 algarismo.",
+    "pista2": "Está entre 5 e 9.",
+    "pista3": "É par e está entre 7 e 9."
+  },
+  {
+    "id": 117,
+    "pergunta": "Que clube venceu a primeira edição da Taça dos Clubes Campeões Europeus, em 1956?",
+    "resposta": "Real Madrid",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um clube da Europa.",
+    "pista2": "É de uma capital europeia.",
+    "pista3": "Tem 2 palavras (4 e 6 letras) e começa por «R»."
+  },
+  {
+    "id": 118,
+    "pergunta": "Qual é a língua oficial da China, também conhecida como putonghua?",
+    "resposta": "Mandarim",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma língua da Ásia.",
+    "pista2": "É a língua com mais falantes nativos do mundo.",
+    "pista3": "Começa por «M» e tem 8 letras."
+  },
+  {
+    "id": 119,
+    "pergunta": "Em que filme o Arnold Schwarzenegger diz \"Hasta la vista, baby\"?",
+    "resposta": "Exterminador Implacável 2",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um filme estreado no século XX.",
+    "pista2": "Estreou-se na década de 1990.",
+    "pista3": "Começa por «E» e tem 22 letras, mais um algarismo."
+  },
+  {
+    "id": 120,
+    "pergunta": "Que camada da atmosfera protege a Terra da maior parte dos raios ultravioleta?",
+    "resposta": "Camada de ozono",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na atmosfera, longe do solo.",
+    "pista2": "Fica sobretudo entre 15 e 35 km de altitude.",
+    "pista3": "Tem 3 palavras (6, 2 e 5 letras) e começa por «C»."
+  },
+  {
+    "id": 121,
+    "pergunta": "Qual é a capital da Noruega?",
+    "resposta": "Oslo",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Europa.",
+    "pista2": "É uma capital nórdica.",
+    "pista3": "Começa por «O» e tem 4 letras."
+  },
+  {
+    "id": 122,
+    "pergunta": "Quantos dentes tem um adulto com a dentição completa?",
+    "resposta": "32",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 2 algarismos.",
+    "pista2": "Está entre 30 e 40.",
+    "pista3": "Está entre 31 e 33 e termina em 2."
+  },
+  {
+    "id": 123,
+    "pergunta": "Quem realizou o filme Avatar?",
+    "resposta": "James Cameron",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É canadiano, nascido na década de 1950.",
+    "pista3": "Tem 2 palavras (5 e 7 letras) e começa por «J»."
+  },
+  {
+    "id": 124,
+    "pergunta": "Que cidade é conhecida como a \"Cidade Eterna\"?",
+    "resposta": "Roma",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Europa.",
+    "pista2": "Fica numa península com forma de bota.",
+    "pista3": "Começa por «R» e tem 4 letras."
+  },
+  {
+    "id": 125,
+    "pergunta": "Qual é o símbolo químico do ferro?",
+    "resposta": "Fe",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um metal.",
+    "pista2": "É um metal de transição, muito usado na construção.",
+    "pista3": "Começa por «F» e tem 2 letras."
+  },
+  {
+    "id": 126,
+    "pergunta": "Quem escreveu Romeu e Julieta?",
+    "resposta": "William Shakespeare",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XVI.",
+    "pista2": "É inglês, nascido na década de 1560.",
+    "pista3": "Tem 2 palavras (7 e 11 letras) e começa por «W»."
+  },
+  {
+    "id": 127,
+    "pergunta": "Quem esculpiu a estátua de David, em Florença?",
+    "resposta": "Miguel Ângelo",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XV.",
+    "pista2": "É italiano, nascido na década de 1470.",
+    "pista3": "Tem 2 palavras (6 e 6 letras) e começa por «M»."
+  },
+  {
+    "id": 128,
+    "pergunta": "Em que ano Cristóvão Colombo chegou à América?",
+    "resposta": "1492",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XV.",
+    "pista2": "É um ano da década de 1490.",
+    "pista3": "Está depois de 1489 e antes de 1495 e termina em 2."
+  },
+  {
+    "id": 129,
+    "pergunta": "Que cantor é conhecido como o \"Rei do Rock\"?",
+    "resposta": "Elvis Presley",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É norte-americano, nascido na década de 1930.",
+    "pista3": "Tem 2 palavras (5 e 7 letras) e começa por «E»."
+  },
+  {
+    "id": 130,
+    "pergunta": "Em que país fica o templo de Angkor Wat?",
+    "resposta": "Camboja",
+    "tema": "geografia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica no Sudeste Asiático, entre o Vietname e a Tailândia.",
+    "pista3": "Começa por «C» e tem 7 letras."
+  },
+  {
+    "id": 131,
+    "pergunta": "Qual é a estrela mais próxima da Terra?",
+    "resposta": "O Sol",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um corpo celeste.",
+    "pista2": "É o centro do Sistema Solar.",
+    "pista3": "Com o artigo, tem 2 palavras (1 letra e 3 letras) e começa por «O»."
+  },
+  {
+    "id": 132,
+    "pergunta": "Em que desporto se disputa a Volta a França (Tour de France)?",
+    "resposta": "Ciclismo",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um desporto de resistência.",
+    "pista2": "Pratica-se sobre duas rodas.",
+    "pista3": "Começa por «C» e tem 8 letras."
+  },
+  {
+    "id": 133,
+    "pergunta": "Qual é o maior animal do mundo?",
+    "resposta": "Baleia-azul",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "É um mamífero.",
+    "pista2": "É um mamífero marinho.",
+    "pista3": "Começa por «B» e tem 10 letras (sem contar o hífen)."
+  },
+  {
+    "id": 134,
+    "pergunta": "Em que filme da Disney aparece a canção Let It Go?",
+    "resposta": "Frozen",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "O título é uma palavra inglesa.",
+    "pista2": "Em português significa «congelado».",
+    "pista3": "Começa por «F» e tem 6 letras."
+  },
+  {
+    "id": 135,
+    "pergunta": "Que partícula do átomo tem carga negativa?",
+    "resposta": "Eletrão",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Existe em todos os átomos.",
+    "pista2": "Tem uma massa muito menor do que a do protão.",
+    "pista3": "Começa por «E» e tem 7 letras."
+  },
+  {
+    "id": 136,
+    "pergunta": "Qual é a capital da Hungria?",
+    "resposta": "Budapeste",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Europa.",
+    "pista2": "Fica na Europa Central, num país sem costa.",
+    "pista3": "Começa por «B» e tem 9 letras."
+  },
+  {
+    "id": 137,
+    "pergunta": "Quantas cavidades tem o coração humano?",
+    "resposta": "4",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Tem 1 algarismo.",
+    "pista2": "Está entre 2 e 6.",
+    "pista3": "É par e está entre 3 e 5."
+  },
+  {
+    "id": 138,
+    "pergunta": "Quem realizou o filme Psico (Psycho)?",
+    "resposta": "Alfred Hitchcock",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É britânico, nascido na década de 1890.",
+    "pista3": "Tem 2 palavras (6 e 9 letras) e começa por «A»."
+  },
+  {
+    "id": 139,
+    "pergunta": "Qual é a montanha mais alta do mundo?",
+    "resposta": "Evereste",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Fica na fronteira entre dois países asiáticos.",
+    "pista3": "Começa por «E» e tem 8 letras."
+  },
+  {
+    "id": 140,
+    "pergunta": "Qual é o símbolo químico da prata?",
+    "resposta": "Ag",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "É um metal.",
+    "pista2": "É um metal precioso, branco e brilhante.",
+    "pista3": "Começa por «A» e tem 2 letras."
+  },
+  {
+    "id": 141,
+    "pergunta": "Quem escreveu O Principezinho?",
+    "resposta": "Antoine de Saint-Exupéry",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Foi escritor e piloto.",
+    "pista2": "É francês, nascido na década de 1900.",
+    "pista3": "Tem 3 palavras (7, 2 e 12 letras, sem contar o hífen) e começa por «A»."
+  },
+  {
+    "id": 142,
+    "pergunta": "Quem pintou A Persistência da Memória, o quadro dos relógios derretidos?",
+    "resposta": "Salvador Dalí",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XX.",
+    "pista2": "É espanhol, nascido na década de 1900.",
+    "pista3": "Tem 2 palavras (8 e 4 letras) e começa por «S»."
+  },
+  {
+    "id": 143,
+    "pergunta": "Em que ano foi implantada a República em Portugal?",
+    "resposta": "1910",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "Está entre 1905 e 1915.",
+    "pista3": "Está depois de 1909 e antes de 1913 e termina em 0."
+  },
+  {
+    "id": 144,
+    "pergunta": "Que banda cantou Hey Jude?",
+    "resposta": "The Beatles",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "É uma banda formada no século XX.",
+    "pista2": "Formou-se em Liverpool, na década de 1960.",
+    "pista3": "Tem 2 palavras (3 e 7 letras) e começa por «T»."
+  },
+  {
+    "id": 145,
+    "pergunta": "Em que país fica o Taj Mahal?",
+    "resposta": "Índia",
+    "tema": "geografia",
+    "dificuldade": "facil",
+    "pista1": "Fica na Ásia.",
+    "pista2": "Faz fronteira com o Paquistão e com a China.",
+    "pista3": "Começa por «I» e tem 5 letras."
+  },
+  {
+    "id": 146,
+    "pergunta": "Quanto tempo demora, aproximadamente, a luz do Sol a chegar à Terra?",
+    "resposta": "Cerca de 8 minutos",
+    "tema": "ciência",
+    "dificuldade": "intermedia",
+    "pista1": "Dura menos de 60 minutos.",
+    "pista2": "Está entre 5 e 10 minutos.",
+    "pista3": "Está entre 7 e 9 minutos."
+  },
+  {
+    "id": 147,
+    "pergunta": "Quantos jogadores de cada equipa estão em campo no basquetebol?",
+    "resposta": "5",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Tem 1 algarismo.",
+    "pista2": "Está entre 3 e 7.",
+    "pista3": "É ímpar e está entre 4 e 6."
+  },
+  {
+    "id": 148,
+    "pergunta": "Qual é o único mamífero capaz de voar?",
+    "resposta": "Morcego",
+    "tema": "ciência",
+    "dificuldade": "facil",
+    "pista1": "Tem sangue quente e pelo.",
+    "pista2": "É ativo sobretudo à noite.",
+    "pista3": "Começa por «M» e tem 7 letras."
+  },
+  {
+    "id": 149,
+    "pergunta": "Em que filme da Pixar um rato cozinha num restaurante em Paris?",
+    "resposta": "Ratatui (Ratatouille)",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "O título original é uma palavra francesa.",
+    "pista2": "É também o nome de um prato de legumes.",
+    "pista3": "O título em português começa por «R» e tem 7 letras."
+  },
+  {
+    "id": 150,
+    "pergunta": "Quem patenteou o telefone em 1876?",
+    "resposta": "Alexander Graham Bell",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um homem nascido no século XIX.",
+    "pista2": "É escocês, nascido na década de 1840.",
+    "pista3": "Tem 3 palavras (9, 6 e 4 letras) e começa por «A»."
+  }
+]

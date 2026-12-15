@@ -1,0 +1,567 @@
+/**
+ * Regras de uma sala do Hunch, sem rede: jogadores, lobby, sorteio do apresentador, botão de resposta,
+ * avaliação, tentativas seguidas, pistas e progressão das rondas. As ações lançam GameError quando não
+ * são permitidas. As mudanças feitas por temporizadores (fim do sorteio, pistas, ronda seguinte) chamam
+ * onChange para a camada de rede as enviar aos jogadores.
+ */
+import { pickQuestions, randomItem } from './questions.js';
+
+/** Fases da sala, pela ordem em que acontecem numa partida. */
+export const PHASES = Object.freeze({
+  LOBBY: 'lobby',
+  DRAW: 'draw',
+  QUESTION: 'question',
+  ROUND_END: 'roundEnd',
+  FINISHED: 'finished',
+});
+
+/** Erro esperado, mostrado ao utilizador (mensagem em pt-PT). */
+export class GameError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
+const MAX_NAME_LENGTH = 20;
+
+  /**
+ * rng e now podem ser substituídos nos testes (sorteio previsível e relógio falso). Cada sala guarda o seu
+ * estado só em memória.
+ */
+export class Room {
+  constructor({ code, bank, config, rng = Math.random, now = Date.now, onChange = () => {} }) {
+    this.code = code;
+    this.bank = bank;
+    this.config = config;
+    this.rng = rng;
+    this.now = now;
+    this.onChange = onChange;
+
+    this.players = new Map(); // id -> { id, name, ready, connected, score, joinedAt }
+    this.hostId = null;
+    this.phase = PHASES.LOBBY;
+    this.round = 0;
+    this.drawCount = 0; // número de sorteios feitos; o ecrã do sorteio recomeça a animação quando muda
+    this.usedQuestionIds = new Set(); // perguntas já usadas em todas as partidas desta sala
+    this.matchQuestionIds = new Set(); // perguntas já usadas só nesta partida
+    this.presenterId = null;
+    this.question = null; // estado da ronda atual, ver _startRound
+    this.lastResult = null;
+    this.history = []; // { round, winnerId, reason } de cada ronda terminada desta partida (folha de pontos)
+    this.timers = new Set();
+    this.answerTimer = null; // temporizador dos 3 s para responder (também guardado em this.timers)
+    this.answerSeq = 0; // aumenta em cada vitória no botão, para detetar uma avaliação atrasada
+  }
+
+  // ---------- players ----------
+
+  /**
+   * Entra na sala ou volta a entrar. Um jogador que regressa mantém os pontos. Se o nome for igual ao de um
+   * jogador desligado, é tratado como esse jogador a voltar (o telemóvel pode ter perdido o identificador).
+   */
+  addPlayer({ id, name }) {
+    const cleanName = String(name ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_NAME_LENGTH);
+    if (!cleanName) throw new GameError('NAME_REQUIRED', 'Escreve o teu nome.');
+
+    let player = this.players.get(id);
+    if (!player) {
+      // Mesmo nome de um jogador desligado: trata-se como esse jogador a voltar.
+      const sameName = [...this.players.values()].find((p) => p.name.toLowerCase() === cleanName.toLowerCase());
+      if (sameName && sameName.connected) {
+        throw new GameError('NAME_TAKEN', 'Já há alguém com esse nome nesta sala.');
+      }
+      player = sameName;
+    }
+
+    if (player) {
+      const wasConnected = player.connected;
+      player.connected = true;
+      // O apresentador voltou enquanto alguém estava a responder: não há novos 3 s, a resposta passa
+      // logo a "à espera da avaliação", para ele só ter de avaliar.
+      if (!wasConnected && player.id === this.presenterId && this.phase === PHASES.QUESTION && this.question?.buzzedBy) {
+        this.question.awaitingJudgement = true;
+      }
+    } else {
+      player = { id, name: cleanName, ready: false, connected: true, score: 0, joinedAt: this.now() };
+      this.players.set(id, player);
+    }
+    // Se não há anfitrião ligado, quem entra (ou volta) passa a ser o anfitrião.
+    if (!this.hostId || !this.players.get(this.hostId)?.connected) this.hostId = player.id;
+    return player;
+  }
+
+  /** Perda de ligação: o jogador fica guardado (com os pontos) para poder voltar. */
+  disconnect(playerId) {
+    const player = this.players.get(playerId);
+    if (!player) return;
+    player.connected = false;
+    // Ninguém pode avaliar enquanto o apresentador está ausente: pára a contagem dos 3 s.
+    if (playerId === this.presenterId && this.phase === PHASES.QUESTION && this.question?.buzzedBy) {
+      this._stopAnswerTimer();
+    }
+    if (this.hostId === playerId) {
+      const next = this.connectedPlayers()[0];
+      if (next) this.hostId = next.id;
+    }
+  }
+
+  /** Saída de propósito: no lobby o jogador é removido; durante a partida fica guardado para a classificação. */
+  leave(playerId) {
+    if (this.phase === PHASES.LOBBY) {
+      this.players.delete(playerId);
+      if (this.hostId === playerId) this.hostId = this.connectedPlayers()[0]?.id ?? null;
+    } else {
+      this.disconnect(playerId);
+    }
+  }
+
+  /** Jogadores ligados, por ordem de entrada (a ordem usada para escolher o anfitrião seguinte). */
+  connectedPlayers() {
+    return [...this.players.values()].filter((p) => p.connected).sort((a, b) => a.joinedAt - b.joinedAt);
+  }
+
+  /** Marca "Pronto" no lobby; o anfitrião só pode começar quando houver jogadores prontos suficientes. */
+  setReady(playerId, ready) {
+    this._requirePlayer(playerId);
+    if (this.phase !== PHASES.LOBBY) throw new GameError('WRONG_PHASE', 'A partida já começou.');
+    this.players.get(playerId).ready = Boolean(ready);
+  }
+
+  readyCount() {
+    return this.connectedPlayers().filter((p) => p.ready).length;
+  }
+
+  /** Verdadeiro se a partida pode começar: no lobby e com jogadores prontos suficientes (2 por omissão). */
+  canStart() {
+    return this.phase === PHASES.LOBBY && this.readyCount() >= this.config.minPlayers;
+  }
+
+  // ---------- match flow ----------
+
+  /** Começa a partida: só o anfitrião, e só com jogadores prontos suficientes. Reinicia pontos e histórico. */
+  startMatch(requesterId) {
+    this._requireHost(requesterId);
+    if (this.phase !== PHASES.LOBBY) throw new GameError('WRONG_PHASE', 'A partida já começou.');
+    if (!this.canStart()) {
+      throw new GameError('NOT_ENOUGH_PLAYERS', 'São precisos pelo menos ' + this.config.minPlayers + ' jogadores prontos.');
+    }
+    for (const p of this.players.values()) p.score = 0;
+    this.round = 0;
+    this.history = [];
+    this.matchQuestionIds = new Set();
+    this.lastResult = null;
+    this._nextRound();
+  }
+
+  /** Passa à ronda seguinte ou termina a partida quando já se jogaram todas (5 por omissão). */
+  _nextRound() {
+    this._clearTimers();
+    if (this.round >= this.config.rounds) {
+      this._finish();
+      return;
+    }
+    this.round += 1;
+    this._startRound(this._takeQuestion());
+  }
+
+  /** Uma pergunta ainda não usada nesta partida, evitando também, enquanto possível, as de partidas anteriores. */
+  _takeQuestion() {
+    const [question] = pickQuestions(this.bank, {
+      count: 1,
+      usedIds: this.usedQuestionIds,
+      exclude: this.matchQuestionIds,
+      rng: this.rng,
+    });
+    this.matchQuestionIds.add(question.id);
+    this.usedQuestionIds.add(question.id);
+    if (this.usedQuestionIds.size >= this.bank.length) {
+      // Banco todo usado: recomeça, mas mantém excluídas as perguntas desta partida.
+      this.usedQuestionIds = new Set(this.matchQuestionIds);
+    }
+    return question;
+  }
+
+  /**
+   * Começa uma ronda: sorteia o apresentador ao acaso entre os jogadores ligados (pode repetir entre rondas)
+   * e mostra o sorteio durante drawMs antes de passar à pergunta.
+   */
+  _startRound(question) {
+    const candidates = this.connectedPlayers();
+    if (candidates.length === 0) {
+      this.phase = PHASES.LOBBY;
+      return;
+    }
+    this.presenterId = randomItem(candidates, this.rng).id;
+    this.drawCount += 1;
+    this.phase = PHASES.DRAW;
+    this.question = {
+      data: question,
+      buzzOpen: false,
+      buzzedBy: null,
+      startedAt: null, // quando as respostas abriram pela primeira vez (início da contagem das pistas)
+      hintsUnlocked: 0,
+      attempts: new Map(), // playerId para total de tentativas nesta pergunta
+      streak: { playerId: null, count: 0 }, // respostas erradas seguidas do mesmo jogador
+      blocked: new Set(),
+      answerSeq: 0, // identificador da vitória no botão atual (ou da última)
+      answerStartedAt: null, // quando começou a contagem dos 3 s atual
+      awaitingJudgement: false, // os 3 s para responder acabaram: à espera que o apresentador avalie
+    };
+    this._stopAnswerTimer();
+    this._schedule(this.config.drawMs, () => {
+      this.phase = PHASES.QUESTION;
+      this.onChange();
+    });
+  }
+
+  /**
+   * O apresentador abre as respostas. Só a primeira vez inicia a contagem das pistas: se as respostas
+   * reabrirem depois de uma Errada, o tempo das pistas continua a contar desde o início.
+   */
+  openBuzz(requesterId) {
+    this._requirePresenter(requesterId);
+    this._requirePhase(PHASES.QUESTION);
+    const q = this.question;
+    if (q.buzzOpen || q.buzzedBy) throw new GameError('ALREADY_OPEN', 'As respostas já estão abertas.');
+    q.buzzOpen = true;
+    if (q.startedAt === null) {
+      q.startedAt = this.now();
+      this._schedule(this.config.hint1Ms, () => this._unlockHint(1));
+      this._schedule(this.config.hint1Ms + this.config.hint2Ms, () => this._unlockHint(2));
+      this._schedule(this.config.hint1Ms + this.config.hint2Ms + this.config.hint3Ms, () => this._unlockHint(3));
+    }
+  }
+
+  /** Desbloqueia a pista n (1 aos 60 s, 2 aos 90 s, 3 aos 120 s). As pistas só são enviadas ao apresentador. */
+  _unlockHint(n) {
+    if (this.phase !== PHASES.QUESTION || !this.question) return;
+    this.question.hintsUnlocked = Math.max(this.question.hintsUnlocked, n);
+    this.onChange();
+  }
+
+  /**
+   * Devolve true se este jogador ganhou o botão. O servidor chama isto pela ordem de chegada, por isso o
+   * primeiro a chegar ganha. O apresentador, quem está bloqueado e quem carrega com o botão fechado não ganham.
+   */
+  buzz(playerId) {
+    this._requirePlayer(playerId);
+    if (this.phase !== PHASES.QUESTION) return false;
+    const q = this.question;
+    if (!q.buzzOpen || q.buzzedBy) return false;
+    if (playerId === this.presenterId) return false;
+    if (q.blocked.has(playerId)) return false;
+    q.buzzedBy = playerId;
+    q.buzzOpen = false;
+    q.answerSeq = ++this.answerSeq;
+    this._startAnswerTimer();
+    return true;
+  }
+
+  /**
+   * O apresentador avalia a resposta atual, dentro dos 3 s ou depois deles, sem limite de tempo.
+   * `answerSeq` (opcional) é o número da resposta que o apresentador viu: se essa resposta já terminou e
+   * entretanto outro jogador carregou, a marcação atrasada é recusada para não avaliar a resposta errada.
+   */
+  judge(requesterId, correct, answerSeq) {
+    this._requirePresenter(requesterId);
+    this._requirePhase(PHASES.QUESTION);
+    const q = this.question;
+    const playerId = q.buzzedBy;
+    if (!playerId) throw new GameError('NO_BUZZ', 'Ainda ninguém carregou no botão.');
+    if (answerSeq !== undefined && answerSeq !== null && answerSeq !== q.answerSeq) {
+      throw new GameError('STALE_ANSWER', 'Essa resposta já terminou.');
+    }
+    this._stopAnswerTimer();
+
+    q.attempts.set(playerId, (q.attempts.get(playerId) ?? 0) + 1);
+
+    if (correct) {
+      const player = this.players.get(playerId);
+      if (player) player.score += 1;
+      this._endRound('correct', playerId);
+      return;
+    }
+
+    // Tentativas seguidas: se o mesmo jogador erra outra vez, a contagem sobe; se outro jogador respondeu
+    // entretanto, a contagem recomeça em 1 para quem errou agora. À 3.ª seguida o jogador fica bloqueado.
+    q.streak = q.streak.playerId === playerId
+      ? { playerId, count: q.streak.count + 1 }
+      : { playerId, count: 1 };
+    if (q.streak.count >= this.config.maxConsecutiveAttempts) q.blocked.add(playerId);
+
+    // Resposta errada: as respostas reabrem logo para quem não está bloqueado.
+    q.buzzedBy = null;
+    q.buzzOpen = true;
+  }
+
+  /**
+   * Os 3 s para responder acabaram. Nada é dado como errado: a resposta continua à espera do
+   * apresentador, que avalia sem limite de tempo. O botão continua fechado para os outros.
+   */
+  _answerTimeEnded() {
+    this.answerTimer = null;
+    const q = this.question;
+    if (this.phase !== PHASES.QUESTION || !q || !q.buzzedBy || q.answerStartedAt === null) return;
+    q.answerStartedAt = null;
+    q.awaitingJudgement = true;
+    this.onChange();
+  }
+
+  /** Inicia os 3 s para responder (ANSWER_MS). */
+  _startAnswerTimer() {
+    this._stopAnswerTimer();
+    const q = this.question;
+    // Ninguém pode avaliar enquanto o apresentador está ausente, por isso não se inicia a contagem.
+    if (!this.players.get(this.presenterId)?.connected) return;
+    q.answerStartedAt = this.now();
+    q.awaitingJudgement = false;
+    const handle = setTimeout(() => {
+      this.timers.delete(handle);
+      if (this.answerTimer === handle) this._answerTimeEnded();
+    }, this.config.answerMs);
+    this.answerTimer = handle;
+    this.timers.add(handle);
+  }
+
+  /** Pára a contagem dos 3 s, sem mexer no estado de "à espera da avaliação". */
+  _stopAnswerTimer() {
+    if (this.answerTimer !== null) {
+      clearTimeout(this.answerTimer);
+      this.timers.delete(this.answerTimer);
+      this.answerTimer = null;
+    }
+    if (this.question) this.question.answerStartedAt = null;
+  }
+
+  /** Fecha a pergunta sem pontos. O anfitrião também o pode fazer se o apresentador se desligou. */
+  closeQuestion(requesterId) {
+    this._requirePlayer(requesterId);
+    if (this.phase !== PHASES.QUESTION && this.phase !== PHASES.DRAW) {
+      throw new GameError('WRONG_PHASE', 'Não há nenhuma pergunta aberta.');
+    }
+    const isPresenter = requesterId === this.presenterId;
+    const hostStandIn = requesterId === this.hostId && this.presenterAway();
+    if (!isPresenter && !hostStandIn) throw new GameError('NOT_PRESENTER', 'Só o apresentador pode fazer isso.');
+    this._endRound('closed', null);
+  }
+
+  /**
+   * Termina a ronda ('correct' com vencedor, ou 'closed' sem pontos), guarda o resultado e regista-o no
+   * histórico da partida. Depois de roundEndMs (6 s) passa à ronda seguinte.
+   */
+  _endRound(reason, winnerId) {
+    this._clearTimers();
+    const q = this.question;
+    this.lastResult = {
+      reason,
+      winnerId,
+      questionId: q.data.id,
+      pergunta: q.data.pergunta,
+      resposta: q.data.resposta,
+    };
+    this.history.push({ round: this.round, winnerId, reason });
+    this.phase = PHASES.ROUND_END;
+    this.question = { ...q, buzzOpen: false };
+    this._schedule(this.config.roundEndMs, () => {
+      this._nextRound();
+      this.onChange();
+    });
+  }
+
+  /** Verdadeiro se o apresentador da ronda atual está desligado. */
+  presenterAway() {
+    if (this.phase !== PHASES.DRAW && this.phase !== PHASES.QUESTION) return false;
+    return !this.players.get(this.presenterId)?.connected;
+  }
+
+  /**
+   * Sorteia outro apresentador quando o atual se desligou. Usa-se uma pergunta nova porque o
+   * apresentador antigo já viu a resposta.
+   */
+  redraw(requesterId) {
+    this._requirePlayer(requesterId);
+    if (!this.presenterAway()) throw new GameError('PRESENTER_HERE', 'O apresentador continua ligado.');
+    this._clearTimers();
+    this._startRound(this._takeQuestion());
+  }
+
+  /** Fim da partida: passa à folha de pontos. */
+  _finish() {
+    this.phase = PHASES.FINISHED;
+    this.presenterId = null;
+    this.question = null;
+  }
+
+  /** Volta ao lobby para uma nova partida, com os pontos e o histórico a zero. Só o anfitrião. */
+  newMatch(requesterId) {
+    this._requireHost(requesterId);
+    this._requirePhase(PHASES.FINISHED);
+    this.phase = PHASES.LOBBY;
+    this.round = 0;
+    this.history = [];
+    this.lastResult = null;
+    for (const p of this.players.values()) p.score = 0;
+  }
+
+  // ---------- read models ----------
+
+  /** Classificação por pontos (do maior para o menor) e, em caso de empate, por nome. */
+  ranking() {
+    return [...this.players.values()]
+      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'pt'))
+      .map(({ id, name, score, connected }) => ({ id, name, score, connected }));
+  }
+
+  /** Tempo decorrido desde que as respostas abriram, pistas já dadas e tempo até à próxima pista. */
+  timerInfo() {
+    const q = this.question;
+    if (!q || q.startedAt === null || this.phase !== PHASES.QUESTION) return null;
+    const elapsedMs = this.now() - q.startedAt;
+    const hint1At = this.config.hint1Ms;
+    const hint2At = this.config.hint1Ms + this.config.hint2Ms;
+    const hint3At = hint2At + this.config.hint3Ms;
+    let nextHintInMs = null;
+    if (q.hintsUnlocked < 1) nextHintInMs = Math.max(0, hint1At - elapsedMs);
+    else if (q.hintsUnlocked < 2) nextHintInMs = Math.max(0, hint2At - elapsedMs);
+    else if (q.hintsUnlocked < 3) nextHintInMs = Math.max(0, hint3At - elapsedMs);
+    return {
+      elapsedMs,
+      hintsUnlocked: q.hintsUnlocked,
+      nextHint: q.hintsUnlocked + 1,
+      nextHintInMs,
+      // Contagem dos 3 s enquanto alguém está a responder (null nos outros casos).
+      answerMs: this.config.answerMs,
+      answerRemainingMs: this._answerRemainingMs(),
+    };
+  }
+
+  /** Milissegundos que faltam dos 3 s para responder, ou null se não há contagem a correr. */
+  _answerRemainingMs() {
+    const q = this.question;
+    if (!q || !q.buzzedBy || q.answerStartedAt === null || this.phase !== PHASES.QUESTION) return null;
+    return Math.max(0, this.config.answerMs - (this.now() - q.answerStartedAt));
+  }
+
+  /** O estado que um jogador pode ver: só o apresentador recebe a resposta e as pistas, para não haver fuga. */
+  viewFor(playerId) {
+    const name = (id) => this.players.get(id)?.name ?? null;
+    const q = this.question;
+    const isPresenter = playerId === this.presenterId && (this.phase === PHASES.DRAW || this.phase === PHASES.QUESTION);
+    const inRound = this.phase === PHASES.DRAW || this.phase === PHASES.QUESTION;
+
+    let question = null;
+    if (q && (inRound || this.phase === PHASES.ROUND_END)) {
+      question = {
+        tema: q.data.tema,
+        dificuldade: q.data.dificuldade,
+        buzzOpen: q.buzzOpen,
+        buzzedBy: q.buzzedBy,
+        buzzedByName: name(q.buzzedBy),
+        hintsUnlocked: q.hintsUnlocked,
+        started: q.startedAt !== null,
+        attempts: [...this.players.values()]
+          .filter((p) => p.id !== this.presenterId)
+          .map((p) => ({
+            id: p.id,
+            name: p.name,
+            total: q.attempts.get(p.id) ?? 0,
+            consecutive: q.streak.playerId === p.id ? q.streak.count : 0,
+            blocked: q.blocked.has(p.id),
+          })),
+        youBlocked: q.blocked.has(playerId),
+        answerSeq: q.answerSeq,
+        answerMs: this.config.answerMs,
+        answerRemainingMs: this._answerRemainingMs(),
+        awaitingJudgement: Boolean(q.buzzedBy) && q.awaitingJudgement,
+      };
+      if (isPresenter) {
+        Object.assign(question, {
+          id: q.data.id,
+          pergunta: q.data.pergunta,
+          resposta: q.data.resposta,
+          hints: [q.data.pista1, q.data.pista2, q.data.pista3].slice(0, q.hintsUnlocked),
+        });
+      }
+    }
+
+    const lastResult = this.lastResult && this.phase === PHASES.ROUND_END
+      ? { ...this.lastResult, winnerName: name(this.lastResult.winnerId) }
+      : null;
+
+    return {
+      code: this.code,
+      phase: this.phase,
+      you: playerId,
+      hostId: this.hostId,
+      isHost: playerId === this.hostId,
+      isPresenter,
+      players: this.connectedPlayers().map(({ id, name: n, ready, score }) => ({ id, name: n, ready, score })),
+      ranking: this.ranking(),
+      readyCount: this.readyCount(),
+      minPlayers: this.config.minPlayers,
+      canStart: this.canStart(),
+      round: this.round,
+      totalRounds: this.config.rounds,
+      maxConsecutiveAttempts: this.config.maxConsecutiveAttempts,
+      drawCount: this.drawCount,
+      drawMs: this.config.drawMs,
+      hintAtMs: [
+        this.config.hint1Ms,
+        this.config.hint1Ms + this.config.hint2Ms,
+        this.config.hint1Ms + this.config.hint2Ms + this.config.hint3Ms,
+      ],
+      presenterId: inRound || this.phase === PHASES.ROUND_END ? this.presenterId : null,
+      presenterName: inRound || this.phase === PHASES.ROUND_END ? name(this.presenterId) : null,
+      presenterAway: this.presenterAway(),
+      question,
+      timer: this.timerInfo(),
+      lastResult,
+      // Histórico só de leitura da partida: quem ganhou cada ronda terminada (para a folha de pontos).
+      roundHistory: this.history.map((h) => ({ ...h })),
+    };
+  }
+
+  /** Liberta os temporizadores quando a sala é apagada. */
+  destroy() {
+    this._clearTimers();
+  }
+
+  // ---------- helpers ----------
+
+  /** Agenda uma mudança e guarda o temporizador para poder ser cancelado. */
+  _schedule(ms, fn) {
+    const handle = setTimeout(() => {
+      this.timers.delete(handle);
+      fn();
+    }, ms);
+    this.timers.add(handle);
+  }
+
+  // Também limpa a contagem dos 3 s: usado quando a ronda acaba, a pergunta muda, o apresentador é
+  // sorteado de novo e quando a sala é destruída.
+  _clearTimers() {
+    for (const handle of this.timers) clearTimeout(handle);
+    this.timers.clear();
+    this.answerTimer = null;
+    if (this.question) this.question.answerStartedAt = null;
+  }
+
+  _requirePlayer(playerId) {
+    if (!this.players.has(playerId)) throw new GameError('NOT_IN_ROOM', 'Não estás nesta sala.');
+  }
+
+  _requireHost(playerId) {
+    this._requirePlayer(playerId);
+    if (playerId !== this.hostId) throw new GameError('NOT_HOST', 'Só o anfitrião da sala pode fazer isso.');
+  }
+
+  _requirePresenter(playerId) {
+    this._requirePlayer(playerId);
+    if (playerId !== this.presenterId) throw new GameError('NOT_PRESENTER', 'Só o apresentador pode fazer isso.');
+  }
+
+  _requirePhase(phase) {
+    if (this.phase !== phase) throw new GameError('WRONG_PHASE', 'Agora não é possível fazer isso.');
+  }
+}

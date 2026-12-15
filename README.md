@@ -1,2 +1,170 @@
-# quiz-buzzer
-Quiz presencial entre amigos: o primeiro a carregar no botão responde. Web app para telemóvel, sem instalação.
+# Hunch
+
+Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cada ronda a app sorteia um apresentador, que lê a pergunta em voz alta; os outros jogadores carregam num botão grande e quem carregar primeiro responde de viva voz. Não é preciso instalar nada nem criar conta: basta abrir um link no browser.
+
+É a primeira versão (MVP). O aspeto visual é propositadamente simples e neutro, porque o design vai ser trabalhado à parte.
+
+## Como funciona o jogo
+
+1. **Criar sala:** um jogador cria uma sala. A app gera um código curto (por exemplo `K7QM`) e um link para partilhar (`/?sala=K7QM`).
+2. **Entrar:** os outros abrem o link (ou escrevem o código), põem o nome e entram. No lobby vê-se quem está ligado e cada um carrega em **Pronto**.
+3. **Começar:** quem criou a sala (o anfitrião) começa a partida quando houver pelo menos 2 jogadores prontos (o apresentador e pelo menos 1 jogador).
+4. **Partida:** uma partida tem **5 rondas** e cada ronda tem **uma pergunta**.
+5. **Sorteio:** no início de cada ronda a app sorteia o apresentador entre todos os jogadores ligados. O sorteio é aleatório, por isso a mesma pessoa pode sair mais do que uma vez.
+6. **Ecrã do apresentador:** vê a pergunta, a resposta certa, as pistas quando ficam disponíveis, quem carregou primeiro, as tentativas de cada jogador e os botões **Iniciar resposta**, **Correta**, **Errada** e **Fechar pergunta**.
+7. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
+8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
+9. **Tempo para responder:** quem carrega primeiro tem **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. O apresentador pode marcar **Correta** ou **Errada** logo, dentro desses 3 segundos. Se os 3 segundos acabarem sem marcação, **nada é dado como errado**: a resposta fica **à espera da avaliação do apresentador**, sem limite de tempo, e o botão continua fechado para os outros. O jogador que respondeu vê «Tempo de resposta acabou» e «à espera da avaliação do apresentador»; os outros jogadores veem «Rui carregou primeiro» e «a aguardar avaliação do apresentador» (durante e depois dos 3 segundos); o apresentador vê «Tempo de resposta acabou, avalia a resposta». Uma marcação para uma resposta que já terminou e foi substituída por outra é recusada. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára; quando ele volta não há novos 3 segundos: a resposta fica à espera da avaliação e ele só tem de avaliar.
+10. **Errada:** os botões voltam a abrir. Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**, e mais **30 segundos** depois (120 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+12. **Fim:** depois das 5 rondas aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
+
+Outros pormenores:
+
+- Em cada partida saem 5 perguntas diferentes, escolhidas ao acaso entre 150. Na mesma sala, as perguntas só se repetem depois de todas terem saído.
+- Se alguém recarregar a página ou perder a ligação, volta a entrar automaticamente como o mesmo jogador (a app guarda um identificador no browser) e mantém os pontos.
+- Se o apresentador se desligar a meio de uma ronda, qualquer jogador pode sortear um novo apresentador. Nesse caso usa-se uma pergunta nova, porque o apresentador anterior já tinha visto a resposta.
+- Se o anfitrião sair, o papel passa para outro jogador ligado.
+- Salas vazias são apagadas ao fim de 10 minutos.
+
+## Stack
+
+- **Servidor:** Node.js, Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. O estado fica só em memória (sem base de dados).
+- **Cliente:** Vue 3 com Vite, pensado primeiro para telemóvel (botões grandes, funciona no Safari do iPhone e no Chrome do Android).
+- **Testes:** `node:test` (o test runner que já vem com o Node) para a lógica do jogo, e um teste de ponta a ponta com `socket.io-client`.
+
+Em produção, o servidor Express também serve a app Vue já compilada, por isso um só comando põe tudo a correr.
+
+## Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 20.19 ou mais recente (recomendado: a versão LTS atual)
+- npm (vem com o Node)
+
+Para confirmar as versões:
+
+```bash
+node -v
+npm -v
+```
+
+## Instalação das dependências
+
+Na pasta do projeto:
+
+```bash
+npm install
+```
+
+Isto instala as dependências do servidor e do cliente de uma vez (o projeto usa npm workspaces).
+
+## Correr em desenvolvimento
+
+```bash
+npm run dev
+```
+
+Arranca o servidor na porta 3000 (reinicia sozinho quando alteras o código) e o Vite na porta 5173 (atualiza a página sozinho). Abre **http://localhost:5173**.
+
+## Correr em produção local
+
+```bash
+npm run build
+npm start
+```
+
+O `build` compila a app Vue para `client/dist` e o `start` arranca o servidor, que serve a app e o jogo na porta 3000. Abre **http://localhost:3000**.
+
+Para usar outra porta: `PORT=8080 npm start` (no Windows PowerShell: `$env:PORT=8080; npm start`).
+
+## Jogar com os telemóveis na mesma rede Wi-Fi
+
+1. Liga o computador e os telemóveis à mesma rede Wi-Fi.
+2. Corre `npm run build` e `npm start` no computador. Ao arrancar, o servidor mostra os endereços da rede local, por exemplo:
+
+   ```
+   Na rede local:    http://192.168.1.23:3000
+   ```
+
+3. Nos telemóveis, abre esse endereço no browser. Quem criar a sala pode depois partilhar o link de convite com os outros.
+
+Se precisares de descobrir o IP do computador à mão:
+
+- **Windows:** abre a Linha de comandos e escreve `ipconfig`. Procura "Endereço IPv4" (ou "IPv4 Address") na ligação Wi-Fi.
+- **macOS:** Definições do Sistema > Wi-Fi > Detalhes da rede ligada, ou no Terminal `ipconfig getifaddr en0`.
+
+Em desenvolvimento (`npm run dev`) usa a porta do Vite: `http://192.168.x.x:5173`.
+
+Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do computador a bloquear a porta. No Windows, aceita o aviso da firewall para o Node.js em "redes privadas". Algumas redes públicas ou de empresa também isolam os dispositivos entre si.
+
+## Testes
+
+```bash
+npm test
+```
+
+Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+
+```bash
+npm run smoke
+```
+
+Arranca o servidor a sério com tempos encurtados e simula 4 telemóveis numa partida completa: entrada na sala, carregar ao mesmo tempo, respostas erradas e bloqueio à 3.ª tentativa, as três pistas, a espera pela avaliação depois dos 3 segundos, desligar o apresentador e sortear outro, voltar a entrar com o mesmo jogador, fechar uma pergunta, pódio e nova partida. Se correres `npm run build` antes, também confirma que o servidor serve a página.
+
+## Configuração
+
+Todos os valores têm um valor por defeito e podem ser mudados com variáveis de ambiente:
+
+| Variável | Por defeito | O que faz |
+| --- | --- | --- |
+| `PORT` | 3000 | Porta do servidor |
+| `ROUNDS` | 5 | Rondas por partida |
+| `MIN_PLAYERS` | 2 | Jogadores prontos necessários para começar |
+| `MAX_CONSECUTIVE_ATTEMPTS` | 3 | Tentativas erradas seguidas antes do bloqueio |
+| `HINT1_MS` | 60000 | Tempo até à pista 1 (ms) |
+| `HINT2_MS` | 30000 | Tempo entre a pista 1 e a pista 2 (ms) |
+| `HINT3_MS` | 30000 | Tempo entre a pista 2 e a pista 3 (ms) |
+| `ANSWER_MS` | 3000 | Tempo para responder depois de carregar no botão (ms); ao fim desse tempo a resposta fica à espera da avaliação do apresentador |
+| `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |
+| `ROUND_END_MS` | 6000 | Tempo do ecrã de fim de ronda (ms) |
+| `ROOM_TTL_MS` | 600000 | Tempo até apagar uma sala vazia (ms) |
+
+## Estrutura do projeto
+
+```
+hunch/
+├── package.json            scripts dev, build, start, test e smoke (npm workspaces)
+├── server/
+│   ├── data/perguntas.json banco de 150 perguntas com 3 pistas cada
+│   ├── src/
+│   │   ├── index.js        arranque do servidor e endereços da rede local
+│   │   ├── app.js          Express, Socket.IO e ficheiros da app compilada
+│   │   ├── config.js       configuração por variáveis de ambiente
+│   │   ├── socket.js       eventos Socket.IO ligados às regras do jogo
+│   │   └── game/
+│   │       ├── Room.js         regras do jogo (sem rede, testável)
+│   │       ├── RoomManager.js  códigos de sala e limpeza de salas vazias
+│   │       ├── hints.js        verificação das pistas (letras, intervalos, fugas da resposta)
+│   │       └── questions.js    validação do banco e escolha de perguntas
+│   ├── test/               testes unitários (node:test)
+│   └── scripts/smoke.js    teste de ponta a ponta com 4 jogadores simulados
+└── client/
+    ├── index.html
+    ├── public/favicon.svg
+    └── src/
+        ├── App.vue         escolhe o ecrã conforme a fase do jogo
+        ├── store.js        ligação Socket.IO e estado partilhado
+        ├── tokens.css      cores, espaçamentos e tipografia (variáveis CSS)
+        ├── style.css       estilos dos componentes
+        └── components/     ecrãs: início, lobby, sorteio, apresentador, jogador, fim de ronda, pódio
+```
+
+As regras do jogo estão todas em `server/src/game/Room.js`, separadas do Socket.IO, para poderem ser testadas sem rede. O `socket.js` só traduz eventos em chamadas a essas regras e envia a cada jogador o estado que ele pode ver (a resposta e as pistas só vão para o apresentador).
+
+## Próximos passos
+
+- Aplicar o design system (as cores, espaçamentos e tipos de letra já estão isolados em `client/src/tokens.css`).
+- Publicar online (por exemplo Render, Railway ou Fly.io) para jogar sem estar na mesma rede.
+- Mais perguntas e melhor equilíbrio entre temas e dificuldades (hoje há muitas de ciência e geografia e poucas difíceis).
+- Escolher temas ou dificuldade antes da partida.
+- Guardar salas e classificações numa base de dados (por exemplo Redis), para não se perderem quando o servidor reinicia.
+- Testes da interface (por exemplo com Playwright) e integração contínua no GitHub Actions.

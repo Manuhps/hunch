@@ -1,0 +1,154 @@
+/**
+ * Estado partilhado da app no telemóvel e ligação ao servidor por Socket.IO.
+ * O servidor é a autoridade: o telemóvel só mostra o estado que recebe e envia ações.
+ * O identificador do jogador, o nome e a sala ficam no localStorage para voltar a entrar depois de recarregar.
+ */
+import { reactive } from 'vue';
+import { io } from 'socket.io-client';
+
+// Chaves do localStorage.
+const ID_KEY = 'hunch.playerId';
+const NAME_KEY = 'hunch.name';
+const ROOM_KEY = 'hunch.room';
+
+/**
+ * crypto.randomUUID só existe em HTTPS ou localhost e, na rede local, o jogo corre em HTTP
+ * simples, por isso o identificador é construído com getRandomValues.
+ */
+function newId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Identificador deste telemóvel, criado uma vez e guardado para o servidor reconhecer o jogador quando volta. */
+function storedPlayerId() {
+  let id = localStorage.getItem(ID_KEY);
+  if (!id) {
+    id = newId();
+    localStorage.setItem(ID_KEY, id);
+  }
+  return id;
+}
+
+export const store = reactive({
+  connected: false,
+  everConnected: false, // verdadeiro depois da primeira ligação; o ecrã de entrada só aparece no arranque
+  connectFailed: false, // a primeira ligação falhou (servidor em baixo ou sem rede)
+  state: null, // a sala tal como este jogador a vê (enviada pelo servidor)
+  timer: null, // sinais de contagem enviados pelo servidor
+  error: '',
+  savedName: localStorage.getItem(NAME_KEY) || '',
+});
+
+// Nas páginas de informação abertas num novo separador não se liga ao servidor: se ligasse com o mesmo
+// identificador, o separador do jogo receberia «replaced» e o jogador sairia da sala.
+const INFO_PATHS = ['/regras', '/privacidade', '/termos'];
+const onInfoPage = () => INFO_PATHS.includes(location.pathname.replace(/\/+$/, '') || '/');
+const socket = io({ autoConnect: !onInfoPage() });
+
+/**
+ * Envia um evento e espera a resposta do servidor. Se não houver resposta em 8 s, mostra um erro de ligação
+ * em vez de deixar o botão sem reação.
+ */
+function request(event, payload = {}) {
+  return new Promise((resolve) => {
+    socket.timeout(8000).emit(event, payload, (err, res) => {
+      if (err) res = { ok: false, error: 'Sem resposta do servidor. Verifica a ligação.' };
+      store.error = res.ok ? '' : res.error;
+      resolve(res);
+    });
+  });
+}
+
+/** Guarda a sala e o nome para voltar a entrar automaticamente. */
+function remember(code, name) {
+  localStorage.setItem(ROOM_KEY, code);
+  localStorage.setItem(NAME_KEY, name);
+  store.savedName = name;
+}
+
+socket.on('connect', async () => {
+  store.connected = true;
+  store.everConnected = true;
+  store.connectFailed = false;
+  // Depois de recarregar ou de perder a ligação, volta à mesma sala como o mesmo jogador.
+  const code = localStorage.getItem(ROOM_KEY);
+  const name = localStorage.getItem(NAME_KEY);
+  // Abrir um link de convite para outra sala não deve levar de volta à sala antiga.
+  const linkCode = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
+  if (code && linkCode && linkCode !== code) {
+    localStorage.removeItem(ROOM_KEY);
+    return;
+  }
+  if (code && name) {
+    const res = await request('room:join', { code, name, playerId: storedPlayerId() });
+    if (!res.ok) {
+      localStorage.removeItem(ROOM_KEY);
+      store.state = null;
+    }
+  }
+});
+// Falha ao ligar antes de haver qualquer ligação: mostra a opção de tentar de novo no ecrã de entrada.
+socket.on('connect_error', () => {
+  if (!store.everConnected) store.connectFailed = true;
+});
+
+socket.on('disconnect', () => {
+  store.connected = false;
+});
+// Estado completo da sala, enviado sempre que algo muda.
+socket.on('state', (state) => {
+  store.state = state;
+  if (state.phase !== 'question') store.timer = null;
+  else if (state.timer) store.timer = state.timer;
+});
+// Sinal de contagem, uma vez por segundo.
+socket.on('timer', (timer) => {
+  store.timer = timer;
+});
+// O mesmo jogador abriu o jogo noutro separador ou dispositivo: esta ligação deixa de ser a ativa.
+socket.on('replaced', () => {
+  store.state = null;
+  store.error = 'Abriste o jogo noutro separador ou dispositivo.';
+});
+
+/** Ações que os ecrãs podem pedir ao servidor. */
+export const actions = {
+  async createRoom(name) {
+    const res = await request('room:create', { name, playerId: storedPlayerId() });
+    if (res.ok) remember(res.code, name);
+    return res;
+  },
+  async joinRoom(code, name) {
+    const res = await request('room:join', { code, name, playerId: storedPlayerId() });
+    if (res.ok) remember(res.code, name);
+    return res;
+  },
+  /** Sai da sala e esquece-a, para não voltar a entrar ao recarregar. */
+  async leaveRoom() {
+    localStorage.removeItem(ROOM_KEY);
+    await request('room:leave');
+    store.state = null;
+    history.replaceState(null, '', '/');
+  },
+  setReady: (ready) => request('player:ready', { ready }),
+  startMatch: () => request('match:start'),
+  openBuzz: () => request('buzz:open'),
+  buzz: () => request('buzz:press'),
+  // O answerSeq permite ao servidor recusar uma marcação de uma resposta que já terminou e foi substituída por outra.
+  judge: (correct) => request('answer:judge', { correct, answerSeq: store.state?.question?.answerSeq }),
+  closeQuestion: () => request('question:close'),
+  redraw: () => request('round:redraw'),
+  newMatch: () => request('match:new'),
+};
+
+/** Link de convite que abre a app com o código da sala já preenchido. */
+export function shareLink(code) {
+  return location.origin + '/?sala=' + code;
+}
+
+/** Tenta ligar outra vez depois de uma falha na primeira ligação. */
+export function retryConnection() {
+  store.connectFailed = false;
+  socket.connect();
+}
