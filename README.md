@@ -27,6 +27,22 @@ Outros pormenores:
 - Se o anfitrião sair, o papel passa para outro jogador ligado.
 - Salas vazias são apagadas ao fim de 10 minutos.
 
+## Publicar no Render
+
+Para jogar pela internet, sem estar na mesma rede Wi-Fi, dá para publicar o Hunch de graça no [Render](https://render.com).
+
+1. Entra em https://render.com e cria conta com o GitHub.
+2. Autoriza o Render a aceder ao repositório `Manuhps/hunch`.
+3. Usa o botão de publicação: https://render.com/deploy?repo=https://github.com/Manuhps/hunch (o repositório é público). Em alternativa, no painel do Render escolhe **New > Blueprint** e seleciona o repositório.
+4. O Render lê o ficheiro `render.yaml`: serviço web gratuito em Frankfurt, Node 22, `npm ci --include=dev && npm run build` para compilar e `npm start` para arrancar. O servidor usa a porta indicada pelo Render na variável `PORT`.
+5. Quando a publicação terminar, o link `https://hunch-xxxx.onrender.com` aparece na página do serviço. É esse link que se partilha com os amigos; eles só precisam de o abrir no browser.
+
+Notas:
+
+- No plano gratuito, o serviço desliga-se ao fim de 15 minutos sem tráfego e demora cerca de um minuto a voltar a ligar no acesso seguinte.
+- As salas ficam só em memória: quando o serviço reinicia, se desliga ou é publicado de novo, as salas e os pontos perdem-se.
+- Cada commit no `main` volta a publicar a app automaticamente.
+
 ## Stack
 
 - **Servidor:** Node.js, Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. O estado fica só em memória (sem base de dados).

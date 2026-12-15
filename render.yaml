@@ -1,0 +1,20 @@
+# Configuração do Render (Blueprint): um serviço web gratuito em Frankfurt que serve o Hunch.
+# Campos conforme a especificação oficial: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: hunch
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Ramo publicado: cada commit no main volta a publicar automaticamente.
+    branch: main
+    # --include=dev é preciso porque, com NODE_ENV=production, o npm ci não instala o Vite (dependência de desenvolvimento).
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # "commit" publica a cada commit no ramo; substitui o antigo "autoDeploy: true".
+    autoDeployTrigger: commit
+    envVars:
+      # Versão do Node (o projeto pede 20.19 ou mais recente).
+      - key: NODE_VERSION
+        value: "22"
