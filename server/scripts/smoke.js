@@ -11,7 +11,7 @@ import { io } from 'socket.io-client';
 
 const PORT = 4000 + Math.floor(Math.random() * 1000);
 const URL_BASE = 'http://localhost:' + PORT;
-const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300 };
+const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 60_000 };
 
 const serverEntry = fileURLToPath(new URL('../src/index.js', import.meta.url));
 const server = spawn(process.execPath, [serverEntry], {

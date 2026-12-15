@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { actions, store } from '../store.js';
 import { DIFFICULTY_LABEL } from '../format.js';
 import TimerBadge from './TimerBadge.vue';
+import AnswerCountdown from './AnswerCountdown.vue';
 import RankingList from './RankingList.vue';
 
 const s = computed(() => store.state);
@@ -28,6 +29,11 @@ function close() {
     </div>
 
     <TimerBadge />
+
+    <AnswerCountdown />
+    <p v-if="q.lastJudgement?.timedOut && !q.buzzedBy" class="timeout-notice">
+      <strong>Tempo esgotado</strong> para {{ q.lastJudgement.playerName }}: conta como resposta errada.
+    </p>
 
     <div v-for="(hint, i) in q.hints" :key="i" class="card card--hint">
       <strong>Pista {{ i + 1 }}</strong> (lê em voz alta): {{ hint }}

@@ -123,9 +123,9 @@ export function registerSocketHandlers(io, manager) {
       return { room: won ? room : null, result: { won } };
     });
 
-    on('answer:judge', ({ correct }) => {
+    on('answer:judge', ({ correct, answerSeq }) => {
       const { room, playerId } = current();
-      room.judge(playerId, correct === true);
+      room.judge(playerId, correct === true, typeof answerSeq === 'number' ? answerSeq : undefined);
       return { room };
     });
 

@@ -8,6 +8,7 @@ export const TEST_CONFIG = Object.freeze({
   hint1Ms: 60_000,
   hint2Ms: 30_000,
   drawMs: 3_000,
+  answerMs: 3_000,
   roundEndMs: 5_000,
   roomTtlMs: 60_000,
 });

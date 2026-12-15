@@ -72,6 +72,14 @@ input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 .timer { text-align: center; font-variant-numeric: tabular-nums; background: var(--color-surface-muted); padding: var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-sm); }
 .timer--soon { color: var(--color-danger); font-weight: var(--weight-medium); }
 
+/* Answer countdown (max. time to answer after buzzing) */
+.answer-timer { background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+.answer-timer__row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.answer-timer__seconds { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.answer-timer__bar { height: 6px; margin-top: var(--space-1); background: var(--color-surface-muted); border-radius: var(--radius-full); overflow: hidden; }
+.answer-timer__fill { height: 100%; background: var(--color-danger); transition: width 100ms linear; }
+.timeout-notice { text-align: center; background: var(--color-danger-soft); color: var(--color-danger); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+
 .draw__name { font-size: var(--text-xxl); font-weight: var(--weight-bold); padding: var(--space-6) 0; min-height: 140px; color: var(--color-text-muted); }
 .draw__name--revealed { color: var(--color-text); }
 

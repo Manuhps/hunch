@@ -2,6 +2,7 @@
 import { computed, watch } from 'vue';
 import { actions, store } from '../store.js';
 import TimerBadge from './TimerBadge.vue';
+import AnswerCountdown from './AnswerCountdown.vue';
 import RankingList from './RankingList.vue';
 import PresenterAway from './PresenterAway.vue';
 
@@ -37,6 +38,12 @@ function press() {
 
     <p class="muted center small">Tema: {{ q.tema }}</p>
     <TimerBadge />
+    <AnswerCountdown />
+    <p v-if="q.lastJudgement?.timedOut && !q.buzzedBy" class="timeout-notice">
+      <strong>Tempo esgotado</strong>
+      <template v-if="q.lastJudgement.playerId === s.you"> para ti</template>
+      <template v-else> para {{ q.lastJudgement.playerName }}</template>: conta como resposta errada.
+    </p>
     <p v-if="q.hintsUnlocked > 0" class="center small">
       O apresentador já tem {{ q.hintsUnlocked === 1 ? 'uma pista' : 'duas pistas' }} para ler.
     </p>

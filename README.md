@@ -14,9 +14,10 @@ Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cad
 6. **Ecrã do apresentador:** vê a pergunta, a resposta certa, as pistas quando ficam disponíveis, quem carregou primeiro, as tentativas de cada jogador e os botões **Iniciar resposta**, **Correta**, **Errada** e **Fechar pergunta**.
 7. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
 8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
-9. **Errada:** os botões voltam a abrir. Cada jogador pode tentar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta.
-10. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**. Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
-11. **Fim:** depois das 5 rondas aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
+9. **Tempo para responder:** quem carrega primeiro tem no máximo **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. Se o apresentador não marcar **Correta** nem **Errada** dentro desse tempo, conta automaticamente como **Errada** (os ecrãs mostram "Tempo esgotado"). Uma marcação do apresentador que chegue depois de o tempo ter acabado é recusada, para não contar duas vezes. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára e recomeça do zero se ele voltar.
+10. **Errada:** os botões voltam a abrir. Cada jogador pode tentar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta.
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**. Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+12. **Fim:** depois das 5 rondas aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
 
@@ -101,7 +102,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro).
+Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo máximo para responder (3 segundos, conta como errada), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro).
 
 ```bash
 npm run smoke
@@ -121,6 +122,7 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 | `MAX_CONSECUTIVE_ATTEMPTS` | 3 | Tentativas erradas seguidas antes do bloqueio |
 | `HINT1_MS` | 60000 | Tempo até à pista 1 (ms) |
 | `HINT2_MS` | 30000 | Tempo entre a pista 1 e a pista 2 (ms) |
+| `ANSWER_MS` | 3000 | Tempo máximo para responder depois de carregar no botão (ms); ao fim desse tempo conta como errada |
 | `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |
 | `ROUND_END_MS` | 6000 | Tempo do ecrã de fim de ronda (ms) |
 | `ROOM_TTL_MS` | 600000 | Tempo até apagar uma sala vazia (ms) |

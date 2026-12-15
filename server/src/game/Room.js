@@ -43,6 +43,8 @@ export class Room {
     this.question = null; // state of the current round, see _startRound
     this.lastResult = null;
     this.timers = new Set();
+    this.answerTimer = null; // handle of the answer countdown (also kept in this.timers)
+    this.answerSeq = 0; // increments on every buzz win, so a late judgement can be detected
   }
 
   // ---------- players ----------
@@ -62,7 +64,12 @@ export class Room {
     }
 
     if (player) {
+      const wasConnected = player.connected;
       player.connected = true;
+      // The presenter came back while someone was answering: give a fresh answer countdown.
+      if (!wasConnected && player.id === this.presenterId && this.phase === PHASES.QUESTION && this.question?.buzzedBy) {
+        this._startAnswerTimer();
+      }
     } else {
       player = { id, name: cleanName, ready: false, connected: true, score: 0, joinedAt: this.now() };
       this.players.set(id, player);
@@ -75,6 +82,10 @@ export class Room {
     const player = this.players.get(playerId);
     if (!player) return;
     player.connected = false;
+    // Nobody can judge while the presenter is away: stop the answer countdown.
+    if (playerId === this.presenterId && this.phase === PHASES.QUESTION && this.question?.buzzedBy) {
+      this._stopAnswerTimer();
+    }
     if (this.hostId === playerId) {
       const next = this.connectedPlayers()[0];
       if (next) this.hostId = next.id;
@@ -169,7 +180,11 @@ export class Room {
       attempts: new Map(), // playerId -> total attempts on this question
       streak: { playerId: null, count: 0 }, // consecutive wrong attempts by one player
       blocked: new Set(),
+      answerSeq: 0, // id of the current (or latest) buzz win
+      answerStartedAt: null, // when the current answer countdown started
+      lastJudgement: null, // { playerId, timedOut } of the latest wrong answer or timeout
     };
+    this._stopAnswerTimer();
     this._schedule(this.config.drawMs, () => {
       this.phase = PHASES.QUESTION;
       this.onChange();
@@ -206,15 +221,27 @@ export class Room {
     if (q.blocked.has(playerId)) return false;
     q.buzzedBy = playerId;
     q.buzzOpen = false;
+    q.answerSeq = ++this.answerSeq;
+    q.lastJudgement = null;
+    this._startAnswerTimer();
     return true;
   }
 
-  judge(requesterId, correct) {
+  /**
+   * Presenter marks the current answer. `answerSeq` (optional) is the buzz the
+   * presenter saw: if the answer already ended (for example by timeout) and
+   * someone else buzzed meanwhile, the late mark is rejected.
+   */
+  judge(requesterId, correct, answerSeq) {
     this._requirePresenter(requesterId);
     this._requirePhase(PHASES.QUESTION);
     const q = this.question;
     const playerId = q.buzzedBy;
     if (!playerId) throw new GameError('NO_BUZZ', 'Ainda ninguém carregou no botão.');
+    if (answerSeq !== undefined && answerSeq !== null && answerSeq !== q.answerSeq) {
+      throw new GameError('STALE_ANSWER', 'Essa resposta já terminou (tempo esgotado).');
+    }
+    this._stopAnswerTimer();
 
     q.attempts.set(playerId, (q.attempts.get(playerId) ?? 0) + 1);
 
@@ -233,6 +260,48 @@ export class Room {
     // Wrong answer: buzzing reopens straight away for whoever is not blocked.
     q.buzzedBy = null;
     q.buzzOpen = true;
+    q.lastJudgement = { playerId, timedOut: false };
+  }
+
+  /** The answer countdown ran out: counts exactly as "Errada". */
+  _answerTimedOut() {
+    this.answerTimer = null;
+    const q = this.question;
+    if (this.phase !== PHASES.QUESTION || !q || !q.buzzedBy || q.answerStartedAt === null) return;
+    const playerId = q.buzzedBy;
+    q.answerStartedAt = null;
+    q.attempts.set(playerId, (q.attempts.get(playerId) ?? 0) + 1);
+    q.streak = q.streak.playerId === playerId
+      ? { playerId, count: q.streak.count + 1 }
+      : { playerId, count: 1 };
+    if (q.streak.count >= this.config.maxConsecutiveAttempts) q.blocked.add(playerId);
+    q.buzzedBy = null;
+    q.buzzOpen = true;
+    q.lastJudgement = { playerId, timedOut: true };
+    this.onChange();
+  }
+
+  _startAnswerTimer() {
+    this._stopAnswerTimer();
+    const q = this.question;
+    // Nobody can judge while the presenter is away.
+    if (!this.players.get(this.presenterId)?.connected) return;
+    q.answerStartedAt = this.now();
+    const handle = setTimeout(() => {
+      this.timers.delete(handle);
+      if (this.answerTimer === handle) this._answerTimedOut();
+    }, this.config.answerMs);
+    this.answerTimer = handle;
+    this.timers.add(handle);
+  }
+
+  _stopAnswerTimer() {
+    if (this.answerTimer !== null) {
+      clearTimeout(this.answerTimer);
+      this.timers.delete(this.answerTimer);
+      this.answerTimer = null;
+    }
+    if (this.question) this.question.answerStartedAt = null;
   }
 
   /** Close the question without points. The host can do it too if the presenter dropped. */
@@ -313,7 +382,21 @@ export class Room {
     let nextHintInMs = null;
     if (q.hintsUnlocked < 1) nextHintInMs = Math.max(0, hint1At - elapsedMs);
     else if (q.hintsUnlocked < 2) nextHintInMs = Math.max(0, hint2At - elapsedMs);
-    return { elapsedMs, hintsUnlocked: q.hintsUnlocked, nextHint: q.hintsUnlocked + 1, nextHintInMs };
+    return {
+      elapsedMs,
+      hintsUnlocked: q.hintsUnlocked,
+      nextHint: q.hintsUnlocked + 1,
+      nextHintInMs,
+      // Answer countdown while someone is answering (null otherwise).
+      answerMs: this.config.answerMs,
+      answerRemainingMs: this._answerRemainingMs(),
+    };
+  }
+
+  _answerRemainingMs() {
+    const q = this.question;
+    if (!q || !q.buzzedBy || q.answerStartedAt === null || this.phase !== PHASES.QUESTION) return null;
+    return Math.max(0, this.config.answerMs - (this.now() - q.answerStartedAt));
   }
 
   /** The state one player is allowed to see (only the presenter gets the answer and hints). */
@@ -343,6 +426,12 @@ export class Room {
             blocked: q.blocked.has(p.id),
           })),
         youBlocked: q.blocked.has(playerId),
+        answerSeq: q.answerSeq,
+        answerMs: this.config.answerMs,
+        answerRemainingMs: this._answerRemainingMs(),
+        lastJudgement: q.lastJudgement
+          ? { ...q.lastJudgement, playerName: name(q.lastJudgement.playerId) }
+          : null,
       };
       if (isPresenter) {
         Object.assign(question, {
@@ -398,9 +487,13 @@ export class Room {
     this.timers.add(handle);
   }
 
+  // Also clears the answer countdown: used when the round ends, the question
+  // changes, the presenter is re-drawn and when the room is destroyed.
   _clearTimers() {
     for (const handle of this.timers) clearTimeout(handle);
     this.timers.clear();
+    this.answerTimer = null;
+    if (this.question) this.question.answerStartedAt = null;
   }
 
   _requirePlayer(playerId) {

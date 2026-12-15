@@ -19,6 +19,8 @@ export function loadConfig(env = process.env) {
     hint1Ms: readNumber(env, 'HINT1_MS', 60_000),
     hint2Ms: readNumber(env, 'HINT2_MS', 30_000),
     drawMs: readNumber(env, 'DRAW_MS', 3_500),
+    // Time the presenter has to mark Correta/Errada after a buzz; when it runs out it counts as Errada.
+    answerMs: readNumber(env, 'ANSWER_MS', 3_000),
     roundEndMs: readNumber(env, 'ROUND_END_MS', 6_000),
     roomTtlMs: readNumber(env, 'ROOM_TTL_MS', 10 * 60_000),
   };
