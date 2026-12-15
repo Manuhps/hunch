@@ -27,6 +27,8 @@ export function loadConfig(env = process.env) {
     // errado: a resposta fica à espera da avaliação do apresentador, que avalia sem limite de tempo.
     answerMs: readNumber(env, 'ANSWER_MS', 3_000),
     roundEndMs: readNumber(env, 'ROUND_END_MS', 6_000),
+    // Tempo em que se mostra "Errada" antes de os botões voltarem a abrir (WRONG_FEEDBACK_MS).
+    wrongFeedbackMs: readNumber(env, 'WRONG_FEEDBACK_MS', 2_000),
     roomTtlMs: readNumber(env, 'ROOM_TTL_MS', 10 * 60_000),
   };
 }

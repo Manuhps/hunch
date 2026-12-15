@@ -204,6 +204,7 @@ export class Room {
       attempts: new Map(), // playerId para total de tentativas nesta pergunta
       streak: { playerId: null, count: 0 }, // respostas erradas seguidas do mesmo jogador
       blocked: new Set(),
+      wrongBy: null, // jogador cuja resposta foi dada como errada, durante o aviso de 2 s
       answerSeq: 0, // identificador da vitória no botão atual (ou da última)
       answerStartedAt: null, // quando começou a contagem dos 3 s atual
       awaitingJudgement: false, // os 3 s para responder acabaram: à espera que o apresentador avalie
@@ -290,9 +291,18 @@ export class Room {
       : { playerId, count: 1 };
     if (q.streak.count >= this.config.maxConsecutiveAttempts) q.blocked.add(playerId);
 
-    // Resposta errada: as respostas reabrem logo para quem não está bloqueado.
+    // Resposta errada: mostra-se o aviso "Errada" durante wrongFeedbackMs (2 s) com os botões fechados,
+    // para ninguém carregar enquanto o aviso aparece; depois os botões reabrem para quem não está bloqueado.
     q.buzzedBy = null;
-    q.buzzOpen = true;
+    q.buzzOpen = false;
+    q.wrongBy = playerId;
+    this._schedule(this.config.wrongFeedbackMs, () => {
+      // Se a pergunta já acabou entretanto, não há nada a reabrir.
+      if (this.phase !== PHASES.QUESTION || this.question !== q || !q.wrongBy) return;
+      q.wrongBy = null;
+      q.buzzOpen = true;
+      this.onChange();
+    });
   }
 
   /**
@@ -474,6 +484,9 @@ export class Room {
         answerMs: this.config.answerMs,
         answerRemainingMs: this._answerRemainingMs(),
         awaitingJudgement: Boolean(q.buzzedBy) && q.awaitingJudgement,
+        // Aviso de resposta errada: quem errou e o nome, ou null fora desses 2 s.
+        wrongBy: q.wrongBy ?? null,
+        wrongByName: q.wrongBy ? name(q.wrongBy) : null,
       };
       if (isPresenter) {
         Object.assign(question, {

@@ -18,6 +18,8 @@ const myScore = computed(() => s.value.ranking.find((p) => p.id === s.value.you)
 
 // Estado do botão, por esta ordem de prioridade: fui o primeiro, estou bloqueado, outro carregou, botão aberto, à espera do apresentador.
 const mode = computed(() => {
+  // Aviso de resposta errada (2 s, com os botões fechados): quem errou vê "Errada", os outros veem quem errou.
+  if (q.value.wrongBy) return q.value.wrongBy === s.value.you ? 'wrongMe' : 'wrongOther';
   if (q.value.buzzedBy === s.value.you) return 'first';
   if (q.value.youBlocked) return 'blocked';
   if (q.value.buzzedBy) return 'other';
@@ -56,7 +58,9 @@ function press() {
 
     <!-- Botão de resposta: o texto muda conforme o estado -->
     <button class="buzzer" :disabled="mode !== 'open'" @pointerdown.prevent="press" @contextmenu.prevent>
-      <template v-if="mode === 'open'">Carregar</template>
+      <template v-if="mode === 'wrongMe'">Errada<br /><small>Os botões voltam a abrir</small></template>
+      <template v-else-if="mode === 'wrongOther'">{{ q.wrongByName }} errou<br /><small>Botões abertos</small></template>
+      <template v-else-if="mode === 'open'">Carregar</template>
       <template v-else-if="mode === 'first' && q.awaitingJudgement">Tempo de<br />resposta acabou</template>
       <template v-else-if="mode === 'first'">És o primeiro!<br /><small>Responde!</small></template>
       <template v-else-if="mode === 'other'">{{ q.buzzedByName }}<br /><small>carregou primeiro</small></template>

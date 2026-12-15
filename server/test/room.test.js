@@ -148,6 +148,7 @@ describe('answers and scoring', () => {
     room.openBuzz(room.presenterId);
     room.buzz(p1);
     room.judge(room.presenterId, false);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     assert.equal(room.players.get(p1).score, 0);
     assert.equal(room.question.buzzOpen, true);
     assert.equal(room.question.buzzedBy, null);
@@ -162,6 +163,7 @@ describe('answers and scoring', () => {
     for (let i = 0; i < 3; i++) {
       assert.equal(room.buzz(p1), true, 'attempt ' + (i + 1));
       room.judge(room.presenterId, false);
+      time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     }
     assert.equal(room.buzz(p1), false);
     assert.equal(room.viewFor(p1).question.youBlocked, true);
@@ -178,6 +180,7 @@ describe('answers and scoring', () => {
     const wrong = (id) => {
       assert.equal(room.buzz(id), true);
       room.judge(room.presenterId, false);
+      time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     };
     wrong(p1);
     wrong(p1);
@@ -195,6 +198,7 @@ describe('answers and scoring', () => {
     for (let i = 0; i < 3; i++) {
       room.buzz(p1);
       room.judge(room.presenterId, false);
+      time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     }
     room.closeQuestion(room.presenterId);
     time.advance(room.config.roundEndMs);
@@ -293,6 +297,7 @@ describe('timer and hints', () => {
     time.advance(40_000);
     room.buzz(p1);
     room.judge(room.presenterId, false);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     time.advance(20_000);
     assert.equal(room.question.hintsUnlocked, 1);
   });
@@ -469,6 +474,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     room.buzz(p1);
     time.advance(room.config.answerMs + 5000);
     room.judge(room.presenterId, false, room.question.answerSeq);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     assert.equal(attemptsOf(room, p1), 1);
     assert.equal(room.question.buzzOpen, true);
     assert.equal(room.question.buzzedBy, null);
@@ -489,6 +495,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     room.buzz(p1);
     time.advance(2000);
     room.judge(room.presenterId, false);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     assert.equal(attemptsOf(room, p1), 1);
     assert.equal(room.question.buzzOpen, true);
     time.advance(10_000);
@@ -522,6 +529,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
       time.advance(room.config.answerMs + 1000);
       assert.equal(room.question.blocked.has(p1), false);
       room.judge(room.presenterId, false);
+      time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     }
     assert.equal(attemptsOf(room, p1), 3);
     assert.equal(room.question.blocked.has(p1), true);
@@ -561,6 +569,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     time.advance(room.config.answerMs + 1000);
     // A resposta continua à espera: uma marcação com o mesmo seq é aceite.
     room.judge(room.presenterId, false, seq);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     assert.equal(attemptsOf(room, p1), 1);
     assert.throws(() => room.judge(room.presenterId, false, seq), { code: 'NO_BUZZ' });
 
@@ -612,6 +621,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     assert.equal(room.viewFor(p1).question.answerRemainingMs, null);
     assert.equal(room.answerTimer, null);
     room.judge(room.presenterId, false, room.question.answerSeq);
+    time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     assert.equal(attemptsOf(room, p1), 1);
     assert.equal(room.question.buzzOpen, true);
   });

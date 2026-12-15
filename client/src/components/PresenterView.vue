@@ -58,7 +58,9 @@ function close() {
 
     <AnswerCountdown />
 
-    <button v-if="waitingToOpen" class="btn btn--primary btn--huge" @click="actions.openBuzz()">Iniciar resposta</button>
+    <!-- Confirmação breve depois de marcar "Errada", enquanto os botões estão fechados (2 s). -->
+    <div v-if="q.wrongBy" class="status wrong-note" role="status"><strong>{{ q.wrongByName }}</strong>: Errada. Os botões voltam a abrir.</div>
+    <button v-else-if="waitingToOpen" class="btn btn--primary btn--huge" @click="actions.openBuzz()">Iniciar resposta</button>
     <div v-else-if="q.buzzOpen" class="status">À espera que alguém carregue…</div>
     <template v-else>
       <div class="ban-first"><span class="tag tag--first">Primeiro</span> <strong>{{ q.buzzedByName }}</strong> carregou primeiro</div>
