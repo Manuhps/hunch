@@ -277,7 +277,7 @@ input::placeholder { color: var(--color-text-3); }
 /* ---- Link "Regras" no cabeçalho e páginas de informação ---- */
 .rules-link { color: var(--color-text-2); font-size: var(--text-xs); letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0 6px 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.home-links { text-align: center; margin: var(--space-4) 0 0; }
+.home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); text-align: center; margin: var(--space-4) 0 0; font-size: var(--text-sm); }
 .home-links a, .info a { color: var(--color-text); text-underline-offset: 3px; }
 .info { gap: var(--space-3); }
 .info .logo { margin-top: var(--space-2); }
@@ -289,7 +289,7 @@ input::placeholder { color: var(--color-text-3); }
 /* ---- Link "Regras" no cabeçalho e páginas de informação ---- */
 .rules-link { color: var(--color-text-2); font-size: var(--text-xs); letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 3px; padding: 6px 0 6px 6px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.home-links { text-align: center; margin: var(--space-4) 0 0; }
+.home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-4); text-align: center; margin: var(--space-4) 0 0; font-size: var(--text-sm); }
 .home-links a, .info a { color: var(--color-text); text-underline-offset: 3px; }
 .info { gap: var(--space-3); }
 .info .logo { margin-top: var(--space-2); }

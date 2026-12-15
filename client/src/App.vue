@@ -14,6 +14,8 @@ import RoundEndView from './components/RoundEndView.vue';
 import PodiumView from './components/PodiumView.vue';
 import { route } from './router.js';
 import RulesView from './components/RulesView.vue';
+import PrivacyView from './components/PrivacyView.vue';
+import TermsView from './components/TermsView.vue';
 import LoadingView from './components/LoadingView.vue';
 
 // Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Continuar".
@@ -38,6 +40,8 @@ const view = computed(() => {
   <main class="app">
     <!-- Páginas de informação: têm URL próprio e não dependem da ligação ao jogo. -->
     <RulesView v-if="route === '/regras'" />
+    <PrivacyView v-else-if="route === '/privacidade'" />
+    <TermsView v-else-if="route === '/termos'" />
     <template v-else>
     <!-- Avisos globais -->
     <LoadingView v-if="!introDone" @continue="introDone = true" />
