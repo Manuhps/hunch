@@ -2,6 +2,7 @@
   Ecrã de quem joga (não é o apresentador) durante a pergunta: botão para carregar, estado de quem carregou primeiro, tentativas seguidas e classificação. A resposta e as pistas nunca chegam a este ecrã.
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed, watch } from 'vue';
 import { actions, store } from '../store.js';
 import TimerBadge from './TimerBadge.vue';
@@ -40,6 +41,7 @@ function press() {
     <header class="round-header">
       <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
       <span class="count"><i></i>{{ myScore }} pts</span>
+          <RulesLink />
     </header>
     <span class="tag tag--accent tag--block">Apresenta: {{ s.presenterName }}</span>
 

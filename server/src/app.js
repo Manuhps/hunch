@@ -29,6 +29,11 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist));
     app.get('/', (_req, res) => res.sendFile('index.html', { root: clientDist }));
+    // Páginas com URL próprio: ao recarregar, o servidor devolve a app e é o cliente que escolhe o ecrã.
+    // Só estes caminhos; o Socket.IO (/socket.io) e a API (/api) não são afetados.
+    for (const page of ['/regras', '/privacidade', '/termos']) {
+      app.get(page, (_req, res) => res.sendFile('index.html', { root: clientDist }));
+    }
   }
 
   const httpServer = createServer(app);

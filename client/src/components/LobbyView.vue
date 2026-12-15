@@ -2,6 +2,7 @@
   Sala de espera: código da sala em 4 quadrados, lista de jogadores com o estado "Pronto" e botão para começar. Só o anfitrião vê "Começar partida".
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed, ref } from 'vue';
 import { actions, shareLink, store } from '../store.js';
 
@@ -58,6 +59,7 @@ async function share() {
     <header class="round-header">
       <span>Sala</span>
       <span class="count"><i></i>{{ s.players.length }} na sala</span>
+          <RulesLink />
     </header>
 
     <div class="tabwrap">

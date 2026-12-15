@@ -2,6 +2,7 @@
   Sorteio do apresentador: mostra os nomes a rodar e depois revela o apresentador que o servidor já sorteou. A animação é só visual; quem decide é o servidor.
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { store } from '../store.js';
 
@@ -41,6 +42,7 @@ onBeforeUnmount(() => {
     <header class="round-header">
       <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
       <span class="count"><i></i>{{ s.players.length }} na sala</span>
+          <RulesLink />
     </header>
     <h2>Quem vai apresentar?</h2>
     <div class="draw__name" :class="{ 'draw__name--revealed': revealed }">{{ shown }}</div>

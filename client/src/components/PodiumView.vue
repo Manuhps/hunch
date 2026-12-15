@@ -2,6 +2,7 @@
   Folha de pontos no fim da partida: uma linha por jogador, uma coluna por ronda (R1 a R5) e o total. As linhas dos vencedores ficam a amarelo e a etiqueta diz quem venceu.
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
 import { podiumLevel } from '../podium.js';
@@ -31,6 +32,7 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
     <header class="round-header">
       <span>Fim da partida</span>
       <span>{{ s.totalRounds }} de {{ s.totalRounds }}</span>
+          <RulesLink />
     </header>
     <h2>Folha de pontos</h2>
 

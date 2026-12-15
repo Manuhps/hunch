@@ -2,6 +2,7 @@
   Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 60, 90 e 120 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
 import { DIFFICULTY_LABEL, formatSeconds } from '../format.js';
@@ -28,6 +29,7 @@ function close() {
     <header class="round-header">
       <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
       <span class="count"><i></i>{{ s.players.length }} na sala</span>
+          <RulesLink />
     </header>
 
     <div class="tabwrap">

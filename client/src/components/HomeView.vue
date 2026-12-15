@@ -52,5 +52,6 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
       </label>
       <button class="btn" :disabled="busy || !code.trim()" @click="join">Entrar</button>
     </template>
+      <p class="home-links"><a href="/regras">Regras do jogo</a></p>
   </section>
 </template>

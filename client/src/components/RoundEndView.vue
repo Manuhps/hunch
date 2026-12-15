@@ -2,6 +2,7 @@
   Fim de uma ronda: mostra quem acertou (ou que a pergunta foi fechada sem pontos), a pergunta e a resposta, e a classificação. Dura alguns segundos e passa sozinho à ronda seguinte.
 -->
 <script setup>
+import RulesLink from './RulesLink.vue';
 import { computed } from 'vue';
 import { store } from '../store.js';
 import RankingList from './RankingList.vue';
@@ -16,6 +17,7 @@ const isLast = computed(() => s.value.round >= s.value.totalRounds);
     <header class="round-header">
       <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
       <span class="count"><i></i>fim da ronda</span>
+          <RulesLink />
     </header>
     <h2 v-if="r.reason === 'correct'">{{ r.winnerId === s.you ? 'Acertaste!' : r.winnerName + ' acertou!' }} <span class="plus">+1</span></h2>
     <h2 v-else>Pergunta fechada sem pontos</h2>

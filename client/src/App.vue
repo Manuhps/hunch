@@ -12,6 +12,8 @@ import PresenterView from './components/PresenterView.vue';
 import PlayerView from './components/PlayerView.vue';
 import RoundEndView from './components/RoundEndView.vue';
 import PodiumView from './components/PodiumView.vue';
+import { route } from './router.js';
+import RulesView from './components/RulesView.vue';
 import LoadingView from './components/LoadingView.vue';
 
 // Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Continuar".
@@ -34,12 +36,16 @@ const view = computed(() => {
 
 <template>
   <main class="app">
+    <!-- Páginas de informação: têm URL próprio e não dependem da ligação ao jogo. -->
+    <RulesView v-if="route === '/regras'" />
+    <template v-else>
     <!-- Avisos globais -->
     <LoadingView v-if="!introDone" @continue="introDone = true" />
     <template v-else>
     <div v-if="!store.connected" class="banner banner--warn">A ligar ao servidor…</div>
     <div v-if="store.error" class="banner banner--error" @click="store.error = ''">{{ store.error }}</div>
     <component :is="view" />
+    </template>
     </template>
   </main>
 </template>
