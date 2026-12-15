@@ -2,6 +2,7 @@
   Ecrã inicial: escrever o nome e criar uma sala ou entrar numa pelo código. Se a página foi aberta por um link de convite (?sala=CODIGO), mostra só o botão para entrar nessa sala.
 -->
 <script setup>
+import LogoHunch from './LogoHunch.vue';
 import { ref } from 'vue';
 import { actions, store } from '../store.js';
 
@@ -30,7 +31,7 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
 
 <template>
   <section class="screen home">
-    <h1 class="logo">Hunch</h1>
+    <LogoHunch />
     <p class="muted">Perguntas, um apresentador e um botão. Quem carregar primeiro responde.</p>
 
     <label class="field">

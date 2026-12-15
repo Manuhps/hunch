@@ -2,6 +2,7 @@
   Página /privacidade: política de privacidade curta e honesta, de acordo com o que a app guarda de facto.
 -->
 <script setup>
+import LogoHunch from './LogoHunch.vue';
 import { onLinkClick } from '../router.js';
 </script>
 
@@ -10,7 +11,7 @@ import { onLinkClick } from '../router.js';
     <header class="info__head">
       <a href="/" class="info__back" @click="onLinkClick($event, '/')">Voltar ao jogo</a>
     </header>
-    <h1 class="logo">Hunch</h1>
+    <LogoHunch />
     <h2>Privacidade</h2>
 
     <h3>O que guardamos</h3>

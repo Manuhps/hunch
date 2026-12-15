@@ -4,6 +4,7 @@
   "Continuar". Se a ligação falhar, mostra uma mensagem calma e a opção de tentar de novo.
 -->
 <script setup>
+import LogoHunch from './LogoHunch.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { retryConnection, store } from '../store.js';
 
@@ -28,7 +29,7 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
 
 <template>
   <section class="screen intro">
-    <h1 class="logo">Hunch</h1>
+    <LogoHunch />
     <div class="intro__text">
       <p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p>
       <p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p>

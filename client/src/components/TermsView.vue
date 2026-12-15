@@ -2,6 +2,7 @@
   Página /termos: termos de utilização curtos e honestos para um jogo de sala entre amigos.
 -->
 <script setup>
+import LogoHunch from './LogoHunch.vue';
 import { onLinkClick } from '../router.js';
 </script>
 
@@ -10,7 +11,7 @@ import { onLinkClick } from '../router.js';
     <header class="info__head">
       <a href="/" class="info__back" @click="onLinkClick($event, '/')">Voltar ao jogo</a>
     </header>
-    <h1 class="logo">Hunch</h1>
+    <LogoHunch />
     <h2>Termos de utilização</h2>
 
     <h3>O jogo</h3>

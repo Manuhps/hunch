@@ -3,6 +3,7 @@
   (5 rondas, mínimo de 2 jogadores prontos, pistas aos 60, 90 e 120 s, 3 s para responder, 3 tentativas seguidas).
 -->
 <script setup>
+import LogoHunch from './LogoHunch.vue';
 import { onLinkClick } from '../router.js';
 
 // Se a página foi aberta num novo separador a partir do jogo, «Voltar ao jogo» fecha esse separador,
@@ -22,7 +23,7 @@ function back(event) {
     <header class="info__head">
       <a href="/" class="info__back" @click="back($event)">Voltar ao jogo</a>
     </header>
-    <h1 class="logo">Hunch</h1>
+    <LogoHunch />
     <h2>Regras do jogo</h2>
 
     <h3>Sala e início</h3>
