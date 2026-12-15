@@ -1,3 +1,6 @@
+<!--
+  Sala de espera: código da sala em 4 quadrados, lista de jogadores com o estado "Pronto" e botão para começar. Só o anfitrião vê "Começar partida".
+-->
 <script setup>
 import { computed, ref } from 'vue';
 import { actions, shareLink, store } from '../store.js';
@@ -7,7 +10,7 @@ const me = computed(() => s.value.players.find((p) => p.id === s.value.you));
 const link = computed(() => shareLink(s.value.code));
 const copied = ref(false);
 
-/** Works on plain HTTP too, where navigator.clipboard is not available. */
+/** Copia texto mesmo em HTTP simples, onde navigator.clipboard não está disponível. */
 function copyText(text) {
   const area = document.createElement('textarea');
   area.value = text;
@@ -27,13 +30,17 @@ function copyText(text) {
   return ok;
 }
 
+/**
+ * Partilha o link da sala: usa a partilha nativa do telemóvel quando existe e, se não existir ou for
+ * cancelada, copia o link para a área de transferência.
+ */
 async function share() {
   if (navigator.share) {
     try {
       await navigator.share({ title: 'Hunch', text: 'Entra na minha sala do Hunch!', url: link.value });
       return;
     } catch {
-      // cancelled: fall through to copying
+      // cancelado: passa a copiar
     }
   }
   if (copyText(link.value)) {
@@ -47,6 +54,7 @@ async function share() {
 
 <template>
   <section class="screen">
+    <!-- Cabeçalho e código da sala -->
     <header class="round-header">
       <span>Sala</span>
       <span class="count"><i></i>{{ s.players.length }} na sala</span>
@@ -62,6 +70,7 @@ async function share() {
       </div>
     </div>
 
+    <!-- Lista de jogadores -->
     <h3>Jogadores</h3>
     <ul class="list">
       <li v-for="p in s.players" :key="p.id" class="list__item">

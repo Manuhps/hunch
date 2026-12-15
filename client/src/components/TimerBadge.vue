@@ -1,3 +1,6 @@
+<!--
+  Etiqueta de tempo no ecrã do jogador: diz quanto falta para a próxima pista, ou o tempo decorrido quando as três pistas já foram dadas.
+-->
 <script setup>
 import { computed } from 'vue';
 import { store } from '../store.js';

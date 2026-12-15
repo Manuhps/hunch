@@ -1,44 +1,46 @@
 /**
- * Checks for the three hints of each question.
+ * Verificações das três pistas de cada pergunta.
  *
- * The hints are "relative": they narrow the answer down without telling a new
- * fact. Hint 1 is vague (continent, century, type), hint 2 is tighter
- * (neighbour, decade, interval) and hint 3 is almost there (first letter,
- * number of letters, narrow interval). Everything that can be computed from
- * the stored answer (letters, word counts, intervals, parity, last digit) is
- * checked here, so a wrong hint stops the server from starting.
+ * As pistas são "relativas": estreitam a resposta sem dizer um facto novo.
+ * A pista 1 é vaga (continente, século, tipo), a pista 2 é mais apertada
+ * (vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra,
+ * número de letras, intervalo curto). Tudo o que se consegue calcular a partir
+ * da resposta guardada (letras, número de palavras, intervalos, paridade, último algarismo)
+ * é verificado aqui, por isso uma pista errada impede o servidor de arrancar.
  */
 
+/** Palavras sem valor para identificar a resposta: não contam como fuga da resposta. */
 const STOPWORDS = new Set([
   'de', 'da', 'do', 'das', 'dos', 'e', 'o', 'a', 'os', 'as', 'um', 'uma', 'em', 'no', 'na', 'nos', 'nas',
   'ou', 'com', 'por', 'para', 'sem', 'que', 'ao',
 ]);
 
+/** Números pequenos por extenso, para detetar uma pista que diga o número por palavras. */
 const NUMBER_WORDS = {
   0: 'zero', 1: 'um', 2: 'dois', 3: 'tres', 4: 'quatro', 5: 'cinco', 6: 'seis', 7: 'sete', 8: 'oito', 9: 'nove',
   10: 'dez', 11: 'onze', 12: 'doze', 13: 'treze', 14: 'catorze', 15: 'quinze', 16: 'dezasseis', 17: 'dezassete',
   18: 'dezoito', 19: 'dezanove', 20: 'vinte',
 };
 
-// "250 000" (groups of three) or a plain number, optionally negative.
+// "250 000" (grupos de três) ou um número simples, com ou sem sinal negativo.
 const NUM = String.raw`-?\d{1,3}(?: \d{3})+|-?\d+`;
 
 const toNumber = (text) => Number(text.replace(/ /g, ''));
 
-/** Lowercase, no accents. */
+/** Minúsculas, sem acentos. */
 export function norm(text) {
   return String(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
-/** Words and numbers of a text, normalised. */
+/** Palavras e números de um texto, normalizados. */
 export function tokens(text) {
   return norm(text).match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
 /**
- * The main accepted form of an answer, as written: without the text in
- * brackets and without alternative titles after " - ". The letter and word
- * hints are computed from this form.
+ * A forma principal aceite de uma resposta, tal como está escrita: sem o texto entre
+ * parênteses e sem títulos alternativos depois de " - ". As pistas de letras e de palavras
+ * são calculadas a partir desta forma.
  */
 export function mainForm(answer) {
   return String(answer)
@@ -49,27 +51,30 @@ export function mainForm(answer) {
     .trim();
 }
 
-/** Words of the main form that contain at least one letter. */
+/** Palavras da forma principal que têm pelo menos uma letra (os números, como em "Apollo 11", ficam de fora). */
 export function mainWords(answer) {
   return mainForm(answer).split(' ').filter((w) => /\p{L}/u.test(w));
 }
 
+/** Número de letras de uma palavra: os acentos contam e o hífen não. */
 export function letterCount(word) {
   return [...word.matchAll(/\p{L}/gu)].length;
 }
 
-/** Numeric answers such as "206", "-40 graus" or "Cerca de 300 000 km/s". */
+/** Respostas numéricas como "206", "-40 graus" ou "Cerca de 300 000 km/s". */
 export function numericAnswer(answer) {
   const m = String(answer).trim().match(/^(?:cerca de\s+)?(-?\d(?:[\d ]*\d)?)(?:\s+(\S.*))?$/i);
   if (!m) return null;
   return { value: toNumber(m[1]), unit: m[2] ?? '' };
 }
 
+/** Todos os números que aparecem numa pista. */
 function numbersIn(hint) {
   return [...hint.matchAll(new RegExp(NUM, 'g'))].map((m) => toNumber(m[0]));
 }
 
 const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+/** Converte um número romano (séculos) num número. */
 function romanToNumber(text) {
   let total = 0;
   for (let i = 0; i < text.length; i++) {
@@ -80,8 +85,9 @@ function romanToNumber(text) {
 }
 
 /**
- * What a hint says about a number: an interval, a digit count, parity and
- * last digit. Fields stay null when the hint says nothing about them.
+ * O que uma pista diz sobre um número: um intervalo, o número de algarismos, a paridade e
+ * o último algarismo. Os campos ficam a null quando a pista não diz nada sobre eles.
+ * A largura (width) serve para confirmar que cada pista é mais apertada do que a anterior.
  */
 export function hintConstraints(hint) {
   let lo = -Infinity;
@@ -130,7 +136,7 @@ export function hintConstraints(hint) {
   return { lo, hi, hasRange, digits, parity, lastDigit, width };
 }
 
-/** True when the hint contains the answer, or a word or number of it. */
+/** Verdadeiro quando a pista contém a resposta, ou uma palavra ou número dela. */
 export function hintLeaks(hint, answer) {
   const numeric = numericAnswer(answer);
   if (numeric) {
@@ -146,7 +152,7 @@ export function hintLeaks(hint, answer) {
   return banned.some((t) => (t.length >= 3 || /^\d{2,}$/.test(t) || single) && inHint.has(t));
 }
 
-/** Everything a hint says about the answer that can be computed, and is wrong. */
+/** Tudo o que uma pista diz sobre a resposta que se consegue calcular e está errado. */
 export function hintFalseClaims(hint, answer) {
   const problems = [];
   const numeric = numericAnswer(answer);
@@ -182,11 +188,12 @@ export function hintFalseClaims(hint, answer) {
   return problems;
 }
 
+/** Pistas que falam de letras ou palavras: só são permitidas na pista 3. */
 const LETTER_HINT = /começa por «|\bletras?\b|\bpalavras\b/i;
 
 /**
- * Style rules of the hints: progressive, relative, no dashes, no emoji.
- * Returns a list of problems (empty when the question is fine).
+ * Regras de estilo das pistas: progressivas, relativas, sem travessões e sem emoji.
+ * Devolve a lista de problemas (vazia quando a pergunta está bem).
  */
 export function hintStyleProblems(q) {
   const problems = [];

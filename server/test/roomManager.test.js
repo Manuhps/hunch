@@ -1,3 +1,6 @@
+/**
+ * Testes do gestor de salas: códigos, pesquisa sem distinguir maiúsculas e limpeza de salas vazias.
+ */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomManager } from '../src/game/RoomManager.js';

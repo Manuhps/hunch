@@ -1,3 +1,7 @@
+<!--
+  Componente principal: escolhe o ecrã a mostrar conforme a fase da sala e o papel do jogador,
+  e mostra os avisos de ligação e de erro por cima de qualquer ecrã.
+-->
 <script setup>
 import { computed } from 'vue';
 import { store } from './store.js';
@@ -9,6 +13,7 @@ import PlayerView from './components/PlayerView.vue';
 import RoundEndView from './components/RoundEndView.vue';
 import PodiumView from './components/PodiumView.vue';
 
+// Ecrã atual. Na pergunta, o apresentador e os jogadores veem ecrãs diferentes.
 const view = computed(() => {
   const s = store.state;
   if (!s) return HomeView;
@@ -25,6 +30,7 @@ const view = computed(() => {
 
 <template>
   <main class="app">
+    <!-- Avisos globais -->
     <div v-if="!store.connected" class="banner banner--warn">A ligar ao servidor…</div>
     <div v-if="store.error" class="banner banner--error" @click="store.error = ''">{{ store.error }}</div>
     <component :is="view" />

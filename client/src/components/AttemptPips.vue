@@ -1,7 +1,10 @@
+<!--
+  Quadrados das tentativas seguidas: os cheios são as tentativas que restam e os tracejados as já usadas.
+-->
 <script setup>
 import { computed } from 'vue';
 
-// Squares for the attempts in a row: filled = attempts left, dashed = used.
+// Quadrados das tentativas seguidas: cheio = tentativas que restam, tracejado = usadas.
 const props = defineProps({
   used: { type: Number, required: true },
   max: { type: Number, required: true },

@@ -1,7 +1,11 @@
+<!--
+  Ecrã inicial: escrever o nome e criar uma sala ou entrar numa pelo código. Se a página foi aberta por um link de convite (?sala=CODIGO), mostra só o botão para entrar nessa sala.
+-->
 <script setup>
 import { ref } from 'vue';
 import { actions, store } from '../store.js';
 
+// Código da sala vindo do link de convite.
 const params = new URLSearchParams(location.search);
 const linkCode = (params.get('sala') || '').toUpperCase();
 
@@ -9,6 +13,7 @@ const name = ref(store.savedName);
 const code = ref(linkCode);
 const busy = ref(false);
 
+/** Valida o nome e executa a ação, bloqueando os botões enquanto o servidor responde. */
 async function run(action) {
   if (!name.value.trim()) {
     store.error = 'Escreve o teu nome.';

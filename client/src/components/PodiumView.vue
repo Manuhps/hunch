@@ -1,17 +1,22 @@
+<!--
+  Folha de pontos no fim da partida: uma linha por jogador, uma coluna por ronda (R1 a R5) e o total. As linhas dos vencedores ficam a amarelo e a etiqueta diz quem venceu.
+-->
 <script setup>
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
 
-// Score sheet ("Folha de pontos"): one row per player, one column per round, and the total.
+// Folha de pontos: uma linha por jogador, uma coluna por ronda e o total.
 const s = computed(() => store.state);
 const rounds = computed(() => Array.from({ length: s.value.totalRounds }, (_, i) => i + 1));
+// Ronda para jogador que a ganhou, a partir do histórico enviado pelo servidor (as rondas fechadas não têm vencedor).
 const wonBy = computed(() => new Map(s.value.roundHistory.filter((h) => h.winnerId).map((h) => [h.round, h.winnerId])));
 
-// Same score, same position ("1, 2, 2, 4").
+// Mesma pontuação, mesma posição ("1, 2, 2, 4").
 const rows = computed(() =>
   s.value.ranking.map((p, i, all) => ({ ...p, pos: all.findIndex((o) => o.score === p.score) + 1 })),
 );
 const topScore = computed(() => s.value.ranking[0]?.score ?? 0);
+// Vencedores: todos os que têm a pontuação mais alta, se alguém tiver pontos.
 const winners = computed(() => (topScore.value > 0 ? s.value.ranking.filter((p) => p.score === topScore.value) : []));
 const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '));
 </script>

@@ -1,3 +1,7 @@
+/**
+ * Testes das regras da sala: lobby, sorteio do apresentador, botão, avaliação, tentativas seguidas, pistas,
+ * contagem dos 3 s para responder e progressão da partida. Usam um relógio falso para controlar o tempo.
+ */
 import { afterEach, beforeEach, describe, test } from 'node:test';
 import { loadConfig } from '../src/config.js';
 import assert from 'node:assert/strict';
@@ -10,7 +14,7 @@ beforeEach(() => {
 });
 afterEach(() => time.restore());
 
-/** Any connected player who is not the presenter. */
+/** Qualquer jogador ligado que não seja o apresentador. */
 const nonPresenters = (room) => room.connectedPlayers().map((p) => p.id).filter((id) => id !== room.presenterId);
 
 describe('players and lobby', () => {
@@ -302,7 +306,7 @@ describe('timer and hints', () => {
     room.openBuzz(room.presenterId);
     room.buzz(p1);
     room.judge(room.presenterId, true);
-    room.config = { ...room.config, roundEndMs: 10 * 60_000 }; // keep the round-end screen
+    room.config = { ...room.config, roundEndMs: 10 * 60_000 }; // mantém o ecrã de fim de ronda
     time.advance(120_000);
     assert.equal(room.question.hintsUnlocked, 0);
   });
@@ -555,7 +559,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     room.buzz(p1);
     const seq = room.viewFor(room.presenterId).question.answerSeq;
     time.advance(room.config.answerMs + 1000);
-    // The answer is still waiting: a mark with the same seq is accepted.
+    // A resposta continua à espera: uma marcação com o mesmo seq é aceite.
     room.judge(room.presenterId, false, seq);
     assert.equal(attemptsOf(room, p1), 1);
     assert.throws(() => room.judge(room.presenterId, false, seq), { code: 'NO_BUZZ' });
@@ -664,7 +668,7 @@ describe('round history (score sheet)', () => {
       { round: 1, winnerId: p1, reason: 'correct' },
       { round: 2, winnerId: null, reason: 'closed' },
     ]);
-    // read-only: changing the copy does not change the room
+    // só de leitura: alterar a cópia não altera a sala
     room.viewFor(p1).roundHistory.pop();
     assert.equal(room.history.length, 2);
   });

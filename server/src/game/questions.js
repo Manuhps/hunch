@@ -1,9 +1,14 @@
+/**
+ * Banco de perguntas: leitura, validação e escolha de perguntas sem repetir. Um banco inválido faz o
+ * servidor falhar logo ao arrancar, em vez de falhar a meio de uma partida.
+ */
 import { readFileSync } from 'node:fs';
 import { hintFalseClaims, hintLeaks, hintStyleProblems } from './hints.js';
 
+/** Campos obrigatórios de cada pergunta, incluindo as três pistas. */
 const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2', 'pista3'];
 
-/** Lowercase and strip accents, so "Vénus" and "venus" compare equal. */
+/** Minúsculas e sem acentos, para "Vénus" e "venus" serem iguais. */
 export function normalize(text) {
   return String(text)
     .normalize('NFD')
@@ -12,7 +17,7 @@ export function normalize(text) {
     .trim();
 }
 
-/** The core of an answer: without the text in brackets and without a leading article. */
+/** O núcleo de uma resposta: sem o texto entre parênteses e sem o artigo inicial. */
 export function answerCore(answer) {
   return normalize(answer)
     .replace(/\(.*?\)/g, '')
@@ -20,7 +25,7 @@ export function answerCore(answer) {
     .trim();
 }
 
-/** True when the hint contains the answer as a whole word or phrase. */
+/** Verdadeiro quando a pista contém a resposta como palavra ou expressão inteira (não como parte de outra palavra). */
 export function hintRevealsAnswer(hint, answer) {
   const core = answerCore(answer);
   if (!core) return false;
@@ -28,7 +33,10 @@ export function hintRevealsAnswer(hint, answer) {
   return new RegExp('(^|[^\\p{L}\\p{N}])' + escaped + '($|[^\\p{L}\\p{N}])', 'u').test(normalize(hint));
 }
 
-/** Throws with every problem found, so a broken question bank fails fast at startup. */
+/**
+ * Verifica ids, campos obrigatórios, pistas repetidas, pistas que revelam a resposta e afirmações falsas
+ * nas pistas. Lança um erro com todos os problemas encontrados, para um banco estragado falhar logo ao arrancar.
+ */
 export function validateBank(bank) {
   const problems = [];
   if (!Array.isArray(bank) || bank.length === 0) {
@@ -63,8 +71,8 @@ export function validateBank(bank) {
 }
 
 /**
- * The real question bank must also follow the style of the hints: from vague
- * to strong, relative, and with every claim that can be computed checked.
+   * O banco real também tem de seguir o estilo das pistas: da mais vaga para a mais forte, relativas,
+ * e com todas as afirmações que se conseguem calcular verificadas.
  */
 export function validateHintStyle(bank) {
   const problems = bank.flatMap((q) => hintStyleProblems(q));
@@ -72,11 +80,12 @@ export function validateHintStyle(bank) {
   return bank;
 }
 
+/** Lê o ficheiro JSON do banco e valida-o (estrutura e estilo das pistas). */
 export function loadBank(path) {
   return validateHintStyle(validateBank(JSON.parse(readFileSync(path, 'utf8'))));
 }
 
-/** Fisher–Yates shuffle on a copy. rng returns a number in [0, 1). */
+/** Baralha uma cópia pelo método de Fisher e Yates. rng devolve um número em [0, 1). */
 export function shuffle(items, rng = Math.random) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -87,8 +96,8 @@ export function shuffle(items, rng = Math.random) {
 }
 
 /**
- * Picks "count" distinct questions. Questions whose id is in usedIds are only
- * used when there are not enough unused ones left; ids in exclude are never used.
+ * Escolhe "count" perguntas distintas. As perguntas cujo id está em usedIds só são usadas quando já não
+ * há suficientes por usar; os ids em exclude nunca são usados.
  */
 export function pickQuestions(bank, { count, usedIds = new Set(), exclude = new Set(), rng = Math.random }) {
   const allowed = bank.filter((q) => !exclude.has(q.id));
@@ -98,7 +107,7 @@ export function pickQuestions(bank, { count, usedIds = new Set(), exclude = new 
   return [...shuffle(unused, rng), ...shuffle(used, rng)].slice(0, count);
 }
 
-/** Uniform random pick, e.g. for the presenter draw. Repeats across rounds are allowed. */
+/** Escolha aleatória uniforme, por exemplo para o sorteio do apresentador. Pode repetir entre rondas. */
 export function randomItem(items, rng = Math.random) {
   if (items.length === 0) return undefined;
   return items[Math.floor(rng() * items.length)];

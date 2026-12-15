@@ -1,19 +1,26 @@
+/**
+ * Estado partilhado da app no telemóvel e ligação ao servidor por Socket.IO.
+ * O servidor é a autoridade: o telemóvel só mostra o estado que recebe e envia ações.
+ * O identificador do jogador, o nome e a sala ficam no localStorage para voltar a entrar depois de recarregar.
+ */
 import { reactive } from 'vue';
 import { io } from 'socket.io-client';
 
+// Chaves do localStorage.
 const ID_KEY = 'hunch.playerId';
 const NAME_KEY = 'hunch.name';
 const ROOM_KEY = 'hunch.room';
 
 /**
- * crypto.randomUUID only exists on HTTPS or localhost, and on the local network
- * the game runs over plain HTTP, so build the id from getRandomValues instead.
+ * crypto.randomUUID só existe em HTTPS ou localhost e, na rede local, o jogo corre em HTTP
+ * simples, por isso o identificador é construído com getRandomValues.
  */
 function newId() {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** Identificador deste telemóvel, criado uma vez e guardado para o servidor reconhecer o jogador quando volta. */
 function storedPlayerId() {
   let id = localStorage.getItem(ID_KEY);
   if (!id) {
@@ -25,14 +32,18 @@ function storedPlayerId() {
 
 export const store = reactive({
   connected: false,
-  state: null, // the room as this player sees it (sent by the server)
-  timer: null, // countdown ticks from the server
+  state: null, // a sala tal como este jogador a vê (enviada pelo servidor)
+  timer: null, // sinais de contagem enviados pelo servidor
   error: '',
   savedName: localStorage.getItem(NAME_KEY) || '',
 });
 
 const socket = io();
 
+/**
+ * Envia um evento e espera a resposta do servidor. Se não houver resposta em 8 s, mostra um erro de ligação
+ * em vez de deixar o botão sem reação.
+ */
 function request(event, payload = {}) {
   return new Promise((resolve) => {
     socket.timeout(8000).emit(event, payload, (err, res) => {
@@ -43,6 +54,7 @@ function request(event, payload = {}) {
   });
 }
 
+/** Guarda a sala e o nome para voltar a entrar automaticamente. */
 function remember(code, name) {
   localStorage.setItem(ROOM_KEY, code);
   localStorage.setItem(NAME_KEY, name);
@@ -51,10 +63,10 @@ function remember(code, name) {
 
 socket.on('connect', async () => {
   store.connected = true;
-  // After a reload or a dropped connection, go back into the same room as the same player.
+  // Depois de recarregar ou de perder a ligação, volta à mesma sala como o mesmo jogador.
   const code = localStorage.getItem(ROOM_KEY);
   const name = localStorage.getItem(NAME_KEY);
-  // Opening an invite link for a different room should not throw you back into the old one.
+  // Abrir um link de convite para outra sala não deve levar de volta à sala antiga.
   const linkCode = (new URLSearchParams(location.search).get('sala') || '').toUpperCase();
   if (code && linkCode && linkCode !== code) {
     localStorage.removeItem(ROOM_KEY);
@@ -71,19 +83,23 @@ socket.on('connect', async () => {
 socket.on('disconnect', () => {
   store.connected = false;
 });
+// Estado completo da sala, enviado sempre que algo muda.
 socket.on('state', (state) => {
   store.state = state;
   if (state.phase !== 'question') store.timer = null;
   else if (state.timer) store.timer = state.timer;
 });
+// Sinal de contagem, uma vez por segundo.
 socket.on('timer', (timer) => {
   store.timer = timer;
 });
+// O mesmo jogador abriu o jogo noutro separador ou dispositivo: esta ligação deixa de ser a ativa.
 socket.on('replaced', () => {
   store.state = null;
   store.error = 'Abriste o jogo noutro separador ou dispositivo.';
 });
 
+/** Ações que os ecrãs podem pedir ao servidor. */
 export const actions = {
   async createRoom(name) {
     const res = await request('room:create', { name, playerId: storedPlayerId() });
@@ -95,6 +111,7 @@ export const actions = {
     if (res.ok) remember(res.code, name);
     return res;
   },
+  /** Sai da sala e esquece-a, para não voltar a entrar ao recarregar. */
   async leaveRoom() {
     localStorage.removeItem(ROOM_KEY);
     await request('room:leave');
@@ -105,13 +122,14 @@ export const actions = {
   startMatch: () => request('match:start'),
   openBuzz: () => request('buzz:open'),
   buzz: () => request('buzz:press'),
-  // answerSeq lets the server reject a mark for an answer that already ended and was replaced by another.
+  // O answerSeq permite ao servidor recusar uma marcação de uma resposta que já terminou e foi substituída por outra.
   judge: (correct) => request('answer:judge', { correct, answerSeq: store.state?.question?.answerSeq }),
   closeQuestion: () => request('question:close'),
   redraw: () => request('round:redraw'),
   newMatch: () => request('match:new'),
 };
 
+/** Link de convite que abre a app com o código da sala já preenchido. */
 export function shareLink(code) {
   return location.origin + '/?sala=' + code;
 }

@@ -1,3 +1,6 @@
+<!--
+  Aviso mostrado quando o apresentador se desligou: permite esperar que volte ou sortear outro apresentador, com uma pergunta nova.
+-->
 <script setup>
 import { actions, store } from '../store.js';
 </script>

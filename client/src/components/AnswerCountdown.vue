@@ -1,15 +1,19 @@
+<!--
+  Contagem dos 3 s para responder, mostrada em todos os ecrãs enquanto alguém está a responder. Desaparece quando os 3 s acabam, porque a resposta passa a esperar pela avaliação.
+-->
 <script setup>
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { store } from '../store.js';
 
-// The server is the authority: it sends the remaining ms with every state change
-// and with each timer tick. Between updates the phone counts down locally so the
-// 3 s are visible without waiting for the next tick.
-const base = ref(null); // remaining ms at the last server update
-const baseAt = ref(0); // local time of that update
+// O servidor é a autoridade: envia os milissegundos que faltam em cada mudança de estado
+// e em cada sinal de contagem. Entre atualizações o telemóvel conta localmente, para os
+// 3 s se verem sem esperar pelo sinal seguinte.
+const base = ref(null); // milissegundos que faltavam na última atualização do servidor
+const baseAt = ref(0); // hora local dessa atualização
 const now = ref(Date.now());
 let interval = null;
 
+/** Lê do estado do servidor o tempo que falta e guarda a hora local em que o recebeu. */
 function sync() {
   const s = store.state;
   const fromTimer = store.timer?.answerRemainingMs;
@@ -44,6 +48,7 @@ const progress = computed(() => {
   return remainingMs.value === null ? 0 : Math.min(100, (remainingMs.value / total) * 100);
 });
 
+// Texto conforme quem vê: o apresentador, quem está a responder ou outro jogador.
 const who = computed(() => {
   const s = store.state;
   if (s.isPresenter) return s.question.buzzedByName + ' está a responder';

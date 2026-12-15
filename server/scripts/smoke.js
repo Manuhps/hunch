@@ -1,8 +1,8 @@
 /**
- * End-to-end smoke test: starts the real server with short timers and plays a
- * full match with 4 simulated phones (socket.io-client).
+ * Teste de fumo de ponta a ponta: arranca o servidor real com tempos curtos e joga uma
+ * partida completa com 4 telemóveis simulados (socket.io-client).
  *
- *   npm run smoke            (from the project root)
+ *   npm run smoke            (a partir da raiz do projeto)
  */
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -123,7 +123,7 @@ async function main() {
     let presenter = byId(ana.state.presenterId);
     await presenter.waitFor((s) => s.isPresenter && s.question?.pergunta, 'presenter view');
 
-    // Presenter disconnects mid-round in round 2: the others re-draw.
+    // O apresentador desliga-se a meio da ronda 2: os outros sorteiam outro.
     if (round === 2 && !redrawChecked) {
       const gone = presenter;
       const oldQuestion = gone.state.question.id;
@@ -138,7 +138,7 @@ async function main() {
       assert.notEqual(presenter.state.question.id, oldQuestion);
       step('ronda 2: apresentador desligou-se, novo sorteio com pergunta nova');
 
-      // The dropped player reloads (new socket, same playerId) and rejoins the same room.
+      // O jogador que saiu recarrega (novo socket, mesmo playerId) e volta à mesma sala.
       await gone.connect();
       const back = await gone.must('room:join', { code, name: gone.name, playerId: gone.playerId });
       assert.equal(back.playerId, gone.playerId);
@@ -153,7 +153,7 @@ async function main() {
     for (const p of players) await p.waitFor((s) => s.question && s.question.pergunta === undefined, 'no answer leak');
     assert.equal(players[0].state.question.resposta, undefined);
 
-    // Buttons stay locked until the presenter opens.
+    // Os botões ficam bloqueados até o apresentador abrir.
     const tooSoon = await players[0].send('buzz:press');
     assert.equal(tooSoon.won, false);
 
@@ -183,7 +183,7 @@ async function main() {
       blockedChecked = true;
       step('"Errada" reabre os botões; à 3.ª resposta errada seguida ' + first.name + ' fica com o botão bloqueado');
 
-      // Hints fire on the presenter's phone only (shortened timers).
+      // As pistas aparecem só no telemóvel do apresentador (tempos encurtados).
       await presenter.waitFor((s) => s.question.hints?.length === 1, 'hint 1', 3000);
       const other = players.find((p) => p !== first);
       assert.equal(other.state.question.hints, undefined);
@@ -215,7 +215,7 @@ async function main() {
     assert.equal((await winner.send('buzz:press')).won, true);
     await presenter.waitFor((s) => s.question.buzzedBy === winner.playerId, 'buzz');
     if (round === 3) {
-      // The 3 s (here 1.5 s) run out: nothing is marked wrong, the answer waits for the presenter.
+      // Os 3 s (aqui 1,5 s) acabam: nada é dado como errado, a resposta fica à espera do apresentador.
       await presenter.waitFor((s) => s.question.awaitingJudgement === true, 'awaiting judgement', 4000);
       for (const p of phones) await p.waitFor((s) => s.question.awaitingJudgement === true, 'awaiting judgement seen');
       assert.equal(presenter.state.question.buzzedBy, winner.playerId);
@@ -240,7 +240,7 @@ async function main() {
   assert.equal(questionIds.size, 5, '5 different questions');
   step('pódio: ' + ranking.map((p) => p.name + ' ' + p.score).join(', ') + ' (5 perguntas diferentes)');
 
-  // The host may have changed if the original host dropped during the match.
+  // O anfitrião pode ter mudado se o anfitrião original se desligou durante a partida.
   await byId(ana.state.hostId).must('match:new');
   await ana.waitFor((s) => s.phase === 'lobby' && s.ranking.every((p) => p.score === 0), 'new match lobby');
   step('"Nova partida" volta ao lobby com a classificação a zero');

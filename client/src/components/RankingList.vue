@@ -1,3 +1,6 @@
+<!--
+  Lista da classificação, usada em vários ecrãs. Destaca o próprio jogador e esbate quem está desligado.
+-->
 <script setup>
 defineProps({
   ranking: { type: Array, required: true },

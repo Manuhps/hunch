@@ -1,3 +1,7 @@
+/**
+ * Monta a aplicação: HTTP (Express) e Socket.IO, o banco de perguntas e o gestor de salas.
+ * É usada pelo index.js e pelos testes, que podem passar outra configuração ou outro banco.
+ */
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +15,7 @@ import { registerSocketHandlers } from './socket.js';
 const defaultBankPath = fileURLToPath(new URL('../data/perguntas.json', import.meta.url));
 const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
+/** Cria a aplicação sem a pôr a ouvir numa porta; o banco é validado aqui e, se estiver errado, o servidor nem arranca. */
 export function createApp({ config = loadConfig(), bankPath = defaultBankPath } = {}) {
   const bank = loadBank(bankPath);
   const manager = new RoomManager({ bank, config });
@@ -20,7 +25,7 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
     res.json({ ok: true, rooms: manager.rooms.size, questions: bank.length });
   });
 
-  // In production the server also serves the built Vue app.
+  // Em produção o servidor também serve a app Vue já compilada, para os telemóveis só precisarem de um endereço.
   if (existsSync(clientDist)) {
     app.use(express.static(clientDist));
     app.get('/', (_req, res) => res.sendFile('index.html', { root: clientDist }));
@@ -31,6 +36,7 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
   const stopTicker = registerSocketHandlers(io, manager);
   const stopSweeper = manager.startSweeper();
 
+  /** Pára os temporizadores, as salas e o Socket.IO (útil nos testes). */
   function close() {
     stopTicker();
     stopSweeper();

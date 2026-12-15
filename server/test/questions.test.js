@@ -1,3 +1,6 @@
+/**
+ * Testes da validação do banco de perguntas, da escolha de perguntas sem repetir e da deteção de pistas que revelam a resposta.
+ */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { hintRevealsAnswer, pickQuestions, randomItem, shuffle, validateBank } from '../src/game/questions.js';

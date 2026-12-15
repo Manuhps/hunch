@@ -1,9 +1,13 @@
+/**
+ * Ponto de entrada do servidor: cria a aplicação e põe-na a ouvir em todas as interfaces de rede,
+ * para que os telemóveis na mesma rede Wi-Fi consigam ligar-se.
+ */
 import { networkInterfaces } from 'node:os';
 import { createApp } from './app.js';
 
 const { httpServer, config, bank } = createApp();
 
-/** Local network IPv4 addresses, so phones on the same Wi-Fi know where to connect. */
+/** Endereços IPv4 da rede local, para os telemóveis na mesma Wi-Fi saberem onde se ligar. */
 function lanAddresses() {
   return Object.values(networkInterfaces())
     .flat()

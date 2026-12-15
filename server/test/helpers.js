@@ -1,6 +1,11 @@
+/**
+ * Ajudas para os testes: configuração de teste, banco de perguntas falso, gerador aleatório previsível,
+ * relógio falso e criação de salas com jogadores.
+ */
 import { mock } from 'node:test';
 import { Room } from '../src/game/Room.js';
 
+/** Configuração usada nos testes, com os mesmos valores do jogo real. */
 export const TEST_CONFIG = Object.freeze({
   rounds: 5,
   minPlayers: 2,
@@ -14,6 +19,7 @@ export const TEST_CONFIG = Object.freeze({
   roomTtlMs: 60_000,
 });
 
+/** Banco de perguntas falso, com respostas e pistas previsíveis. */
 export function makeBank(size = 20) {
   return Array.from({ length: size }, (_, i) => ({
     id: i + 1,
@@ -27,13 +33,13 @@ export function makeBank(size = 20) {
   }));
 }
 
-/** rng that returns the given values in a loop. */
+/** Gerador aleatório que devolve os valores dados, em ciclo, para o sorteio ser previsível. */
 export function sequenceRng(values) {
   let i = 0;
   return () => values[i++ % values.length];
 }
 
-/** Fake setTimeout plus a matching clock for Room.now(). Call restore() in afterEach. */
+/** setTimeout falso e um relógio correspondente para Room.now(). Chamar restore() no afterEach. */
 export function fakeTime() {
   let current = 1_000_000;
   mock.timers.enable({ apis: ['setTimeout'] });
@@ -47,7 +53,7 @@ export function fakeTime() {
   };
 }
 
-/** A room with the given players, all connected and ready. */
+/** Uma sala com os jogadores indicados, todos ligados e prontos. */
 export function makeRoom({ players = ['Ana', 'Bruno', 'Carla'], config = {}, rng = Math.random, bank = makeBank(), time } = {}) {
   const room = new Room({ code: 'TEST', bank, config: { ...TEST_CONFIG, ...config }, rng, now: time?.now });
   for (const name of players) {
@@ -58,7 +64,7 @@ export function makeRoom({ players = ['Ana', 'Bruno', 'Carla'], config = {}, rng
   return room;
 }
 
-/** Starts the match and skips the draw animation so the round is in the question phase. */
+/** Começa a partida e salta a animação do sorteio, para a ronda ficar na fase da pergunta. */
 export function startAndSkipDraw(room, time) {
   room.startMatch(room.hostId);
   time.advance(room.config.drawMs);

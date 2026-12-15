@@ -1,3 +1,6 @@
+<!--
+  Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 60, 90 e 120 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
+-->
 <script setup>
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
@@ -9,9 +12,12 @@ import RankingList from './RankingList.vue';
 
 const s = computed(() => store.state);
 const q = computed(() => s.value.question);
+// Verdadeiro antes de o apresentador carregar em "Iniciar resposta".
 const waitingToOpen = computed(() => !q.value.buzzOpen && !q.value.buzzedBy);
+// Hora a que a pista i abre, no formato mm:ss, para as pistas ainda bloqueadas.
 const unlockAt = (i) => formatSeconds(s.value.hintAtMs[i]).replace(/^(\d):/, '0$1:');
 
+/** Fechar a pergunta sem pontos, com confirmação porque não se pode desfazer. */
 function close() {
   if (confirm('Fechar a pergunta sem dar pontos?')) actions.closeQuestion();
 }
@@ -35,8 +41,10 @@ function close() {
       </div>
     </div>
 
+    <!-- Barra de tempo segmentada -->
     <TimeBar />
 
+    <!-- Pistas: as desbloqueadas a amarelo, as bloqueadas com contorno tracejado -->
     <h3>Pistas</h3>
     <div class="hints">
       <div v-for="i in 3" :key="i" class="hint" :class="i <= q.hints.length ? 'hint--open' : 'hint--locked'">

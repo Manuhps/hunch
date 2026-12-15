@@ -1,3 +1,6 @@
+<!--
+  Sorteio do apresentador: mostra os nomes a rodar e depois revela o apresentador que o servidor já sorteou. A animação é só visual; quem decide é o servidor.
+-->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { store } from '../store.js';
@@ -8,7 +11,7 @@ const revealed = ref(false);
 let interval = null;
 let timeout = null;
 
-// Cycle through names, then reveal the presenter the server already drew.
+// Passa pelos nomes e depois revela o apresentador que o servidor já sorteou.
 function animate() {
   clearInterval(interval);
   clearTimeout(timeout);
@@ -25,6 +28,7 @@ function animate() {
   }, Math.max(300, s.value.drawMs - 1200));
 }
 
+// Recomeça a animação em cada sorteio novo (por exemplo, quando o apresentador é sorteado de novo).
 watch(() => s.value.drawCount, animate, { immediate: true });
 onBeforeUnmount(() => {
   clearInterval(interval);

@@ -1,3 +1,6 @@
+/**
+ * Testes das verificações das pistas: fugas da resposta, afirmações falsas (letras, palavras, intervalos) e regras de estilo.
+ */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -74,7 +77,7 @@ test('hintFalseClaims checks first letter, letter and word counts, lists and num
   assert.deepEqual(hintFalseClaims('Começa por «C» e tem 8 letras.', 'Camberra'), []);
   assert.equal(hintFalseClaims('Começa por «D» e tem 8 letras.', 'Camberra').length, 1);
   assert.equal(hintFalseClaims('Começa por «C» e tem 7 letras.', 'Camberra').length, 1);
-  // accents are letters; the first-letter check ignores accents
+  // os acentos são letras; a verificação da primeira letra ignora os acentos
   assert.deepEqual(hintFalseClaims('Começa por «M» e tem 8 letras.', 'Mercúrio'), []);
   assert.deepEqual(hintFalseClaims('Começa por «A» e tem 6 letras.', 'África'), []);
   assert.deepEqual(hintFalseClaims('Começa por «E» e tem 7 letras.', 'Estribo (no ouvido)'), []);

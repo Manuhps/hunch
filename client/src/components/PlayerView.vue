@@ -1,3 +1,6 @@
+<!--
+  Ecrã de quem joga (não é o apresentador) durante a pergunta: botão para carregar, estado de quem carregou primeiro, tentativas seguidas e classificação. A resposta e as pistas nunca chegam a este ecrã.
+-->
 <script setup>
 import { computed, watch } from 'vue';
 import { actions, store } from '../store.js';
@@ -12,6 +15,7 @@ const q = computed(() => s.value.question);
 const me = computed(() => q.value.attempts.find((a) => a.id === s.value.you));
 const myScore = computed(() => s.value.ranking.find((p) => p.id === s.value.you)?.score ?? 0);
 
+// Estado do botão, por esta ordem de prioridade: fui o primeiro, estou bloqueado, outro carregou, botão aberto, à espera do apresentador.
 const mode = computed(() => {
   if (q.value.buzzedBy === s.value.you) return 'first';
   if (q.value.youBlocked) return 'blocked';
@@ -20,10 +24,12 @@ const mode = computed(() => {
   return 'waiting';
 });
 
+// Vibração curta quando se é o primeiro, para se notar mesmo sem olhar para o ecrã.
 watch(mode, (m) => {
   if (m === 'first' && navigator.vibrate) navigator.vibrate(200);
 });
 
+/** Carregar no botão. Usa pointerdown para reagir logo ao toque, sem esperar pelo clique. */
 function press() {
   if (mode.value === 'open') actions.buzz();
 }
@@ -46,6 +52,7 @@ function press() {
       O apresentador já tem {{ ['', 'uma pista', 'duas pistas', 'três pistas'][q.hintsUnlocked] || q.hintsUnlocked + ' pistas' }} para ler.
     </p>
 
+    <!-- Botão de resposta: o texto muda conforme o estado -->
     <button class="buzzer" :disabled="mode !== 'open'" @pointerdown.prevent="press" @contextmenu.prevent>
       <template v-if="mode === 'open'">Carregar</template>
       <template v-else-if="mode === 'first' && q.awaitingJudgement">Tempo de<br />resposta acabou</template>
@@ -59,6 +66,7 @@ function press() {
     <p v-else-if="mode === 'other'" class="center small muted await-note">a aguardar avaliação do apresentador</p>
 
     <p v-if="mode === 'open'" class="center muted">Carrega quando souberes.</p>
+    <!-- Tentativas seguidas: no máximo 3; a contagem reinicia quando outro jogador responde -->
     <div v-if="mode !== 'blocked'" class="center small attempts">
       <p class="attempts__line">
         <span>Seguidas: {{ me?.consecutive ?? 0 }} de {{ s.maxConsecutiveAttempts }}</span>

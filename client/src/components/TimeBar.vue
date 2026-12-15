@@ -1,11 +1,13 @@
+<!--
+  Barra de tempo do apresentador: 24 blocos de 5 s até aos 120 s, com marcas P1, P2 e P3 aos 60, 90 e 120 s. O número conta para cima o tempo total decorrido, em passos de 5 s.
+-->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { store } from '../store.js';
 import { formatSeconds } from '../format.js';
 
-// Segmented time bar: 24 blocks of 5 s up to 120 s, with marks at P1 (60 s), P2 (90 s) and P3 (120 s).
-// The number counts UP the total elapsed time, in steps of 5 s. The server sends the elapsed time with
-// every tick; between ticks the phone counts locally. The motion is plain CSS (see style.css).
+// O servidor envia o tempo decorrido em cada sinal; entre sinais o telemóvel conta localmente.
+// O movimento é só CSS (ver style.css) e respeita prefers-reduced-motion.
 const BLOCK_MS = 5000;
 const BLOCKS = 24;
 const MARKS = [
@@ -14,7 +16,7 @@ const MARKS = [
   { label: 'P3', at: 120000 },
 ];
 
-const base = ref(0); // elapsed ms at the last server update
+const base = ref(0); // milissegundos decorridos na última atualização do servidor
 const baseAt = ref(Date.now());
 const now = ref(Date.now());
 let interval = null;
@@ -41,15 +43,17 @@ watch(
 );
 onBeforeUnmount(() => clearInterval(interval));
 
+// Tempo decorrido estimado agora, somando o tempo local passado desde a última atualização.
 const elapsed = computed(() => (started.value ? base.value + (now.value - baseAt.value) : 0));
 const current = computed(() => Math.min(BLOCKS, Math.floor(elapsed.value / BLOCK_MS)));
 const shownMs = computed(() => current.value * BLOCK_MS + (elapsed.value >= BLOCKS * BLOCK_MS ? Math.floor((elapsed.value - BLOCKS * BLOCK_MS) / BLOCK_MS) * BLOCK_MS : 0));
 const display = computed(() => formatSeconds(shownMs.value).replace(/^(\d):/, '0$1:'));
 
-// Where inside the running block we were when it started, so the CSS fill is in step with real time.
+// Em que ponto do bloco em curso estávamos quando ele começou, para o enchimento em CSS acompanhar o tempo real.
 const offset = ref(0);
 watch(current, () => (offset.value = elapsed.value % BLOCK_MS), { immediate: true });
 
+// Linha de estado por baixo da barra, conforme as pistas já desbloqueadas.
 const status = computed(() => {
   if (hintsUnlocked.value >= 3) return { text: 'Pistas todas dadas', done: true };
   if (hintsUnlocked.value >= 1) return { text: 'Pista ' + hintsUnlocked.value + ' desbloqueada', done: true };

@@ -1,3 +1,6 @@
+<!--
+  Fim de uma ronda: mostra quem acertou (ou que a pergunta foi fechada sem pontos), a pergunta e a resposta, e a classificação. Dura alguns segundos e passa sozinho à ronda seguinte.
+-->
 <script setup>
 import { computed } from 'vue';
 import { store } from '../store.js';

@@ -1,6 +1,10 @@
+/**
+ * Gestão das salas em memória: cria salas com códigos únicos, encontra-as pelo código e apaga as que
+ * ficam vazias durante muito tempo, para a memória não crescer sem limite.
+ */
 import { Room } from './Room.js';
 
-// No 0/O or 1/I, so codes are easy to read aloud and type on a phone.
+// Sem 0/O nem 1/I, para os códigos serem fáceis de ler em voz alta e de escrever no telemóvel.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export class RoomManager {
@@ -11,9 +15,10 @@ export class RoomManager {
     this.now = now;
     this.onRoomChange = onRoomChange;
     this.rooms = new Map();
-    this.emptySince = new Map(); // code -> timestamp when the last player left
+    this.emptySince = new Map(); // código para instante em que o último jogador saiu
   }
 
+  /** Código de 4 caracteres ainda não usado; se houver demasiadas colisões, passa a ter mais um carácter. */
   generateCode(length = 4) {
     for (let attempt = 0; attempt < 1000; attempt++) {
       let code = '';
@@ -23,6 +28,7 @@ export class RoomManager {
     return this.generateCode(length + 1);
   }
 
+  /** Cria uma sala nova; as mudanças feitas por temporizadores são reenviadas aos jogadores através de onRoomChange. */
   create() {
     const code = this.generateCode();
     const room = new Room({
@@ -37,11 +43,12 @@ export class RoomManager {
     return room;
   }
 
+  /** Procura a sala pelo código, aceitando minúsculas e espaços, porque o código é escrito à mão no telemóvel. */
   get(code) {
     return this.rooms.get(String(code ?? '').trim().toUpperCase());
   }
 
-  /** Removes rooms that have had nobody connected for longer than roomTtlMs. */
+  /** Remove as salas que estão sem ninguém ligado há mais de roomTtlMs. */
   sweep() {
     const now = this.now();
     for (const [code, room] of this.rooms) {
@@ -58,6 +65,7 @@ export class RoomManager {
     }
   }
 
+  /** Corre a limpeza periodicamente; devolve uma função para a parar. */
   startSweeper(intervalMs = 30_000) {
     const handle = setInterval(() => this.sweep(), intervalMs);
     handle.unref?.();
