@@ -1,48 +1,49 @@
 /*
- * Design tokens. Dark theme only (soft v2: orange buzz and primary, green, cyan, yellow, dark ink; no red). Every colour, spacing, radius and font used by the app lives
- * here, so a future design system can replace this file without touching the
- * components.
+ * Design tokens. Dark theme only ("soft v2" with the orange buzz button).
+ * Every colour, spacing, radius and font used by the app lives here.
+ * Contrast: body text on the surfaces is 4.5:1 or more; the dark ink is used
+ * on every coloured fill (orange, green, cyan, yellow).
  */
 :root {
   color-scheme: dark;
-  /* Colours */
+
+  /* Surfaces */
   --color-bg: #222121;
   --color-surface: #2c2b2b;
-  --color-surface-muted: #3a3939;
-  --color-border: #454444;
-  --color-text: #c2c0be;
-  --color-text-muted: #b0aeac;
-  --color-primary: #e99449;
-  --color-on-primary: #181717;
-  --color-accent: #10b1e1;
-  --color-on-accent: #181717;
-  --color-success: #70b15a;
-  --color-success-soft: #2c2b2b;
-  --color-danger: #e6cc41;
-  --color-danger-soft: #3a3939;
-  --color-warning-soft: #2c2b2b;
-  --color-buzzer: #e99449;
-  --color-buzzer-idle: #333232;
+  --color-surface-high: #3a3939;
+  --color-blocked: #333232;
 
+  /* Text */
   --color-heading: #e8e6e3;
+  --color-text: #c2c0be;
+  --color-text-2: #b0aeac;
+  --color-text-3: #9c9a98;
+
+  /* Lines */
   --color-outline: #6f6e6d;
   --color-dash: #8a8987;
   --color-shadow: #121111;
+  --color-rule: #454444;
+
+  /* Game colours */
   --color-ink: #181717;
+  --color-primary: #e99449;
+  --color-primary-shadow: #7e491b;
+  --color-ok: #70b15a;
+  --color-ok-shadow: #3f6b31;
   --color-first: #10b1e1;
   --color-highlight: #e6cc41;
-  --color-primary-shadow: #7e491b;
 
-  /* Typography */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Typography (self-hosted through @fontsource) */
+  --font-display: 'Alfa Slab One', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
   --text-xxl: 2.5rem;
   --weight-regular: 400;
-  --weight-medium: 500;
   --weight-bold: 700;
 
   /* Spacing */
@@ -56,8 +57,9 @@
   /* Shape */
   --radius-sm: 8px;
   --radius-md: 12px;
+  --radius-lg: 14px;
   --radius-full: 999px;
-  --border-width: 1px;
+  --border-width: 2px;
 
   /* Layout */
   --content-max-width: 480px;
