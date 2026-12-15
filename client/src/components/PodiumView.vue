@@ -4,6 +4,7 @@
 <script setup>
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
+import { podiumLevel } from '../podium.js';
 
 // Folha de pontos: uma linha por jogador, uma coluna por ronda e o total.
 const s = computed(() => store.state);
@@ -18,6 +19,10 @@ const rows = computed(() =>
 const topScore = computed(() => s.value.ranking[0]?.score ?? 0);
 // Vencedores: todos os que têm a pontuação mais alta, se alguém tiver pontos.
 const winners = computed(() => (topScore.value > 0 ? s.value.ranking.filter((p) => p.score === topScore.value) : []));
+// Destaque de cada linha: 'win' (1.º, amarelo cheio), 'podium' (2.º e 3.º, com 5 ou mais jogadores) ou null.
+const level = (p) => podiumLevel(p.pos, rows.value.length, p.score);
+// Classe CSS da linha conforme o destaque.
+const rowClass = (p) => ({ sheet__win: level(p) === 'win', 'sheet__podium': level(p) === 'podium' });
 const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '));
 </script>
 
@@ -40,8 +45,8 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
           </tr>
         </thead>
         <tbody>
-          <tr v-for="p in rows" :key="p.id" :class="{ 'sheet__win': winners.some((w) => w.id === p.id) }">
-            <td class="sheet__name">{{ p.pos }} <u v-if="p.id === s.you">{{ p.name }} (tu)</u><template v-else>{{ p.name }}</template></td>
+          <tr v-for="p in rows" :key="p.id" :class="rowClass(p)">
+            <td class="sheet__name">{{ p.pos }} <u v-if="p.id === s.you">{{ p.name }} (tu)</u><template v-else>{{ p.name }}</template><span v-if="level(p) === 'podium'" class="ptag">{{ p.pos }}.º</span></td>
             <td v-for="r in rounds" :key="r" class="sheet__cell">
               <span v-if="wonBy.get(r) === p.id" class="mk" aria-label="ronda ganha">1</span>
               <span v-else class="dot" aria-label="sem ponto">·</span>
