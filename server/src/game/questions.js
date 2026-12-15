@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { hintFalseClaims, hintLeaks, hintStyleProblems } from './hints.js';
 
 const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2', 'pista3'];
 
@@ -48,8 +49,12 @@ export function validateBank(bank) {
       }
     }
     for (const field of ['pista1', 'pista2', 'pista3']) {
-      if (q[field] && q.resposta && hintRevealsAnswer(q[field], q.resposta)) {
+      if (!q[field] || !q.resposta) continue;
+      if (hintRevealsAnswer(q[field], q.resposta) || hintLeaks(q[field], q.resposta)) {
         problems.push(q.id + ': a ' + field + ' contém a resposta');
+      }
+      for (const wrong of hintFalseClaims(q[field], q.resposta)) {
+        problems.push(q.id + ': a ' + field + ' diz algo falso (' + wrong + ')');
       }
     }
   }
@@ -57,8 +62,18 @@ export function validateBank(bank) {
   return bank;
 }
 
+/**
+ * The real question bank must also follow the style of the hints: from vague
+ * to strong, relative, and with every claim that can be computed checked.
+ */
+export function validateHintStyle(bank) {
+  const problems = bank.flatMap((q) => hintStyleProblems(q));
+  if (problems.length) throw new Error('Pistas fora do estilo:\n' + problems.join('\n'));
+  return bank;
+}
+
 export function loadBank(path) {
-  return validateBank(JSON.parse(readFileSync(path, 'utf8')));
+  return validateHintStyle(validateBank(JSON.parse(readFileSync(path, 'utf8'))));
 }
 
 /** Fisher–Yates shuffle on a copy. rng returns a number in [0, 1). */

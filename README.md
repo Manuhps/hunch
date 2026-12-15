@@ -16,7 +16,7 @@ Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cad
 8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
 9. **Tempo para responder:** quem carrega primeiro tem no máximo **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. Se o apresentador não marcar **Correta** nem **Errada** dentro desse tempo, conta automaticamente como **Errada** (os ecrãs mostram "Tempo esgotado"). Uma marcação do apresentador que chegue depois de o tempo ter acabado é recusada, para não contar duas vezes. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára e recomeça do zero se ele voltar.
 10. **Errada:** os botões voltam a abrir. Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada (ou tempo esgotado) seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
-11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**, e mais **30 segundos** depois (120 no total) aparece a **pista 3**, também só no ecrã do apresentador. Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**, e mais **30 segundos** depois (120 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
 12. **Fim:** depois das 5 rondas aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
@@ -102,7 +102,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo máximo para responder (3 segundos, conta como errada), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro).
+Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo máximo para responder (3 segundos, conta como errada), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -143,6 +143,7 @@ hunch/
 │   │   └── game/
 │   │       ├── Room.js         regras do jogo (sem rede, testável)
 │   │       ├── RoomManager.js  códigos de sala e limpeza de salas vazias
+│   │       ├── hints.js        verificação das pistas (letras, intervalos, fugas da resposta)
 │   │       └── questions.js    validação do banco e escolha de perguntas
 │   ├── test/               testes unitários (node:test)
 │   └── scripts/smoke.js    teste de ponta a ponta com 4 jogadores simulados
