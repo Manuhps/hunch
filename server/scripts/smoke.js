@@ -11,7 +11,7 @@ import { io } from 'socket.io-client';
 
 const PORT = 4000 + Math.floor(Math.random() * 1000);
 const URL_BASE = 'http://localhost:' + PORT;
-const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, HINT3_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 60_000 };
+const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, HINT3_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 1500 };
 
 const serverEntry = fileURLToPath(new URL('../src/index.js', import.meta.url));
 const server = spawn(process.execPath, [serverEntry], {
@@ -115,6 +115,7 @@ async function main() {
   let hintsChecked = false;
   let redrawChecked = false;
   let rejoinChecked = false;
+  let awaitJudgementChecked = false;
 
   for (let round = 1; round <= 5; round++) {
     await ana.waitFor((s) => s.phase === 'draw' && s.round === round || s.phase === 'question' && s.round === round, 'round ' + round);
@@ -213,6 +214,20 @@ async function main() {
     const winner = players[round % players.length];
     assert.equal((await winner.send('buzz:press')).won, true);
     await presenter.waitFor((s) => s.question.buzzedBy === winner.playerId, 'buzz');
+    if (round === 3) {
+      // The 3 s (here 1.5 s) run out: nothing is marked wrong, the answer waits for the presenter.
+      await presenter.waitFor((s) => s.question.awaitingJudgement === true, 'awaiting judgement', 4000);
+      for (const p of phones) await p.waitFor((s) => s.question.awaitingJudgement === true, 'awaiting judgement seen');
+      assert.equal(presenter.state.question.buzzedBy, winner.playerId);
+      assert.equal(presenter.state.question.buzzOpen, false);
+      assert.equal(presenter.state.question.attempts.find((a) => a.id === winner.playerId).total, 0);
+      const others = players.filter((p) => p !== winner);
+      assert.equal((await others[0].send('buzz:press')).won, false);
+      await sleep(300);
+      assert.equal(presenter.state.question.buzzedBy, winner.playerId, 'still waiting, no automatic Errada');
+      awaitJudgementChecked = true;
+      step('ronda 3: o tempo de resposta acaba e a resposta fica à espera da avaliação do apresentador');
+    }
     await presenter.must('answer:judge', { correct: true });
     await presenter.waitFor((s) => s.phase === 'roundEnd', 'round end');
     step('ronda ' + round + ': ' + winner.name + ' acertou (apresentador: ' + presenter.name + ')');
@@ -230,7 +245,7 @@ async function main() {
   await ana.waitFor((s) => s.phase === 'lobby' && s.ranking.every((p) => p.score === 0), 'new match lobby');
   step('"Nova partida" volta ao lobby com a classificação a zero');
 
-  assert.ok(blockedChecked && hintsChecked && redrawChecked && rejoinChecked);
+  assert.ok(blockedChecked && hintsChecked && redrawChecked && rejoinChecked && awaitJudgementChecked);
   for (const p of phones) p.socket.disconnect();
   console.log('\nSmoke test OK');
 }

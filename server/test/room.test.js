@@ -409,7 +409,7 @@ test('errors are GameError instances with a pt-PT message', () => {
   }
 });
 
-describe('answer countdown (max. time to answer)', () => {
+describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
   function setup() {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
@@ -417,6 +417,7 @@ describe('answer countdown (max. time to answer)', () => {
     return room;
   }
   const attemptsOf = (room, id) => room.question.attempts.get(id) ?? 0;
+  const awaiting = (room, id) => room.viewFor(id).question.awaitingJudgement;
 
   test('answerMs defaults to 3000 and the countdown is exposed while someone answers', () => {
     assert.equal(loadConfig({}).answerMs, 3000);
@@ -425,61 +426,98 @@ describe('answer countdown (max. time to answer)', () => {
     const [p1] = nonPresenters(room);
     assert.equal(room.timerInfo().answerRemainingMs, null);
     room.buzz(p1);
+    assert.equal(awaiting(room, p1), false);
     assert.equal(room.viewFor(p1).question.answerRemainingMs, 3000);
     time.advance(1000);
     assert.equal(room.timerInfo().answerRemainingMs, 2000);
     assert.equal(room.viewFor(room.presenterId).question.answerRemainingMs, 2000);
   });
 
-  test('after answerMs without a mark it counts as Errada, counts the attempt and reopens buzzing', () => {
+  test('after answerMs without a mark nothing is marked wrong: the answer waits for the presenter', () => {
     const changes = [];
     const room = setup();
-    room.onChange = () => changes.push(room.question?.lastJudgement);
+    room.onChange = () => changes.push(true);
     const [p1, p2] = nonPresenters(room);
     room.buzz(p1);
     time.advance(room.config.answerMs - 1);
-    assert.equal(room.question.buzzedBy, p1, 'still answering just before the limit');
+    assert.equal(awaiting(room, p1), false, 'still inside the 3 s');
     time.advance(1);
-    assert.equal(room.question.buzzedBy, null);
-    assert.equal(room.question.buzzOpen, true);
-    assert.equal(attemptsOf(room, p1), 1);
+    assert.equal(awaiting(room, p1), true);
+    assert.equal(awaiting(room, room.presenterId), true);
+    assert.equal(room.question.buzzedBy, p1, 'the answerer keeps the answer');
+    assert.equal(room.question.buzzOpen, false, 'buzzing stays closed');
+    assert.equal(attemptsOf(room, p1), 0, 'no attempt is used');
+    assert.equal(room.question.streak.count, 0);
     assert.equal(room.players.get(p1).score, 0);
-    assert.deepEqual(room.viewFor(p2).question.lastJudgement, { playerId: p1, timedOut: true, playerName: room.players.get(p1).name });
-    assert.equal(room.viewFor(p2).question.answerRemainingMs, null);
+    assert.equal(room.viewFor(p2).question.answerRemainingMs, null, 'the 3 s countdown is over');
     assert.equal(changes.length, 1, 'clients are notified');
-    assert.equal(room.buzz(p1), true, 'the one who ran out of time can buzz again');
-    room.judge(room.presenterId, false);
-    room.buzz(p2);
-    assert.equal(room.question.buzzedBy, p2);
+    assert.equal(room.buzz(p1), false);
+    assert.equal(room.buzz(p2), false, 'nobody else can buzz while awaiting judgement');
+    time.advance(60_000);
+    assert.equal(awaiting(room, p1), true, 'no time limit for the judgement');
+    assert.equal(room.question.buzzedBy, p1);
+    assert.equal(attemptsOf(room, p1), 0);
   });
 
-  test('a presenter mark within answerMs cancels the countdown (correct or wrong)', () => {
+  test('Errada after the 3 s uses an attempt and reopens buzzing; Correta gives the point', () => {
     const room = setup();
     const [p1, p2] = nonPresenters(room);
     room.buzz(p1);
-    time.advance(2000);
-    room.judge(room.presenterId, false);
-    assert.equal(room.viewFor(p1).question.lastJudgement.timedOut, false);
-    time.advance(10_000);
-    assert.equal(attemptsOf(room, p1), 1, 'no timeout after the presenter marked');
+    time.advance(room.config.answerMs + 5000);
+    room.judge(room.presenterId, false, room.question.answerSeq);
+    assert.equal(attemptsOf(room, p1), 1);
     assert.equal(room.question.buzzOpen, true);
+    assert.equal(room.question.buzzedBy, null);
+    assert.equal(awaiting(room, p1), false);
 
-    room.buzz(p2);
-    time.advance(2999);
-    room.judge(room.presenterId, true);
-    assert.equal(attemptsOf(room, p2), 1);
-    time.advance(10_000);
+    assert.equal(room.buzz(p2), true);
+    assert.equal(awaiting(room, p2), false, 'a new answer starts with its own 3 s');
+    time.advance(room.config.answerMs + 1000);
+    room.judge(room.presenterId, true, room.question.answerSeq);
     assert.equal(room.players.get(p2).score, 1);
     assert.equal(room.lastResult.reason, 'correct');
     assert.equal(room.lastResult.winnerId, p2);
   });
 
-  test('3 consecutive timeouts block the player, like 3 wrong answers', () => {
+  test('a presenter mark within answerMs still works (correct or wrong) and cancels the countdown', () => {
+    const room = setup();
+    const [p1, p2] = nonPresenters(room);
+    room.buzz(p1);
+    time.advance(2000);
+    room.judge(room.presenterId, false);
+    assert.equal(attemptsOf(room, p1), 1);
+    assert.equal(room.question.buzzOpen, true);
+    time.advance(10_000);
+    assert.equal(attemptsOf(room, p1), 1, 'the old countdown does not fire later');
+    assert.equal(room.question.buzzOpen, true);
+
+    room.buzz(p2);
+    time.advance(2999);
+    room.judge(room.presenterId, true);
+    time.advance(10_000);
+    assert.equal(room.players.get(p2).score, 1);
+    assert.equal(room.lastResult.reason, 'correct');
+  });
+
+  test('the question timer and the hints keep running while awaiting judgement', () => {
+    const room = setup();
+    const [p1] = nonPresenters(room);
+    room.buzz(p1);
+    time.advance(room.config.answerMs);
+    assert.equal(awaiting(room, p1), true);
+    time.advance(room.config.hint1Ms);
+    assert.ok(room.question.hintsUnlocked >= 1, 'hints keep unlocking');
+    assert.equal(awaiting(room, p1), true);
+  });
+
+  test('3 consecutive wrong answers block the player; waiting past 3 s does not count', () => {
     const room = setup();
     const [p1, p2] = nonPresenters(room);
     for (let i = 0; i < 3; i++) {
       assert.equal(room.buzz(p1), true);
-      time.advance(room.config.answerMs);
+      time.advance(room.config.answerMs + 1000);
+      assert.equal(room.question.blocked.has(p1), false);
+      room.judge(room.presenterId, false);
     }
     assert.equal(attemptsOf(room, p1), 3);
     assert.equal(room.question.blocked.has(p1), true);
@@ -487,24 +525,17 @@ describe('answer countdown (max. time to answer)', () => {
     assert.equal(room.buzz(p2), true);
   });
 
-  test('timeouts and wrong answers from the same player add up; another player answering resets the count', () => {
+  test('closing the question while awaiting judgement ends the round without points', () => {
     const room = setup();
-    const [p1, p2] = nonPresenters(room);
+    const [p1] = nonPresenters(room);
     room.buzz(p1);
-    room.judge(room.presenterId, false); // p1: 1
-    room.buzz(p1);
-    time.advance(room.config.answerMs); // p1: 2 (timeout)
-    room.buzz(p2);
-    room.judge(room.presenterId, false); // someone else answered: p1 back to 0
-    room.buzz(p1);
-    time.advance(room.config.answerMs); // p1: 1
-    assert.equal(room.question.blocked.has(p1), false);
-    room.buzz(p1);
-    time.advance(room.config.answerMs); // p1: 2
-    assert.equal(room.question.blocked.has(p1), false);
-    room.buzz(p1);
-    room.judge(room.presenterId, false); // p1: 3
-    assert.equal(room.question.blocked.has(p1), true);
+    time.advance(room.config.answerMs);
+    room.closeQuestion(room.presenterId);
+    assert.equal(room.phase, PHASES.ROUND_END);
+    assert.equal(room.lastResult.reason, 'closed');
+    assert.equal(attemptsOf(room, p1), 0);
+    time.advance(10_000);
+    assert.equal(room.round, 2);
   });
 
   test('closing the question while someone answers cancels the countdown', () => {
@@ -512,28 +543,23 @@ describe('answer countdown (max. time to answer)', () => {
     const [p1] = nonPresenters(room);
     room.buzz(p1);
     room.closeQuestion(room.presenterId);
-    assert.equal(room.phase, PHASES.ROUND_END);
-    assert.equal(room.lastResult.reason, 'closed');
     assert.equal(room.answerTimer, null);
-    assert.equal(attemptsOf(room, p1), 0, 'closing gives no attempt');
     time.advance(10_000); // long past answerMs: nothing fires late
     assert.equal(room.lastResult.reason, 'closed');
     assert.equal(room.round, 2);
-    assert.equal(room.phase, PHASES.DRAW, 'moved on normally');
   });
 
-  test('a late mark after the timeout is rejected and never counted twice', () => {
+  test('a late mark for an answer that already ended is rejected (answerSeq)', () => {
     const room = setup();
     const [p1, p2] = nonPresenters(room);
     room.buzz(p1);
     const seq = room.viewFor(room.presenterId).question.answerSeq;
-    time.advance(room.config.answerMs);
-    // Nobody buzzed yet: nothing to judge.
-    assert.throws(() => room.judge(room.presenterId, false, seq), { code: 'NO_BUZZ' });
-    assert.throws(() => room.judge(room.presenterId, true, seq), { code: 'NO_BUZZ' });
+    time.advance(room.config.answerMs + 1000);
+    // The answer is still waiting: a mark with the same seq is accepted.
+    room.judge(room.presenterId, false, seq);
     assert.equal(attemptsOf(room, p1), 1);
+    assert.throws(() => room.judge(room.presenterId, false, seq), { code: 'NO_BUZZ' });
 
-    // Someone else buzzed meanwhile: the late mark for the old answer is rejected.
     room.buzz(p2);
     assert.notEqual(room.question.answerSeq, seq);
     assert.throws(() => room.judge(room.presenterId, true, seq), { code: 'STALE_ANSWER' });
@@ -541,9 +567,7 @@ describe('answer countdown (max. time to answer)', () => {
     assert.equal(room.question.buzzedBy, p2, 'p2 is still answering');
     assert.equal(room.players.get(p2).score, 0);
     assert.equal(attemptsOf(room, p2), 0);
-    assert.equal(attemptsOf(room, p1), 1);
 
-    // The mark for the answer the presenter actually sees still works.
     room.judge(room.presenterId, true, room.question.answerSeq);
     assert.equal(room.players.get(p2).score, 1);
   });
@@ -556,14 +580,28 @@ describe('answer countdown (max. time to answer)', () => {
     time.advance(1000);
     room.disconnect(presenter);
     time.advance(10_000);
-    assert.equal(room.question.buzzedBy, p1, 'no automatic Errada while the presenter is away');
+    assert.equal(room.question.buzzedBy, p1);
+    assert.equal(awaiting(room, p1), false);
     assert.equal(room.viewFor(p1).question.answerRemainingMs, null);
 
     room.addPlayer({ id: presenter, name: room.players.get(presenter).name });
     assert.equal(room.viewFor(p1).question.answerRemainingMs, 3000);
     time.advance(room.config.answerMs);
-    assert.equal(room.question.buzzedBy, null);
-    assert.equal(room.question.lastJudgement.timedOut, true);
+    assert.equal(awaiting(room, p1), true);
+    assert.equal(room.question.buzzedBy, p1);
+  });
+
+  test('if the presenter drops while awaiting judgement, coming back gives a fresh 3 s', () => {
+    const room = setup();
+    const presenter = room.presenterId;
+    const [p1] = nonPresenters(room);
+    room.buzz(p1);
+    time.advance(room.config.answerMs);
+    assert.equal(awaiting(room, p1), true);
+    room.disconnect(presenter);
+    room.addPlayer({ id: presenter, name: room.players.get(presenter).name });
+    assert.equal(awaiting(room, p1), false);
+    assert.equal(room.viewFor(p1).question.answerRemainingMs, 3000);
   });
 
   test('re-drawing the presenter and destroying the room cancel the countdown', () => {
@@ -577,14 +615,14 @@ describe('answer countdown (max. time to answer)', () => {
     time.advance(10_000);
     assert.equal(room.phase, PHASES.QUESTION);
     assert.equal(room.question.buzzedBy, null);
-    assert.equal(room.question.lastJudgement, null);
+    assert.equal(room.question.awaitingJudgement, false);
 
     room.destroy();
     assert.equal(room.timers.size, 0);
 
     const room2 = setup();
     room2.buzz(nonPresenters(room2)[0]);
-    assert.equal(room2.timers.size > 0, true);
+    time.advance(room2.config.answerMs);
     room2.destroy();
     assert.equal(room2.timers.size, 0);
     assert.equal(room2.answerTimer, null);

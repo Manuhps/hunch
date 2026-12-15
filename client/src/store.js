@@ -105,7 +105,7 @@ export const actions = {
   startMatch: () => request('match:start'),
   openBuzz: () => request('buzz:open'),
   buzz: () => request('buzz:press'),
-  // answerSeq lets the server reject a mark that arrives after that answer already ended (timeout).
+  // answerSeq lets the server reject a mark for an answer that already ended and was replaced by another.
   judge: (correct) => request('answer:judge', { correct, answerSeq: store.state?.question?.answerSeq }),
   closeQuestion: () => request('question:close'),
   redraw: () => request('round:redraw'),

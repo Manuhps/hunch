@@ -182,7 +182,7 @@ export class Room {
       blocked: new Set(),
       answerSeq: 0, // id of the current (or latest) buzz win
       answerStartedAt: null, // when the current answer countdown started
-      lastJudgement: null, // { playerId, timedOut } of the latest wrong answer or timeout
+      awaitingJudgement: false, // the 3 s to answer ran out: waiting for the presenter to judge
     };
     this._stopAnswerTimer();
     this._schedule(this.config.drawMs, () => {
@@ -223,15 +223,14 @@ export class Room {
     q.buzzedBy = playerId;
     q.buzzOpen = false;
     q.answerSeq = ++this.answerSeq;
-    q.lastJudgement = null;
     this._startAnswerTimer();
     return true;
   }
 
   /**
    * Presenter marks the current answer. `answerSeq` (optional) is the buzz the
-   * presenter saw: if the answer already ended (for example by timeout) and
-   * someone else buzzed meanwhile, the late mark is rejected.
+   * presenter saw: if that answer already ended and someone else buzzed
+   * meanwhile, the late mark is rejected.
    */
   judge(requesterId, correct, answerSeq) {
     this._requirePresenter(requesterId);
@@ -240,7 +239,7 @@ export class Room {
     const playerId = q.buzzedBy;
     if (!playerId) throw new GameError('NO_BUZZ', 'Ainda ninguém carregou no botão.');
     if (answerSeq !== undefined && answerSeq !== null && answerSeq !== q.answerSeq) {
-      throw new GameError('STALE_ANSWER', 'Essa resposta já terminou (tempo esgotado).');
+      throw new GameError('STALE_ANSWER', 'Essa resposta já terminou.');
     }
     this._stopAnswerTimer();
 
@@ -261,24 +260,18 @@ export class Room {
     // Wrong answer: buzzing reopens straight away for whoever is not blocked.
     q.buzzedBy = null;
     q.buzzOpen = true;
-    q.lastJudgement = { playerId, timedOut: false };
   }
 
-  /** The answer countdown ran out: counts exactly as "Errada". */
-  _answerTimedOut() {
+  /**
+   * The 3 s to answer ran out. Nothing is marked wrong: the answer keeps
+   * waiting for the presenter, who judges with no time limit.
+   */
+  _answerTimeEnded() {
     this.answerTimer = null;
     const q = this.question;
     if (this.phase !== PHASES.QUESTION || !q || !q.buzzedBy || q.answerStartedAt === null) return;
-    const playerId = q.buzzedBy;
     q.answerStartedAt = null;
-    q.attempts.set(playerId, (q.attempts.get(playerId) ?? 0) + 1);
-    q.streak = q.streak.playerId === playerId
-      ? { playerId, count: q.streak.count + 1 }
-      : { playerId, count: 1 };
-    if (q.streak.count >= this.config.maxConsecutiveAttempts) q.blocked.add(playerId);
-    q.buzzedBy = null;
-    q.buzzOpen = true;
-    q.lastJudgement = { playerId, timedOut: true };
+    q.awaitingJudgement = true;
     this.onChange();
   }
 
@@ -288,9 +281,10 @@ export class Room {
     // Nobody can judge while the presenter is away.
     if (!this.players.get(this.presenterId)?.connected) return;
     q.answerStartedAt = this.now();
+    q.awaitingJudgement = false;
     const handle = setTimeout(() => {
       this.timers.delete(handle);
-      if (this.answerTimer === handle) this._answerTimedOut();
+      if (this.answerTimer === handle) this._answerTimeEnded();
     }, this.config.answerMs);
     this.answerTimer = handle;
     this.timers.add(handle);
@@ -432,9 +426,7 @@ export class Room {
         answerSeq: q.answerSeq,
         answerMs: this.config.answerMs,
         answerRemainingMs: this._answerRemainingMs(),
-        lastJudgement: q.lastJudgement
-          ? { ...q.lastJudgement, playerName: name(q.lastJudgement.playerId) }
-          : null,
+        awaitingJudgement: Boolean(q.buzzedBy) && q.awaitingJudgement,
       };
       if (isPresenter) {
         Object.assign(question, {

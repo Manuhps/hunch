@@ -39,22 +39,21 @@ function press() {
     <p class="muted center small">Tema: {{ q.tema }}</p>
     <TimerBadge />
     <AnswerCountdown />
-    <p v-if="q.lastJudgement?.timedOut && !q.buzzedBy" class="timeout-notice">
-      <strong>Tempo esgotado</strong>
-      <template v-if="q.lastJudgement.playerId === s.you"> para ti</template>
-      <template v-else> para {{ q.lastJudgement.playerName }}</template>: conta como resposta errada.
-    </p>
     <p v-if="q.hintsUnlocked > 0" class="center small">
       O apresentador já tem {{ ['', 'uma pista', 'duas pistas', 'três pistas'][q.hintsUnlocked] || q.hintsUnlocked + ' pistas' }} para ler.
     </p>
 
     <button class="buzzer" :disabled="mode !== 'open'" @pointerdown.prevent="press" @contextmenu.prevent>
       <template v-if="mode === 'open'">CARREGA!</template>
+      <template v-else-if="mode === 'first' && q.awaitingJudgement">Tempo de<br />resposta acabou</template>
       <template v-else-if="mode === 'first'">És o primeiro!<br /><small>Responde!</small></template>
       <template v-else-if="mode === 'other'">{{ q.buzzedByName }}<br /><small>carregou primeiro</small></template>
       <template v-else-if="mode === 'blocked'">Bloqueado<br /><small>até ao fim da pergunta</small></template>
       <template v-else>Aguarda<br /><small>o apresentador</small></template>
     </button>
+
+    <p v-if="mode === 'first' && q.awaitingJudgement" class="center small muted await-note">à espera da avaliação do apresentador</p>
+    <p v-else-if="mode === 'other'" class="center small muted await-note">a aguardar avaliação do apresentador</p>
 
     <div v-if="me && me.total > 0 && mode !== 'blocked'" class="center small muted attempts">
       <p>Seguidas: {{ me.consecutive }} de {{ s.maxConsecutiveAttempts }}</p>

@@ -31,9 +31,6 @@ function close() {
     <TimerBadge />
 
     <AnswerCountdown />
-    <p v-if="q.lastJudgement?.timedOut && !q.buzzedBy" class="timeout-notice">
-      <strong>Tempo esgotado</strong> para {{ q.lastJudgement.playerName }}: conta como resposta errada.
-    </p>
 
     <div v-for="(hint, i) in q.hints" :key="i" class="card card--hint">
       <strong>Pista {{ i + 1 }}</strong> (lê em voz alta): {{ hint }}
@@ -43,6 +40,7 @@ function close() {
     <div v-else-if="q.buzzOpen" class="status">À espera que alguém carregue…</div>
     <div v-else class="card card--buzzed">
       <p class="big"><strong>{{ q.buzzedByName }}</strong> carregou primeiro!</p>
+      <p v-if="q.awaitingJudgement" class="judge-note"><strong>Tempo de resposta acabou, avalia a resposta</strong></p>
       <div class="row">
         <button class="btn btn--ok" @click="actions.judge(true)">Correta</button>
         <button class="btn btn--bad" @click="actions.judge(false)">Errada</button>
