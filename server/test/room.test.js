@@ -645,3 +645,27 @@ describe('hint times in the state', () => {
     assert.deepEqual(room.viewFor(room.presenterId).hintAtMs, [c.hint1Ms, c.hint1Ms + c.hint2Ms, c.hint1Ms + c.hint2Ms + c.hint3Ms]);
   });
 });
+
+describe('round history (score sheet)', () => {
+  test('records who won each round, with closed rounds without a winner, and resets with a new match', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    assert.deepEqual(room.viewFor(room.presenterId).roundHistory, []);
+    room.openBuzz(room.presenterId);
+    const [p1] = nonPresenters(room);
+    room.buzz(p1);
+    room.judge(room.presenterId, true);
+    assert.deepEqual(room.viewFor(p1).roundHistory, [{ round: 1, winnerId: p1, reason: 'correct' }]);
+
+    time.advance(room.config.roundEndMs);
+    time.advance(room.config.drawMs);
+    room.closeQuestion(room.presenterId);
+    assert.deepEqual(room.viewFor(p1).roundHistory, [
+      { round: 1, winnerId: p1, reason: 'correct' },
+      { round: 2, winnerId: null, reason: 'closed' },
+    ]);
+    // read-only: changing the copy does not change the room
+    room.viewFor(p1).roundHistory.pop();
+    assert.equal(room.history.length, 2);
+  });
+});

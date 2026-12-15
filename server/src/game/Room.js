@@ -42,6 +42,7 @@ export class Room {
     this.presenterId = null;
     this.question = null; // state of the current round, see _startRound
     this.lastResult = null;
+    this.history = []; // { round, winnerId, reason } of every finished round of this match
     this.timers = new Set();
     this.answerTimer = null; // handle of the answer countdown (also kept in this.timers)
     this.answerSeq = 0; // increments on every buzz win, so a late judgement can be detected
@@ -131,6 +132,7 @@ export class Room {
     }
     for (const p of this.players.values()) p.score = 0;
     this.round = 0;
+    this.history = [];
     this.matchQuestionIds = new Set();
     this.lastResult = null;
     this._nextRound();
@@ -322,6 +324,7 @@ export class Room {
       pergunta: q.data.pergunta,
       resposta: q.data.resposta,
     };
+    this.history.push({ round: this.round, winnerId, reason });
     this.phase = PHASES.ROUND_END;
     this.question = { ...q, buzzOpen: false };
     this._schedule(this.config.roundEndMs, () => {
@@ -357,6 +360,7 @@ export class Room {
     this._requirePhase(PHASES.FINISHED);
     this.phase = PHASES.LOBBY;
     this.round = 0;
+    this.history = [];
     this.lastResult = null;
     for (const p of this.players.values()) p.score = 0;
   }
@@ -471,6 +475,8 @@ export class Room {
       question,
       timer: this.timerInfo(),
       lastResult,
+      // Read-only history of the match: who won each finished round (for the score sheet).
+      roundHistory: this.history.map((h) => ({ ...h })),
     };
   }
 

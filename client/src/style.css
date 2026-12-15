@@ -213,3 +213,19 @@ input::placeholder { color: var(--color-text-3); }
 .timebar__marks span.lit::before { border-bottom-color: var(--color-highlight); }
 @keyframes fillblock { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes tick { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+/* ---- Phase 4: score sheet ---- */
+.sheet { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md); overflow: hidden; background: var(--color-surface); font-size: var(--text-sm); color: var(--color-text); }
+.sheet th { background: var(--color-surface-high); height: 32px; color: var(--color-heading); font-size: var(--text-xs); }
+.sheet td { height: 44px; text-align: center; border-bottom: 1px solid var(--color-rule); }
+.sheet tbody tr:last-child td { border-bottom: 0; }
+.sheet__name { text-align: left !important; padding-left: 10px; color: var(--color-heading); font-weight: var(--weight-bold); }
+.sheet__total { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-heading); width: 52px; }
+.sheet__cell { border-left: 1px solid var(--color-rule); }
+.sheet__win td, .sheet__win .sheet__total, .sheet__win .sheet__name { background: var(--color-highlight); color: var(--color-ink); border-color: var(--color-highlight); }
+.mk { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; background: var(--color-ink); color: var(--color-heading); font-weight: var(--weight-bold); font-size: var(--text-xs); }
+.sheet__win .mk { background: var(--color-ink); color: var(--color-highlight); }
+.dot { color: var(--color-text-3); font-weight: var(--weight-bold); }
+.legend { display: flex; align-items: center; gap: 6px; }
+.legend .mk { background: var(--color-heading); color: var(--color-ink); }
+.sheet__win .dot { color: var(--color-ink); }

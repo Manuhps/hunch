@@ -1,28 +1,55 @@
 <script setup>
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
-import RankingList from './RankingList.vue';
 
+// Score sheet ("Folha de pontos"): one row per player, one column per round, and the total.
 const s = computed(() => store.state);
-const podium = computed(() => s.value.ranking.slice(0, 3));
+const rounds = computed(() => Array.from({ length: s.value.totalRounds }, (_, i) => i + 1));
+const wonBy = computed(() => new Map(s.value.roundHistory.filter((h) => h.winnerId).map((h) => [h.round, h.winnerId])));
+
+// Same score, same position ("1, 2, 2, 4").
+const rows = computed(() =>
+  s.value.ranking.map((p, i, all) => ({ ...p, pos: all.findIndex((o) => o.score === p.score) + 1 })),
+);
+const topScore = computed(() => s.value.ranking[0]?.score ?? 0);
+const winners = computed(() => (topScore.value > 0 ? s.value.ranking.filter((p) => p.score === topScore.value) : []));
+const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '));
 </script>
 
 <template>
-  <section class="screen center">
-    <h2>Fim da partida!</h2>
-    <div class="podium">
-      <div v-for="(p, i) in podium" :key="p.id" class="podium__step" :class="'podium__step--' + (i + 1)">
-        <span class="podium__place">{{ i + 1 }}.º</span>
-        <span class="podium__name">{{ p.name }}</span>
-        <span class="podium__score">{{ p.score }} pt</span>
-      </div>
+  <section class="screen">
+    <header class="round-header">
+      <span>Fim da partida</span>
+      <span>{{ s.totalRounds }} de {{ s.totalRounds }}</span>
+    </header>
+    <h2>Folha de pontos</h2>
+
+    <div class="tabwrap">
+      <span v-if="winners.length" class="tab">Vencedor: {{ winnerLabel }}</span>
+      <table class="sheet">
+        <thead>
+          <tr>
+            <th class="sheet__name">Jogador</th>
+            <th v-for="r in rounds" :key="r">R{{ r }}</th>
+            <th class="sheet__total">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="p in rows" :key="p.id" :class="{ 'sheet__win': winners.some((w) => w.id === p.id) }">
+            <td class="sheet__name">{{ p.pos }} <u v-if="p.id === s.you">{{ p.name }} (tu)</u><template v-else>{{ p.name }}</template></td>
+            <td v-for="r in rounds" :key="r" class="sheet__cell">
+              <span v-if="wonBy.get(r) === p.id" class="mk" aria-label="ronda ganha">1</span>
+              <span v-else class="dot" aria-label="sem ponto">·</span>
+            </td>
+            <td class="sheet__total">{{ p.score }}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+    <p class="small muted legend"><span class="mk">1</span> ronda ganha <span class="dot">·</span> sem ponto</p>
 
-    <h3>Classificação final</h3>
-    <RankingList :ranking="s.ranking" :you="s.you" />
-
-    <button v-if="s.isHost" class="btn btn--accent" @click="actions.newMatch()">Nova partida</button>
-    <p v-else class="muted small">À espera que o anfitrião comece uma nova partida.</p>
+    <button v-if="s.isHost" class="btn btn--primary" @click="actions.newMatch()">Nova partida</button>
+    <p v-else class="muted small center">À espera que o anfitrião comece uma nova partida.</p>
     <button class="btn btn--ghost" @click="actions.leaveRoom()">Sair da sala</button>
   </section>
 </template>
