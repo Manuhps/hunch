@@ -25,7 +25,7 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
 
 <template>
   <section class="screen home">
-    <h1 class="logo">Quiz<span>Buzzer</span></h1>
+    <h1 class="logo">Hunch</h1>
     <p class="muted">Perguntas, um apresentador e um botão. Quem carregar primeiro responde.</p>
 
     <label class="field">

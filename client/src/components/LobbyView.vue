@@ -47,38 +47,43 @@ async function share() {
 
 <template>
   <section class="screen">
-    <header class="room-header">
-      <span class="muted">Sala</span>
-      <span class="code code--big">{{ s.code }}</span>
+    <header class="round-header">
+      <span>Sala</span>
+      <span class="count"><i></i>{{ s.players.length }} na sala</span>
     </header>
 
-    <div class="card share">
-      <p class="muted small">Partilha este link com quem vai jogar:</p>
-      <p class="link">{{ link }}</p>
-      <button class="btn btn--small" @click="share">{{ copied ? 'Link copiado!' : 'Partilhar link' }}</button>
+    <div class="tabwrap">
+      <span class="tab">Código da sala</span>
+      <div class="card share">
+        <div class="code-tiles" role="img" :aria-label="'Código da sala: ' + s.code.split('').join(' ')">
+          <span v-for="(ch, i) in s.code.split('')" :key="i" class="code-tile">{{ ch }}</span>
+        </div>
+        <button class="btn btn--small" @click="share">{{ copied ? 'Link copiado!' : 'Copiar link' }}</button>
+      </div>
     </div>
 
-    <h2>Jogadores ({{ s.players.length }})</h2>
+    <h3>Jogadores</h3>
     <ul class="list">
       <li v-for="p in s.players" :key="p.id" class="list__item">
-        <span>
-          {{ p.name }}
-          <small v-if="p.id === s.hostId" class="tag">anfitrião</small>
-          <small v-if="p.id === s.you" class="tag tag--me">tu</small>
+        <span class="avatar" aria-hidden="true">{{ p.name.slice(0, 1).toUpperCase() }}</span>
+        <span class="who">
+          <span class="who__name">{{ p.name }}<small v-if="p.id === s.you" class="tag tag--me">tu</small></span>
+          <small v-if="p.id === s.hostId" class="muted">Anfitrião</small>
         </span>
-        <span :class="p.ready ? 'ok' : 'muted'">{{ p.ready ? 'Pronto' : 'À espera' }}</span>
+        <span class="tag" :class="p.ready ? '' : 'tag--wait'">{{ p.ready ? 'Pronto' : 'À espera' }}</span>
       </li>
     </ul>
 
-    <button class="btn" :class="me?.ready ? '' : 'btn--primary'" @click="actions.setReady(!me?.ready)">
+    <button class="btn" @click="actions.setReady(!me?.ready)">
       {{ me?.ready ? 'Já não estou pronto' : 'Pronto' }}
     </button>
 
     <template v-if="s.isHost">
-      <button class="btn btn--accent" :disabled="!s.canStart" @click="actions.startMatch()">Começar partida</button>
+      <button class="btn btn--primary" :disabled="!s.canStart" @click="actions.startMatch()">Começar partida</button>
       <p v-if="!s.canStart" class="muted small center">
         São precisos pelo menos {{ s.minPlayers }} jogadores prontos ({{ s.readyCount }}/{{ s.minPlayers }}).
       </p>
+      <p v-else class="muted small center">{{ s.totalRounds }} rondas · 1 pergunta por ronda</p>
     </template>
     <p v-else class="muted small center">À espera que o anfitrião comece a partida.</p>
 
