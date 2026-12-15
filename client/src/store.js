@@ -40,7 +40,11 @@ export const store = reactive({
   savedName: localStorage.getItem(NAME_KEY) || '',
 });
 
-const socket = io();
+// Nas páginas de informação abertas num novo separador não se liga ao servidor: se ligasse com o mesmo
+// identificador, o separador do jogo receberia «replaced» e o jogador sairia da sala.
+const INFO_PATHS = ['/regras', '/privacidade', '/termos'];
+const onInfoPage = () => INFO_PATHS.includes(location.pathname.replace(/\/+$/, '') || '/');
+const socket = io({ autoConnect: !onInfoPage() });
 
 /**
  * Envia um evento e espera a resposta do servidor. Se não houver resposta em 8 s, mostra um erro de ligação

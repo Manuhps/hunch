@@ -4,12 +4,23 @@
 -->
 <script setup>
 import { onLinkClick } from '../router.js';
+
+// Se a página foi aberta num novo separador a partir do jogo, «Voltar ao jogo» fecha esse separador,
+// para não abrir uma segunda ligação ao jogo que tiraria o jogador da sala no separador original.
+function back(event) {
+  if (window.opener) {
+    event.preventDefault();
+    window.close();
+    return;
+  }
+  onLinkClick(event, '/');
+}
 </script>
 
 <template>
   <article class="screen info">
     <header class="info__head">
-      <a href="/" class="info__back" @click="onLinkClick($event, '/')">Voltar ao jogo</a>
+      <a href="/" class="info__back" @click="back($event)">Voltar ao jogo</a>
     </header>
     <h1 class="logo">Hunch</h1>
     <h2>Regras do jogo</h2>
@@ -75,12 +86,12 @@ import { onLinkClick } from '../router.js';
     <ul>
       <li>Depois das 5 rondas aparece a folha de pontos, com as rondas ganhas por cada jogador e o total.</li>
       <li>Ganha quem tiver mais pontos. Se houver empate na pontuação mais alta, todos os empatados são vencedores.</li>
-      <li>Com 5 ou mais jogadores, ficam destacados o 1.º, o 2.º e o 3.º lugar. O 1.º fica a amarelo cheio; o 2.º e o 3.º têm um contorno amarelo e a etiqueta da posição.</li>
+      <li>Com 5 ou mais jogadores, ficam destacados o 1.º, o 2.º e o 3.º lugar. O 1.º fica a amarelo cheio; o 2.º e o 3.º têm um contorno amarelo à volta da linha e uma etiqueta amarela preenchida com a posição.</li>
       <li>Com 4 ou menos jogadores, só o 1.º lugar fica destacado.</li>
       <li>Os empates contam pela posição: se dois jogadores empatam no 1.º lugar, o seguinte fica em 3.º e também entra no pódio.</li>
       <li>O anfitrião pode começar uma nova partida, e a classificação volta a zero.</li>
     </ul>
 
-    <a href="/" class="btn" @click="onLinkClick($event, '/')">Voltar ao jogo</a>
+    <a href="/" class="btn" @click="back($event)">Voltar ao jogo</a>
   </article>
 </template>
