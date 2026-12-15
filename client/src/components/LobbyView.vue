@@ -30,7 +30,7 @@ function copyText(text) {
 async function share() {
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Quiz Buzzer', text: 'Entra na minha sala do Quiz Buzzer!', url: link.value });
+      await navigator.share({ title: 'Hunch', text: 'Entra na minha sala do Hunch!', url: link.value });
       return;
     } catch {
       // cancelled: fall through to copying

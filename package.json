@@ -1,5 +1,5 @@
 {
-  "name": "quiz-buzzer",
+  "name": "hunch",
   "version": "0.1.0",
   "private": true,
   "description": "Jogo de perguntas com botão de resposta (buzzer) em tempo real, para jogar com os telemóveis.",

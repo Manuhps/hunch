@@ -12,7 +12,7 @@ function lanAddresses() {
 }
 
 httpServer.listen(config.port, '0.0.0.0', () => {
-  console.log('Quiz Buzzer a correr com ' + bank.length + ' perguntas.');
+  console.log('Hunch a correr com ' + bank.length + ' perguntas.');
   console.log('  Neste computador: http://localhost:' + config.port);
   for (const ip of lanAddresses()) console.log('  Na rede local:    http://' + ip + ':' + config.port);
 });

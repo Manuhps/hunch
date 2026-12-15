@@ -1,9 +1,9 @@
 import { reactive } from 'vue';
 import { io } from 'socket.io-client';
 
-const ID_KEY = 'quizBuzzer.playerId';
-const NAME_KEY = 'quizBuzzer.name';
-const ROOM_KEY = 'quizBuzzer.room';
+const ID_KEY = 'hunch.playerId';
+const NAME_KEY = 'hunch.name';
+const ROOM_KEY = 'hunch.room';
 
 /**
  * crypto.randomUUID only exists on HTTPS or localhost, and on the local network
