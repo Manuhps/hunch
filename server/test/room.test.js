@@ -636,3 +636,12 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     assert.equal(room2.answerTimer, null);
   });
 });
+
+describe('hint times in the state', () => {
+  test('viewFor exposes when each hint unlocks (60, 90 and 120 s with the test config)', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    const c = room.config;
+    assert.deepEqual(room.viewFor(room.presenterId).hintAtMs, [c.hint1Ms, c.hint1Ms + c.hint2Ms, c.hint1Ms + c.hint2Ms + c.hint3Ms]);
+  });
+});

@@ -1,14 +1,16 @@
 <script setup>
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
-import { DIFFICULTY_LABEL } from '../format.js';
-import TimerBadge from './TimerBadge.vue';
+import { DIFFICULTY_LABEL, formatSeconds } from '../format.js';
+import TimeBar from './TimeBar.vue';
 import AnswerCountdown from './AnswerCountdown.vue';
+import AttemptPips from './AttemptPips.vue';
 import RankingList from './RankingList.vue';
 
 const s = computed(() => store.state);
 const q = computed(() => s.value.question);
 const waitingToOpen = computed(() => !q.value.buzzOpen && !q.value.buzzedBy);
+const unlockAt = (i) => formatSeconds(s.value.hintAtMs[i]).replace(/^(\d):/, '0$1:');
 
 function close() {
   if (confirm('Fechar a pergunta sem dar pontos?')) actions.closeQuestion();
@@ -18,43 +20,54 @@ function close() {
 <template>
   <section class="screen presenter">
     <header class="round-header">
-      <span>Ronda {{ s.round }}/{{ s.totalRounds }}</span>
-      <span class="tag tag--accent">És o apresentador</span>
+      <span>Ronda {{ s.round }} de {{ s.totalRounds }}</span>
+      <span class="count"><i></i>{{ s.players.length }} na sala</span>
     </header>
 
-    <div class="card">
-      <p class="muted small">{{ q.tema }} · {{ DIFFICULTY_LABEL[q.dificuldade] || q.dificuldade }}</p>
-      <p class="question">{{ q.pergunta }}</p>
-      <p class="answer"><span class="muted small">Resposta:</span> {{ q.resposta }}</p>
+    <div class="tabwrap">
+      <span class="tab">Apresentador</span>
+      <div class="card">
+        <p class="muted small">{{ q.tema }} · {{ DIFFICULTY_LABEL[q.dificuldade] || q.dificuldade }}</p>
+        <p class="muted small label">Pergunta</p>
+        <p class="question">{{ q.pergunta }}</p>
+        <p class="muted small label">Resposta</p>
+        <p class="answer"><span class="answer__tag">{{ q.resposta }}</span></p>
+      </div>
     </div>
 
-    <TimerBadge />
+    <TimeBar />
+
+    <h3>Pistas</h3>
+    <div class="hints">
+      <div v-for="i in 3" :key="i" class="hint" :class="i <= q.hints.length ? 'hint--open' : 'hint--locked'">
+        <span class="hint__label">Pista {{ i }}</span>
+        <span v-if="i <= q.hints.length" class="hint__text">{{ q.hints[i - 1] }}</span>
+        <span v-else class="hint__text">Desbloqueia aos {{ unlockAt(i - 1) }}</span>
+      </div>
+    </div>
 
     <AnswerCountdown />
 
-    <div v-for="(hint, i) in q.hints" :key="i" class="card card--hint">
-      <strong>Pista {{ i + 1 }}</strong> (lê em voz alta): {{ hint }}
-    </div>
-
     <button v-if="waitingToOpen" class="btn btn--primary btn--huge" @click="actions.openBuzz()">Iniciar resposta</button>
     <div v-else-if="q.buzzOpen" class="status">À espera que alguém carregue…</div>
-    <div v-else class="card card--buzzed">
-      <p class="big"><strong>{{ q.buzzedByName }}</strong> carregou primeiro!</p>
+    <template v-else>
+      <div class="ban-first"><span class="tag tag--first">Primeiro</span> <strong>{{ q.buzzedByName }}</strong> carregou primeiro</div>
       <p v-if="q.awaitingJudgement" class="judge-note"><strong>Tempo de resposta acabou, avalia a resposta</strong></p>
       <div class="row">
         <button class="btn btn--ok" @click="actions.judge(true)">Correta</button>
         <button class="btn btn--bad" @click="actions.judge(false)"><span>Errada</span></button>
       </div>
-    </div>
+    </template>
 
     <h3>Tentativas seguidas</h3>
     <ul class="list list--compact">
       <li v-for="a in q.attempts" :key="a.id" class="list__item">
-        <span>{{ a.name }}</span>
+        <span class="who__name">{{ a.name }}</span>
         <span v-if="a.blocked" class="bad">bloqueado até ao fim da pergunta</span>
-        <span v-else class="muted">seguidas: {{ a.consecutive }} de {{ s.maxConsecutiveAttempts }}</span>
+        <span v-else class="muted attempts__row">{{ a.consecutive }} de {{ s.maxConsecutiveAttempts }} <AttemptPips :used="a.consecutive" :max="s.maxConsecutiveAttempts" /></span>
       </li>
     </ul>
+    <p class="muted small center attempts__note">reinicia quando outro responde</p>
 
     <button class="btn btn--ghost" @click="close">Fechar pergunta</button>
 

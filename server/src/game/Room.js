@@ -460,6 +460,11 @@ export class Room {
       maxConsecutiveAttempts: this.config.maxConsecutiveAttempts,
       drawCount: this.drawCount,
       drawMs: this.config.drawMs,
+      hintAtMs: [
+        this.config.hint1Ms,
+        this.config.hint1Ms + this.config.hint2Ms,
+        this.config.hint1Ms + this.config.hint2Ms + this.config.hint3Ms,
+      ],
       presenterId: inRound || this.phase === PHASES.ROUND_END ? this.presenterId : null,
       presenterName: inRound || this.phase === PHASES.ROUND_END ? name(this.presenterId) : null,
       presenterAway: this.presenterAway(),
