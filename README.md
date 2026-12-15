@@ -1,4 +1,4 @@
-# Quiz Buzzer
+# Hunch
 
 Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cada ronda a app sorteia um apresentador, que lê a pergunta em voz alta; os outros jogadores carregam num botão grande e quem carregar primeiro responde de viva voz. Não é preciso instalar nada nem criar conta: basta abrir um link no browser.
 
@@ -130,7 +130,7 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 ## Estrutura do projeto
 
 ```
-quiz-buzzer/
+hunch/
 ├── package.json            scripts dev, build, start, test e smoke (npm workspaces)
 ├── server/
 │   ├── data/perguntas.json banco de 150 perguntas com 2 pistas cada
