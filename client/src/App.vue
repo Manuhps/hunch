@@ -3,7 +3,7 @@
   e mostra os avisos de ligação e de erro por cima de qualquer ecrã.
 -->
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { store } from './store.js';
 import HomeView from './components/HomeView.vue';
 import LobbyView from './components/LobbyView.vue';
@@ -12,6 +12,10 @@ import PresenterView from './components/PresenterView.vue';
 import PlayerView from './components/PlayerView.vue';
 import RoundEndView from './components/RoundEndView.vue';
 import PodiumView from './components/PodiumView.vue';
+import LoadingView from './components/LoadingView.vue';
+
+// Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Continuar".
+const introDone = ref(false);
 
 // Ecrã atual. Na pergunta, o apresentador e os jogadores veem ecrãs diferentes.
 const view = computed(() => {
@@ -31,8 +35,11 @@ const view = computed(() => {
 <template>
   <main class="app">
     <!-- Avisos globais -->
+    <LoadingView v-if="!introDone" @continue="introDone = true" />
+    <template v-else>
     <div v-if="!store.connected" class="banner banner--warn">A ligar ao servidor…</div>
     <div v-if="store.error" class="banner banner--error" @click="store.error = ''">{{ store.error }}</div>
     <component :is="view" />
+    </template>
   </main>
 </template>

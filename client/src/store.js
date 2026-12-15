@@ -32,6 +32,8 @@ function storedPlayerId() {
 
 export const store = reactive({
   connected: false,
+  everConnected: false, // verdadeiro depois da primeira ligação; o ecrã de entrada só aparece no arranque
+  connectFailed: false, // a primeira ligação falhou (servidor em baixo ou sem rede)
   state: null, // a sala tal como este jogador a vê (enviada pelo servidor)
   timer: null, // sinais de contagem enviados pelo servidor
   error: '',
@@ -63,6 +65,8 @@ function remember(code, name) {
 
 socket.on('connect', async () => {
   store.connected = true;
+  store.everConnected = true;
+  store.connectFailed = false;
   // Depois de recarregar ou de perder a ligação, volta à mesma sala como o mesmo jogador.
   const code = localStorage.getItem(ROOM_KEY);
   const name = localStorage.getItem(NAME_KEY);
@@ -80,6 +84,11 @@ socket.on('connect', async () => {
     }
   }
 });
+// Falha ao ligar antes de haver qualquer ligação: mostra a opção de tentar de novo no ecrã de entrada.
+socket.on('connect_error', () => {
+  if (!store.everConnected) store.connectFailed = true;
+});
+
 socket.on('disconnect', () => {
   store.connected = false;
 });
@@ -132,4 +141,10 @@ export const actions = {
 /** Link de convite que abre a app com o código da sala já preenchido. */
 export function shareLink(code) {
   return location.origin + '/?sala=' + code;
+}
+
+/** Tenta ligar outra vez depois de uma falha na primeira ligação. */
+export function retryConnection() {
+  store.connectFailed = false;
+  socket.connect();
 }
