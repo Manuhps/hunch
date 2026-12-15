@@ -211,7 +211,32 @@ describe('answers and scoring', () => {
 });
 
 describe('timer and hints', () => {
-  test('hint 1 unlocks 60 s after buzzing opens and hint 2 30 s later, only for the presenter', () => {
+  test('hint 3 comes hint3Ms after hint 2, and the delay is configurable', () => {
+    assert.equal(loadConfig({}).hint3Ms, 30_000);
+    assert.equal(loadConfig({ HINT3_MS: '45000' }).hint3Ms, 45_000);
+    const room = makeRoom({ time, config: { hint3Ms: 45_000 } });
+    startAndSkipDraw(room, time);
+    room.openBuzz(room.presenterId);
+    time.advance(90_000);
+    assert.equal(room.question.hintsUnlocked, 2);
+    time.advance(44_999);
+    assert.equal(room.question.hintsUnlocked, 2);
+    time.advance(1);
+    assert.equal(room.question.hintsUnlocked, 3);
+  });
+
+  test('closing the question after hint 2 but before 120 s cancels hint 3', () => {
+    const room = makeRoom({ time });
+    startAndSkipDraw(room, time);
+    room.openBuzz(room.presenterId);
+    time.advance(100_000);
+    assert.equal(room.question.hintsUnlocked, 2);
+    room.closeQuestion(room.presenterId);
+    time.advance(60_000);
+    assert.notEqual(room.phase, PHASES.QUESTION);
+  });
+
+  test('hint 1 unlocks 60 s after buzzing opens, hint 2 at 90 s and hint 3 at 120 s, only for the presenter', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const [p1] = nonPresenters(room);
@@ -236,10 +261,24 @@ describe('timer and hints', () => {
     time.advance(1);
     assert.equal(room.question.hintsUnlocked, 2);
     assert.equal(room.viewFor(room.presenterId).question.hints.length, 2);
+    assert.equal(room.timerInfo().nextHint, 3);
+    assert.equal(room.timerInfo().nextHintInMs, 30_000, 'hint 3 is announced after hint 2');
+
+    time.advance(29_999);
+    assert.equal(room.question.hintsUnlocked, 2);
+    assert.equal(room.timerInfo().nextHintInMs, 1);
+    time.advance(1);
+    assert.equal(room.question.hintsUnlocked, 3);
+    const presenterHints = room.viewFor(room.presenterId).question.hints;
+    assert.equal(presenterHints.length, 3);
+    assert.equal(presenterHints[2], room.question.data.pista3);
+    assert.equal(room.viewFor(p1).question.hints, undefined, 'players never get the hint text');
+    assert.equal(room.viewFor(p1).question.hintsUnlocked, 3);
     assert.equal(room.timerInfo().nextHintInMs, null);
 
     time.advance(10 * 60_000);
-    assert.equal(room.phase, PHASES.QUESTION, 'no limit after hint 2: the presenter decides when to close');
+    assert.equal(room.question.hintsUnlocked, 3);
+    assert.equal(room.phase, PHASES.QUESTION, 'no limit after hint 3: the presenter decides when to close');
   });
 
   test('the countdown keeps running through wrong answers and does not restart', () => {

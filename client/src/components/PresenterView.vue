@@ -49,12 +49,12 @@ function close() {
       </div>
     </div>
 
-    <h3>Tentativas</h3>
+    <h3>Tentativas seguidas</h3>
     <ul class="list list--compact">
       <li v-for="a in q.attempts" :key="a.id" class="list__item">
         <span>{{ a.name }}</span>
-        <span v-if="a.blocked" class="bad">bloqueado ({{ a.total }})</span>
-        <span v-else class="muted">{{ a.total }} {{ a.total === 1 ? 'tentativa' : 'tentativas' }}</span>
+        <span v-if="a.blocked" class="bad">bloqueado até ao fim da pergunta</span>
+        <span v-else class="muted">seguidas: {{ a.consecutive }} de {{ s.maxConsecutiveAttempts }}</span>
       </li>
     </ul>
 

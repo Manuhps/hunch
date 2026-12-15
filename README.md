@@ -15,8 +15,8 @@ Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cad
 7. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
 8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
 9. **Tempo para responder:** quem carrega primeiro tem no máximo **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. Se o apresentador não marcar **Correta** nem **Errada** dentro desse tempo, conta automaticamente como **Errada** (os ecrãs mostram "Tempo esgotado"). Uma marcação do apresentador que chegue depois de o tempo ter acabado é recusada, para não contar duas vezes. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára e recomeça do zero se ele voltar.
-10. **Errada:** os botões voltam a abrir. Cada jogador pode tentar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta.
-11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**. Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+10. **Errada:** os botões voltam a abrir. Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada (ou tempo esgotado) seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**, e mais **30 segundos** depois (120 no total) aparece a **pista 3**, também só no ecrã do apresentador. Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
 12. **Fim:** depois das 5 rondas aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
@@ -108,7 +108,7 @@ Corre os testes unitários da lógica do jogo (`server/test`): sorteio do aprese
 npm run smoke
 ```
 
-Arranca o servidor a sério com tempos encurtados e simula 4 telemóveis numa partida completa: entrada na sala, carregar ao mesmo tempo, respostas erradas e bloqueio à 3.ª tentativa, as duas pistas, desligar o apresentador e sortear outro, voltar a entrar com o mesmo jogador, fechar uma pergunta, pódio e nova partida. Se correres `npm run build` antes, também confirma que o servidor serve a página.
+Arranca o servidor a sério com tempos encurtados e simula 4 telemóveis numa partida completa: entrada na sala, carregar ao mesmo tempo, respostas erradas e bloqueio à 3.ª tentativa, as três pistas, desligar o apresentador e sortear outro, voltar a entrar com o mesmo jogador, fechar uma pergunta, pódio e nova partida. Se correres `npm run build` antes, também confirma que o servidor serve a página.
 
 ## Configuração
 
@@ -122,6 +122,7 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 | `MAX_CONSECUTIVE_ATTEMPTS` | 3 | Tentativas erradas seguidas antes do bloqueio |
 | `HINT1_MS` | 60000 | Tempo até à pista 1 (ms) |
 | `HINT2_MS` | 30000 | Tempo entre a pista 1 e a pista 2 (ms) |
+| `HINT3_MS` | 30000 | Tempo entre a pista 2 e a pista 3 (ms) |
 | `ANSWER_MS` | 3000 | Tempo máximo para responder depois de carregar no botão (ms); ao fim desse tempo conta como errada |
 | `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |
 | `ROUND_END_MS` | 6000 | Tempo do ecrã de fim de ronda (ms) |
@@ -133,7 +134,7 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 hunch/
 ├── package.json            scripts dev, build, start, test e smoke (npm workspaces)
 ├── server/
-│   ├── data/perguntas.json banco de 150 perguntas com 2 pistas cada
+│   ├── data/perguntas.json banco de 150 perguntas com 3 pistas cada
 │   ├── src/
 │   │   ├── index.js        arranque do servidor e endereços da rede local
 │   │   ├── app.js          Express, Socket.IO e ficheiros da app compilada

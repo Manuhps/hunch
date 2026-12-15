@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2'];
+const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2', 'pista3'];
 
 /** Lowercase and strip accents, so "Vénus" and "venus" compare equal. */
 export function normalize(text) {
@@ -41,8 +41,13 @@ export function validateBank(bank) {
     for (const field of REQUIRED_FIELDS) {
       if (typeof q[field] !== 'string' || q[field].trim() === '') problems.push(q.id + ': campo vazio "' + field + '"');
     }
-    if (q.pista1 && q.pista1 === q.pista2) problems.push(q.id + ': pista1 igual à pista2');
-    for (const field of ['pista1', 'pista2']) {
+    const hints = ['pista1', 'pista2', 'pista3'];
+    for (let i = 0; i < hints.length; i++) {
+      for (let j = i + 1; j < hints.length; j++) {
+        if (q[hints[i]] && q[hints[i]] === q[hints[j]]) problems.push(q.id + ': ' + hints[i] + ' igual à ' + hints[j]);
+      }
+    }
+    for (const field of ['pista1', 'pista2', 'pista3']) {
       if (q[field] && q.resposta && hintRevealsAnswer(q[field], q.resposta)) {
         problems.push(q.id + ': a ' + field + ' contém a resposta');
       }

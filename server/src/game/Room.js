@@ -202,6 +202,7 @@ export class Room {
       q.startedAt = this.now();
       this._schedule(this.config.hint1Ms, () => this._unlockHint(1));
       this._schedule(this.config.hint1Ms + this.config.hint2Ms, () => this._unlockHint(2));
+      this._schedule(this.config.hint1Ms + this.config.hint2Ms + this.config.hint3Ms, () => this._unlockHint(3));
     }
   }
 
@@ -379,9 +380,11 @@ export class Room {
     const elapsedMs = this.now() - q.startedAt;
     const hint1At = this.config.hint1Ms;
     const hint2At = this.config.hint1Ms + this.config.hint2Ms;
+    const hint3At = hint2At + this.config.hint3Ms;
     let nextHintInMs = null;
     if (q.hintsUnlocked < 1) nextHintInMs = Math.max(0, hint1At - elapsedMs);
     else if (q.hintsUnlocked < 2) nextHintInMs = Math.max(0, hint2At - elapsedMs);
+    else if (q.hintsUnlocked < 3) nextHintInMs = Math.max(0, hint3At - elapsedMs);
     return {
       elapsedMs,
       hintsUnlocked: q.hintsUnlocked,
@@ -438,7 +441,7 @@ export class Room {
           id: q.data.id,
           pergunta: q.data.pergunta,
           resposta: q.data.resposta,
-          hints: [q.data.pista1, q.data.pista2].slice(0, q.hintsUnlocked),
+          hints: [q.data.pista1, q.data.pista2, q.data.pista3].slice(0, q.hintsUnlocked),
         });
       }
     }

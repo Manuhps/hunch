@@ -15,9 +15,11 @@ export function loadConfig(env = process.env) {
     rounds: readNumber(env, 'ROUNDS', 5),
     minPlayers: readNumber(env, 'MIN_PLAYERS', 2),
     maxConsecutiveAttempts: readNumber(env, 'MAX_CONSECUTIVE_ATTEMPTS', 3),
-    // Hint 1 appears HINT1_MS after buzzing first opens; hint 2 appears HINT2_MS after hint 1.
+    // Hint 1 appears HINT1_MS after buzzing first opens; hint 2 appears HINT2_MS after hint 1;
+    // hint 3 appears HINT3_MS after hint 2.
     hint1Ms: readNumber(env, 'HINT1_MS', 60_000),
     hint2Ms: readNumber(env, 'HINT2_MS', 30_000),
+    hint3Ms: readNumber(env, 'HINT3_MS', 30_000),
     drawMs: readNumber(env, 'DRAW_MS', 3_500),
     // Time the presenter has to mark Correta/Errada after a buzz; when it runs out it counts as Errada.
     answerMs: readNumber(env, 'ANSWER_MS', 3_000),

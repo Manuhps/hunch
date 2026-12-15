@@ -7,6 +7,7 @@ export const TEST_CONFIG = Object.freeze({
   maxConsecutiveAttempts: 3,
   hint1Ms: 60_000,
   hint2Ms: 30_000,
+  hint3Ms: 30_000,
   drawMs: 3_000,
   answerMs: 3_000,
   roundEndMs: 5_000,
@@ -22,6 +23,7 @@ export function makeBank(size = 20) {
     dificuldade: 'facil',
     pista1: 'Primeira pista ' + (i + 1),
     pista2: 'Segunda pista ' + (i + 1),
+    pista3: 'Terceira pista ' + (i + 1),
   }));
 }
 

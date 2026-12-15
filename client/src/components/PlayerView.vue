@@ -45,21 +45,21 @@ function press() {
       <template v-else> para {{ q.lastJudgement.playerName }}</template>: conta como resposta errada.
     </p>
     <p v-if="q.hintsUnlocked > 0" class="center small">
-      O apresentador já tem {{ q.hintsUnlocked === 1 ? 'uma pista' : 'duas pistas' }} para ler.
+      O apresentador já tem {{ ['', 'uma pista', 'duas pistas', 'três pistas'][q.hintsUnlocked] || q.hintsUnlocked + ' pistas' }} para ler.
     </p>
 
     <button class="buzzer" :disabled="mode !== 'open'" @pointerdown.prevent="press" @contextmenu.prevent>
       <template v-if="mode === 'open'">CARREGA!</template>
       <template v-else-if="mode === 'first'">És o primeiro!<br /><small>Responde!</small></template>
       <template v-else-if="mode === 'other'">{{ q.buzzedByName }}<br /><small>carregou primeiro</small></template>
-      <template v-else-if="mode === 'blocked'">Bloqueado<br /><small>{{ s.maxConsecutiveAttempts }} tentativas seguidas erradas</small></template>
+      <template v-else-if="mode === 'blocked'">Bloqueado<br /><small>até ao fim da pergunta</small></template>
       <template v-else>Aguarda<br /><small>o apresentador</small></template>
     </button>
 
-    <p v-if="me && me.total > 0 && mode !== 'blocked'" class="center small muted">
-      Tentativas nesta pergunta: {{ me.total }}
-      <template v-if="me.consecutive > 0"> · seguidas erradas: {{ me.consecutive }}/{{ s.maxConsecutiveAttempts }}</template>
-    </p>
+    <div v-if="me && me.total > 0 && mode !== 'blocked'" class="center small muted attempts">
+      <p>Seguidas: {{ me.consecutive }} de {{ s.maxConsecutiveAttempts }}</p>
+      <p class="attempts__note">reinicia quando outro responde</p>
+    </div>
 
     <RankingList :ranking="s.ranking" :you="s.you" compact />
   </section>

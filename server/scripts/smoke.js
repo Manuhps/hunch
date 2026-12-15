@@ -11,7 +11,7 @@ import { io } from 'socket.io-client';
 
 const PORT = 4000 + Math.floor(Math.random() * 1000);
 const URL_BASE = 'http://localhost:' + PORT;
-const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 60_000 };
+const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, HINT3_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 60_000 };
 
 const serverEntry = fileURLToPath(new URL('../src/index.js', import.meta.url));
 const server = spawn(process.execPath, [serverEntry], {
@@ -189,8 +189,10 @@ async function main() {
       for (let i = 0; i < 75 && !(presenter.timer && presenter.timer.hintsUnlocked >= 1); i++) await sleep(20);
       assert.ok(presenter.timer && presenter.timer.hintsUnlocked >= 1, 'countdown ticks reach the phones');
       await presenter.waitFor((s) => s.question.hints?.length === 2, 'hint 2', 3000);
+      await presenter.waitFor((s) => s.question.hints?.length === 3, 'hint 3', 3000);
+      assert.equal(other.state.question.hints, undefined);
       hintsChecked = true;
-      step('pista 1 aos ' + TIMERS.HINT1_MS + ' ms e pista 2 ' + TIMERS.HINT2_MS + ' ms depois, só no ecrã do apresentador');
+      step('pista 1 aos ' + TIMERS.HINT1_MS + ' ms, pista 2 ' + TIMERS.HINT2_MS + ' ms depois e pista 3 mais ' + TIMERS.HINT3_MS + ' ms depois, só no ecrã do apresentador');
 
       assert.equal((await other.send('buzz:press')).won, true);
       await presenter.waitFor((s) => s.question.buzzedBy === other.playerId, 'other buzz');

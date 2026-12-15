@@ -6,7 +6,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Foi construída de raiz no início do século XX para acabar com a rivalidade entre as duas maiores cidades do país.",
-    "pista2": "Não é Sydney nem Melbourne; o nome começa por «C»."
+    "pista2": "Não é Sydney nem Melbourne; o nome começa por «C».",
+    "pista3": "Fica no Território da Capital Australiana, mais ou menos a meio caminho entre as duas maiores cidades."
   },
   {
     "id": 2,
@@ -15,7 +16,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Fica na província do Ontário, junto à fronteira com o Quebeque.",
-    "pista2": "Não é Toronto nem Montreal; o nome começa por «O»."
+    "pista2": "Não é Toronto nem Montreal; o nome começa por «O».",
+    "pista3": "É atravessada pelo rio com o mesmo nome, que faz fronteira entre duas províncias."
   },
   {
     "id": 3,
@@ -24,7 +26,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Tanto a linha do Equador como o meridiano de Greenwich o atravessam.",
-    "pista2": "É o continente do Egito, do Quénia e de Angola."
+    "pista2": "É o continente do Egito, do Quénia e de Angola.",
+    "pista3": "É o berço da humanidade e o segundo maior continente em área."
   },
   {
     "id": 4,
@@ -33,7 +36,8 @@
     "tema": "Portugal",
     "dificuldade": "intermedia",
     "pista1": "Nasce na Serra da Estrela.",
-    "pista2": "Passa por Coimbra e desagua na Figueira da Foz."
+    "pista2": "Passa por Coimbra e desagua na Figueira da Foz.",
+    "pista3": "É um dos poucos grandes rios portugueses que não vêm de Espanha; o nome também é o de uma região demarcada de vinhos."
   },
   {
     "id": 5,
@@ -42,7 +46,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica dentro de uma capital europeia.",
-    "pista2": "É a sede da Igreja Católica e a residência do Papa."
+    "pista2": "É a sede da Igreja Católica e a residência do Papa.",
+    "pista3": "É um enclave dentro de Roma e o nome vem do monte onde fica."
   },
   {
     "id": 6,
@@ -51,7 +56,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Não é um órgão interno.",
-    "pista2": "Cobre o corpo todo e protege-nos do exterior."
+    "pista2": "Cobre o corpo todo e protege-nos do exterior.",
+    "pista3": "No adulto pesa, em média, entre 3 e 5 kg e ocupa cerca de 2 m²."
   },
   {
     "id": 7,
@@ -60,7 +66,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É também o planeta mais pequeno do Sistema Solar.",
-    "pista2": "Tem o nome do deus romano mensageiro, o mesmo nome de um metal líquido."
+    "pista2": "Tem o nome do deus romano mensageiro, o mesmo nome de um metal líquido.",
+    "pista3": "Não tem luas e dá uma volta ao Sol em cerca de 88 dias terrestres."
   },
   {
     "id": 8,
@@ -69,7 +76,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "São duas letras e nenhuma delas é «O».",
-    "pista2": "Vem do nome latino do metal, «aurum»."
+    "pista2": "Vem do nome latino do metal, «aurum».",
+    "pista3": "É o elemento número 79 da tabela periódica."
   },
   {
     "id": 9,
@@ -78,7 +86,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Um bebé nasce com cerca de 300, mas muitos fundem-se com a idade.",
-    "pista2": "É um número entre 200 e 210."
+    "pista2": "É um número entre 200 e 210.",
+    "pista3": "É um número par que se obtém somando 200 e 6."
   },
   {
     "id": 10,
@@ -87,7 +96,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É um felino africano com manchas pretas.",
-    "pista2": "Pode passar dos 100 km/h em curtas distâncias; também lhe chamam guepardo."
+    "pista2": "Pode passar dos 100 km/h em curtas distâncias; também lhe chamam guepardo.",
+    "pista3": "Tem duas linhas pretas que descem dos olhos até à boca, como lágrimas, o que o distingue do leopardo."
   },
   {
     "id": 11,
@@ -96,7 +106,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica na Cordilheira dos Andes, na América do Sul.",
-    "pista2": "A capital do país é Lima e a cidade mais próxima é Cusco."
+    "pista2": "A capital do país é Lima e a cidade mais próxima é Cusco.",
+    "pista3": "Faz fronteira com o Equador, a Colômbia, o Brasil, a Bolívia e o Chile."
   },
   {
     "id": 12,
@@ -105,7 +116,8 @@
     "tema": "arte",
     "dificuldade": "facil",
     "pista1": "Foi um génio italiano do Renascimento, também inventor e cientista.",
-    "pista2": "O primeiro nome é igual ao do ator que faz de Jack em Titanic."
+    "pista2": "O primeiro nome é igual ao do ator que faz de Jack em Titanic.",
+    "pista3": "Também pintou A Última Ceia e desenhou o Homem Vitruviano."
   },
   {
     "id": 13,
@@ -114,7 +126,8 @@
     "tema": "desporto",
     "dificuldade": "facil",
     "pista1": "A final foi em França, contra a seleção da casa.",
-    "pista2": "Foi no mesmo ano dos Jogos Olímpicos do Rio de Janeiro."
+    "pista2": "Foi no mesmo ano dos Jogos Olímpicos do Rio de Janeiro.",
+    "pista3": "A final foi decidida no prolongamento com um golo de Éder."
   },
   {
     "id": 14,
@@ -123,7 +136,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "É o maior oceano do mundo.",
-    "pista2": "É lá que fica a Fossa das Marianas."
+    "pista2": "É lá que fica a Fossa das Marianas.",
+    "pista3": "É nele que fica o chamado Anel de Fogo, com muitos vulcões e sismos."
   },
   {
     "id": 15,
@@ -132,7 +146,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Pensa em quantas horas tem um dia e quantos minutos tem cada hora.",
-    "pista2": "É 24 × 60, um número entre 1400 e 1500."
+    "pista2": "É 24 × 60, um número entre 1400 e 1500.",
+    "pista3": "É um número par, múltiplo de 24 e de 60."
   },
   {
     "id": 16,
@@ -141,7 +156,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "É o tio do Simba.",
-    "pista2": "O nome dele significa «cicatriz» em inglês, e tem uma no olho."
+    "pista2": "O nome dele significa «cicatriz» em inglês, e tem uma no olho.",
+    "pista3": "É o irmão de Mufasa e arma o plano que leva à morte dele."
   },
   {
     "id": 17,
@@ -150,7 +166,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "Ganhou finalmente o Óscar de Melhor Ator com The Revenant.",
-    "pista2": "Tem o mesmo primeiro nome que o pintor da Mona Lisa."
+    "pista2": "Tem o mesmo primeiro nome que o pintor da Mona Lisa.",
+    "pista3": "Também protagonizou O Lobo de Wall Street e começou a ser conhecido na série «Anos Felizes»."
   },
   {
     "id": 18,
@@ -159,7 +176,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "O nome vem da mitologia nórdica.",
-    "pista2": "Começa por «M» e só quem for digno o consegue levantar."
+    "pista2": "Começa por «M» e só quem for digno o consegue levantar.",
+    "pista3": "Segundo a mitologia, foi forjado pelos anões e volta sempre à mão de quem o lança."
   },
   {
     "id": 19,
@@ -168,7 +186,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "O outro comprimido era azul.",
-    "pista2": "É a cor do sangue e do semáforo para parar."
+    "pista2": "É a cor do sangue e do semáforo para parar.",
+    "pista3": "É uma cor primária, a mesma das rosas tradicionais no Dia dos Namorados."
   },
   {
     "id": 20,
@@ -177,7 +196,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "O protagonista chama-se Carl Fredricksen e viaja com um escuteiro chamado Russell.",
-    "pista2": "O título original é uma palavra inglesa de duas letras que significa «para cima»."
+    "pista2": "O título original é uma palavra inglesa de duas letras que significa «para cima».",
+    "pista3": "No início do filme conta-se a história de amor entre Carl e a mulher, Ellie."
   },
   {
     "id": 21,
@@ -186,7 +206,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É o gás que expiramos.",
-    "pista2": "Também é libertado quando se queima gasolina ou madeira; tem um átomo de C e dois de O."
+    "pista2": "Também é libertado quando se queima gasolina ou madeira; tem um átomo de C e dois de O.",
+    "pista3": "As plantas usam-no, junto com a água e a luz, para produzir glicose e libertar oxigénio."
   },
   {
     "id": 22,
@@ -195,7 +216,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Era usado nos termómetros antigos.",
-    "pista2": "Tem o mesmo nome que o planeta mais próximo do Sol."
+    "pista2": "Tem o mesmo nome que o planeta mais próximo do Sol.",
+    "pista3": "O símbolo químico é Hg, do latim «hydrargyrum»."
   },
   {
     "id": 23,
@@ -204,7 +226,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É mais do que um.",
-    "pista2": "Dois bombeiam sangue para as brânquias e outro para o resto do corpo."
+    "pista2": "Dois bombeiam sangue para as brânquias e outro para o resto do corpo.",
+    "pista3": "É um número ímpar, maior do que 2 e menor do que 5."
   },
   {
     "id": 24,
@@ -213,7 +236,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É um gigante gasoso com uma Grande Mancha Vermelha.",
-    "pista2": "Tem o nome do rei dos deuses romanos."
+    "pista2": "Tem o nome do rei dos deuses romanos.",
+    "pista3": "Caberiam mais de mil Terras dentro dele e tem dezenas de luas."
   },
   {
     "id": 25,
@@ -222,7 +246,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É do grupo que não tem antigénios A nem B.",
-    "pista2": "A letra parece um zero e o fator Rh não está presente."
+    "pista2": "A letra parece um zero e o fator Rh não está presente.",
+    "pista3": "Os glóbulos vermelhos deste tipo não têm antigénios A nem B, nem o fator Rh."
   },
   {
     "id": 26,
@@ -231,7 +256,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "Tem êxitos como «Bohemian Rhapsody» e «We Will Rock You».",
-    "pista2": "O nome da banda significa «rainha» em inglês."
+    "pista2": "O nome da banda significa «rainha» em inglês.",
+    "pista3": "O guitarrista da banda é Brian May e o baterista é Roger Taylor."
   },
   {
     "id": 27,
@@ -240,7 +266,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "É um cantor canadiano.",
-    "pista2": "O nome artístico parece «o fim de semana» em inglês, mas sem um «e»."
+    "pista2": "O nome artístico parece «o fim de semana» em inglês, mas sem um «e».",
+    "pista3": "O nome verdadeiro do cantor é Abel Tesfaye."
   },
   {
     "id": 28,
@@ -249,7 +276,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "É o mesmo número que numa guitarra elétrica normal.",
-    "pista2": "É metade de uma dúzia."
+    "pista2": "É metade de uma dúzia.",
+    "pista3": "É um número par, maior do que 4 e menor do que 8."
   },
   {
     "id": 29,
@@ -258,7 +286,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "Ganharam a Eurovisão de 1974 com «Waterloo».",
-    "pista2": "É um país escandinavo, com capital em Estocolmo."
+    "pista2": "É um país escandinavo, com capital em Estocolmo.",
+    "pista3": "É um país da União Europeia que faz fronteira com a Noruega e a Finlândia."
   },
   {
     "id": 30,
@@ -267,7 +296,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "A canção foi uma das senhas da Revolução dos Cravos, passada na rádio.",
-    "pista2": "O cantautor nasceu em Aveiro e o nome artístico começa por «Z»."
+    "pista2": "O cantautor nasceu em Aveiro e o nome artístico começa por «Z».",
+    "pista3": "Foi uma das senhas da revolução, transmitida pela Rádio Renascença na noite de 24 de abril."
   },
   {
     "id": 31,
@@ -276,7 +306,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Não é Istambul, a maior cidade do país.",
-    "pista2": "Fica na Anatólia Central e o nome começa por «A»."
+    "pista2": "Fica na Anatólia Central e o nome começa por «A».",
+    "pista3": "Tornou-se capital em 1923, por decisão de Mustafa Kemal Atatürk."
   },
   {
     "id": 32,
@@ -285,7 +316,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Não é o mais próximo do Sol, mas tem uma atmosfera densa com um enorme efeito de estufa.",
-    "pista2": "É o segundo planeta a contar do Sol e tem o nome da deusa romana do amor."
+    "pista2": "É o segundo planeta a contar do Sol e tem o nome da deusa romana do amor.",
+    "pista3": "Roda no sentido contrário ao da maioria dos planetas, e um dia lá dura mais do que o seu ano."
   },
   {
     "id": 33,
@@ -294,7 +326,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Também realizou a trilogia O Cavaleiro das Trevas e Oppenheimer.",
-    "pista2": "É britânico e o apelido começa por «N»."
+    "pista2": "É britânico e o apelido começa por «N».",
+    "pista3": "O irmão, Jonathan, escreveu com ele o argumento de vários dos seus filmes."
   },
   {
     "id": 34,
@@ -303,7 +336,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Era usado nos filamentos das lâmpadas incandescentes.",
-    "pista2": "É o metal com o ponto de fusão mais alto; em Portugal é extraído nas minas da Panasqueira."
+    "pista2": "É o metal com o ponto de fusão mais alto; em Portugal é extraído nas minas da Panasqueira.",
+    "pista3": "O símbolo W vem do nome alemão «wolfram»."
   },
   {
     "id": 35,
@@ -312,7 +346,8 @@
     "tema": "geografia",
     "dificuldade": "dificil",
     "pista1": "Um deles é muito comprido e estreito; o outro tem o nome de uma linha imaginária.",
-    "pista2": "Um tem capital em Santiago e o outro em Quito."
+    "pista2": "Um tem capital em Santiago e o outro em Quito.",
+    "pista3": "Um fica na costa do Pacífico e faz fronteira com a Argentina; o outro tem as ilhas Galápagos."
   },
   {
     "id": 36,
@@ -321,7 +356,8 @@
     "tema": "cinema",
     "dificuldade": "dificil",
     "pista1": "É um filme sul-coreano.",
-    "pista2": "Foi realizado por Bong Joon-ho e ganhou o Óscar em 2020."
+    "pista2": "Foi realizado por Bong Joon-ho e ganhou o Óscar em 2020.",
+    "pista3": "Na cerimónia de 2020 ganhou também os Óscares de Melhor Realizador e de Melhor Argumento Original."
   },
   {
     "id": 37,
@@ -330,7 +366,8 @@
     "tema": "história",
     "dificuldade": "intermedia",
     "pista1": "Foi no final da década de 80.",
-    "pista2": "Foi no mesmo ano dos protestos da Praça Tiananmen."
+    "pista2": "Foi no mesmo ano dos protestos da Praça Tiananmen.",
+    "pista3": "Nesse mesmo ano deu-se a Revolução de Veludo na Checoslováquia, e a Alemanha reunificou-se no ano seguinte."
   },
   {
     "id": 38,
@@ -339,7 +376,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Fica num dos órgãos dos sentidos, dentro da cabeça.",
-    "pista2": "Tem o nome da peça onde se apoiam os pés quando se anda a cavalo."
+    "pista2": "Tem o nome da peça onde se apoiam os pés quando se anda a cavalo.",
+    "pista3": "É um dos três ossículos do ouvido médio, juntamente com o martelo e a bigorna."
   },
   {
     "id": 39,
@@ -348,7 +386,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "É uma banda britânica de rock progressivo, também autora de The Wall.",
-    "pista2": "O nome da banda inclui a palavra inglesa para cor-de-rosa."
+    "pista2": "O nome da banda inclui a palavra inglesa para cor-de-rosa.",
+    "pista3": "A capa do álbum mostra um prisma atravessado por um raio de luz."
   },
   {
     "id": 40,
@@ -357,7 +396,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "A bandeira tem a forma de dois triângulos sobrepostos.",
-    "pista2": "É o país dos Himalaias cuja capital é Katmandu."
+    "pista2": "É o país dos Himalaias cuja capital é Katmandu.",
+    "pista3": "A bandeira tem um Sol e uma Lua crescente desenhados em branco."
   },
   {
     "id": 41,
@@ -366,7 +406,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É uma temperatura negativa, bem abaixo de zero.",
-    "pista2": "É um número entre -45 e -35."
+    "pista2": "É um número entre -45 e -35.",
+    "pista3": "É a única temperatura em que as duas escalas coincidem, e é negativa."
   },
   {
     "id": 42,
@@ -375,7 +416,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Também fez de Padmé em Star Wars.",
-    "pista2": "Ganhou o Óscar por este papel; o apelido começa por «P»."
+    "pista2": "Ganhou o Óscar por este papel; o apelido começa por «P».",
+    "pista3": "Nasceu em Jerusalém e o nome de nascimento termina em Hershlag."
   },
   {
     "id": 43,
@@ -384,7 +426,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Liga o oceano Atlântico ao mar Mediterrâneo.",
-    "pista2": "Tem o nome do rochedo que é território britânico."
+    "pista2": "Tem o nome do rochedo que é território britânico.",
+    "pista3": "No ponto mais apertado tem cerca de 14 km de largura."
   },
   {
     "id": 44,
@@ -393,7 +436,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "É um número entre 80 e 90.",
-    "pista2": "Tem 52 teclas brancas e 36 pretas."
+    "pista2": "Tem 52 teclas brancas e 36 pretas.",
+    "pista3": "São sete oitavas completas mais quatro teclas."
   },
   {
     "id": 45,
@@ -402,7 +446,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Está a cerca de 2,5 milhões de anos-luz e vai colidir com a nossa daqui a milhares de milhões de anos.",
-    "pista2": "Tem o nome de uma princesa da mitologia grega salva por Perseu."
+    "pista2": "Tem o nome de uma princesa da mitologia grega salva por Perseu.",
+    "pista3": "No catálogo de Messier tem o número 31."
   },
   {
     "id": 46,
@@ -411,7 +456,8 @@
     "tema": "mitologia",
     "dificuldade": "facil",
     "pista1": "É irmão de Zeus e de Poseidon.",
-    "pista2": "O equivalente romano é Plutão."
+    "pista2": "O equivalente romano é Plutão.",
+    "pista3": "O seu cão de três cabeças, Cérbero, guarda a entrada do reino dos mortos."
   },
   {
     "id": 47,
@@ -420,7 +466,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Representa cerca de 78% do ar.",
-    "pista2": "O símbolo químico é N."
+    "pista2": "O símbolo químico é N.",
+    "pista3": "É um gás pouco reativo que forma cerca de quatro quintos do ar."
   },
   {
     "id": 48,
@@ -429,7 +476,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Fica na Ilha do Norte, mas não é Auckland.",
-    "pista2": "Tem o nome do duque britânico que derrotou Napoleão em Waterloo."
+    "pista2": "Tem o nome do duque britânico que derrotou Napoleão em Waterloo.",
+    "pista3": "É considerada a capital de um país soberano mais a sul do mundo."
   },
   {
     "id": 49,
@@ -438,7 +486,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "O país também foi o anfitrião do torneio.",
-    "pista2": "É um país sul-americano pequeno, com capital em Montevideu."
+    "pista2": "É um país sul-americano pequeno, com capital em Montevideu.",
+    "pista3": "Ganhou a final contra a Argentina por 4-2, no Estádio Centenário."
   },
   {
     "id": 50,
@@ -447,7 +496,8 @@
     "tema": "gastronomia",
     "dificuldade": "intermedia",
     "pista1": "Vem dos estigmas de uma flor, colhidos à mão.",
-    "pista2": "É a especiaria que dá a cor amarela à paelha."
+    "pista2": "É a especiaria que dá a cor amarela à paelha.",
+    "pista3": "É obtido a partir da flor Crocus sativus."
   },
   {
     "id": 51,
@@ -456,7 +506,8 @@
     "tema": "literatura",
     "dificuldade": "intermedia",
     "pista1": "Também escreveu O Triunfo dos Porcos.",
-    "pista2": "É o pseudónimo de Eric Arthur Blair; o apelido começa por «O»."
+    "pista2": "É o pseudónimo de Eric Arthur Blair; o apelido começa por «O».",
+    "pista3": "O livro fala do Grande Irmão e do Ministério da Verdade."
   },
   {
     "id": 52,
@@ -465,7 +516,8 @@
     "tema": "tecnologia",
     "dificuldade": "intermedia",
     "pista1": "Tem a ver com a forma como o navegador pede páginas aos servidores.",
-    "pista2": "As palavras em inglês são, por ordem: hipertexto, transferência e protocolo."
+    "pista2": "As palavras em inglês são, por ordem: hipertexto, transferência e protocolo.",
+    "pista3": "É o protocolo que aparece no início dos endereços web, antes de «://»."
   },
   {
     "id": 53,
@@ -474,7 +526,8 @@
     "tema": "arte",
     "dificuldade": "intermedia",
     "pista1": "Retrata o bombardeamento de uma vila basca em 1937.",
-    "pista2": "É um pintor espanhol, um dos fundadores do cubismo."
+    "pista2": "É um pintor espanhol, um dos fundadores do cubismo.",
+    "pista3": "Também pintou «Les Demoiselles d'Avignon» e é conhecido pelo período azul."
   },
   {
     "id": 54,
@@ -483,7 +536,8 @@
     "tema": "Portugal",
     "dificuldade": "intermedia",
     "pista1": "Tem cerca de 1993 metros de altitude e fica na maior serra do continente.",
-    "pista2": "O nome é o de uma construção alta, como as de um castelo."
+    "pista2": "O nome é o de uma construção alta, como as de um castelo.",
+    "pista3": "Fica a cerca de 1993 m de altitude e tem no cume um marco que lhe dá o nome."
   },
   {
     "id": 55,
@@ -492,7 +546,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "Os termos indicam acabar um buraco com menos pancadas do que o par.",
-    "pista2": "Joga-se com tacos e uma bola branca pequena, num campo com 18 buracos."
+    "pista2": "Joga-se com tacos e uma bola branca pequena, num campo com 18 buracos.",
+    "pista3": "A primeira pancada de cada buraco é dada a partir de um tee."
   },
   {
     "id": 56,
@@ -501,7 +556,8 @@
     "tema": "videojogos",
     "dificuldade": "intermedia",
     "pista1": "Trabalha na Nintendo desde os anos 70.",
-    "pista2": "O nome próprio começa por «S» e o apelido por «M»."
+    "pista2": "O nome próprio começa por «S» e o apelido por «M».",
+    "pista3": "Também criou Donkey Kong, em 1981."
   },
   {
     "id": 57,
@@ -510,7 +566,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Fica nas montanhas do Colorado e o quarto 237 é famoso no filme.",
-    "pista2": "O nome em inglês significa «miradouro» ou «ignorar»."
+    "pista2": "O nome em inglês significa «miradouro» ou «ignorar».",
+    "pista3": "No filme, Jack Torrance aceita ser o guarda do hotel durante o inverno."
   },
   {
     "id": 58,
@@ -519,7 +576,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "É conhecido como o «Rei da Pop».",
-    "pista2": "Ficou famoso pelo passo de dança moonwalk."
+    "pista2": "Ficou famoso pelo passo de dança moonwalk.",
+    "pista3": "O álbum inclui «Billie Jean» e «Beat It»."
   },
   {
     "id": 59,
@@ -528,7 +586,8 @@
     "tema": "história",
     "dificuldade": "intermedia",
     "pista1": "Ganhou dois Nobel, um de Física e outro de Química.",
-    "pista2": "Nasceu na Polónia e descobriu o polónio e o rádio."
+    "pista2": "Nasceu na Polónia e descobriu o polónio e o rádio.",
+    "pista3": "Foi a primeira pessoa a ganhar dois Prémios Nobel."
   },
   {
     "id": 60,
@@ -537,7 +596,8 @@
     "tema": "história",
     "dificuldade": "facil",
     "pista1": "Nela seguiam Neil Armstrong, Buzz Aldrin e Michael Collins.",
-    "pista2": "O nome é o de um deus grego seguido de um número entre 10 e 12."
+    "pista2": "O nome é o de um deus grego seguido de um número entre 10 e 12.",
+    "pista3": "A 20 de julho desse ano, Armstrong tornou-se o primeiro homem a pisar a Lua."
   },
   {
     "id": 61,
@@ -546,7 +606,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Não é Casablanca nem Marraquexe.",
-    "pista2": "Fica na costa atlântica, junto a Salé, e o nome começa por «R»."
+    "pista2": "Fica na costa atlântica, junto a Salé, e o nome começa por «R».",
+    "pista3": "É a capital política do país, enquanto Casablanca é a maior cidade."
   },
   {
     "id": 62,
@@ -555,7 +616,8 @@
     "tema": "ciência",
     "dificuldade": "dificil",
     "pista1": "É um gigante gasoso.",
-    "pista2": "É famoso pelos seus anéis."
+    "pista2": "É famoso pelos seus anéis.",
+    "pista3": "A densidade média é de cerca de 0,7 g/cm³, inferior à da água."
   },
   {
     "id": 63,
@@ -564,7 +626,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Corre inteiramente na Rússia.",
-    "pista2": "Desagua no mar Cáspio."
+    "pista2": "Desagua no mar Cáspio.",
+    "pista3": "Tem cerca de 3530 km e atravessa cidades como Tver e Volgogrado."
   },
   {
     "id": 64,
@@ -573,7 +636,8 @@
     "tema": "literatura",
     "dificuldade": "intermedia",
     "pista1": "É um escritor russo do século XIX.",
-    "pista2": "Também escreveu Os Irmãos Karamázov."
+    "pista2": "Também escreveu Os Irmãos Karamázov.",
+    "pista3": "O protagonista do romance é o estudante Raskólnikov."
   },
   {
     "id": 65,
@@ -582,7 +646,8 @@
     "tema": "mitologia",
     "dificuldade": "intermedia",
     "pista1": "É um freixo gigante.",
-    "pista2": "O nome começa por «Y»."
+    "pista2": "O nome começa por «Y».",
+    "pista3": "As Nornas vivem junto às suas raízes, e o dragão Nidhogg rói uma delas."
   },
   {
     "id": 66,
@@ -591,7 +656,8 @@
     "tema": "cinema",
     "dificuldade": "dificil",
     "pista1": "É um filme da Disney de 1991.",
-    "pista2": "A protagonista, Belle, apaixona-se por um príncipe amaldiçoado."
+    "pista2": "A protagonista, Belle, apaixona-se por um príncipe amaldiçoado.",
+    "pista3": "Foi nomeado na cerimónia de 1992, quando ainda havia apenas cinco nomeados para Melhor Filme."
   },
   {
     "id": 67,
@@ -600,7 +666,8 @@
     "tema": "música",
     "dificuldade": "dificil",
     "pista1": "Nasceu em Zanzibar, numa família parsi.",
-    "pista2": "O nome próprio começa por «F» e o apelido por «B»."
+    "pista2": "O nome próprio começa por «F» e o apelido por «B».",
+    "pista3": "Nasceu em 1946, em Stone Town, e mudou-se depois para Inglaterra."
   },
   {
     "id": 68,
@@ -609,7 +676,8 @@
     "tema": "arte",
     "dificuldade": "intermedia",
     "pista1": "É um pintor norueguês expressionista.",
-    "pista2": "O apelido começa por «M»."
+    "pista2": "O apelido começa por «M».",
+    "pista3": "A primeira versão foi pintada em 1893, e existem várias versões da obra."
   },
   {
     "id": 69,
@@ -618,7 +686,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "O símbolo é a letra grega ómega (Ω).",
-    "pista2": "Tem o nome do físico alemão Georg Simon, autor da lei V = R × I."
+    "pista2": "Tem o nome do físico alemão Georg Simon, autor da lei V = R × I.",
+    "pista3": "Pela lei que lhe dá o nome, a tensão é igual à resistência vezes a corrente."
   },
   {
     "id": 70,
@@ -627,7 +696,8 @@
     "tema": "tecnologia",
     "dificuldade": "intermedia",
     "pista1": "Era um cientista britânico a trabalhar no CERN.",
-    "pista2": "O apelido é composto e começa por «B»."
+    "pista2": "O apelido é composto e começa por «B».",
+    "pista3": "Propôs a Web em 1989 e desenvolveu o primeiro navegador e o primeiro servidor."
   },
   {
     "id": 71,
@@ -636,7 +706,8 @@
     "tema": "Portugal",
     "dificuldade": "intermedia",
     "pista1": "Foi no século XII.",
-    "pista2": "É um ano entre 1140 e 1145."
+    "pista2": "É um ano entre 1140 e 1145.",
+    "pista3": "É o ano do Tratado de Zamora."
   },
   {
     "id": 72,
@@ -645,7 +716,8 @@
     "tema": "história",
     "dificuldade": "facil",
     "pista1": "Começou depois do assassinato do arquiduque Francisco Fernando em Sarajevo.",
-    "pista2": "Foi um ano entre 1910 e 1915."
+    "pista2": "Foi um ano entre 1910 e 1915.",
+    "pista3": "Começou em julho, um mês depois do atentado de Sarajevo, a 28 de junho."
   },
   {
     "id": 73,
@@ -654,7 +726,8 @@
     "tema": "gastronomia",
     "dificuldade": "intermedia",
     "pista1": "É uma planta suculenta do México.",
-    "pista2": "O nome começa por «A» e o mezcal também é feito dela."
+    "pista2": "O nome começa por «A» e o mezcal também é feito dela.",
+    "pista3": "A espécie mais usada para esta bebida é a «tequilana», e o miolo da planta chama-se «piña»."
   },
   {
     "id": 74,
@@ -663,7 +736,8 @@
     "tema": "videojogos",
     "dificuldade": "dificil",
     "pista1": "Foi a meio dos anos 90.",
-    "pista2": "Foi no mesmo ano em que o Brasil ganhou o Mundial nos EUA."
+    "pista2": "Foi no mesmo ano em que o Brasil ganhou o Mundial nos EUA.",
+    "pista3": "Foi lançada no Japão a 3 de dezembro e chegou à Europa no ano seguinte."
   },
   {
     "id": 75,
@@ -672,7 +746,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "São mais do que no futebol.",
-    "pista2": "São mais quatro do que no futebol."
+    "pista2": "São mais quatro do que no futebol.",
+    "pista3": "Cada equipa tem oito avançados e sete jogadores nas linhas atrasadas."
   },
   {
     "id": 76,
@@ -681,7 +756,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Já teve vários nomes, incluindo Nur-Sultan.",
-    "pista2": "Não é Almaty, a maior cidade do país; o nome começa por «A»."
+    "pista2": "Não é Almaty, a maior cidade do país; o nome começa por «A».",
+    "pista3": "Voltou a ter este nome em 2022, depois de entre 2019 e 2022 se ter chamado Nur-Sultan."
   },
   {
     "id": 77,
@@ -690,7 +766,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Fica na perna.",
-    "pista2": "É o osso da coxa."
+    "pista2": "É o osso da coxa.",
+    "pista3": "Liga a anca ao joelho."
   },
   {
     "id": 78,
@@ -699,7 +776,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Também realizou Kill Bill e Django Libertado.",
-    "pista2": "O apelido começa por «T» e acaba em «ino»."
+    "pista2": "O apelido começa por «T» e acaba em «ino».",
+    "pista3": "Também realizou «Era Uma Vez em... Hollywood»."
   },
   {
     "id": 79,
@@ -708,7 +786,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É o primeiro elemento da tabela periódica.",
-    "pista2": "O símbolo químico é H."
+    "pista2": "O símbolo químico é H.",
+    "pista3": "É o elemento mais leve e o combustível das estrelas."
   },
   {
     "id": 80,
@@ -717,7 +796,8 @@
     "tema": "arte",
     "dificuldade": "facil",
     "pista1": "Foi projetada por Antoni Gaudí.",
-    "pista2": "É a capital da Catalunha."
+    "pista2": "É a capital da Catalunha.",
+    "pista3": "Fica na costa do Mediterrâneo, no nordeste de Espanha."
   },
   {
     "id": 81,
@@ -726,7 +806,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "Era um compositor barroco italiano, de Veneza.",
-    "pista2": "Era padre e chamavam-lhe «o padre ruivo»; o apelido começa por «V»."
+    "pista2": "Era padre e chamavam-lhe «o padre ruivo»; o apelido começa por «V».",
+    "pista3": "Também compôs o Gloria em Ré maior e centenas de concertos."
   },
   {
     "id": 82,
@@ -735,7 +816,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Fica na Sibéria, na Rússia.",
-    "pista2": "O nome começa por «B»."
+    "pista2": "O nome começa por «B».",
+    "pista3": "Guarda cerca de 20% da água doce líquida à superfície da Terra."
   },
   {
     "id": 83,
@@ -744,7 +826,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É o quarto planeta a contar do Sol.",
-    "pista2": "É conhecido como o planeta vermelho."
+    "pista2": "É conhecido como o planeta vermelho.",
+    "pista3": "Tem duas luas pequenas, Fobos e Deimos."
   },
   {
     "id": 84,
@@ -753,7 +836,8 @@
     "tema": "literatura",
     "dificuldade": "facil",
     "pista1": "Viveu no século XVI e perdeu um olho.",
-    "pista2": "O dia da sua morte, 10 de junho, é feriado nacional."
+    "pista2": "O dia da sua morte, 10 de junho, é feriado nacional.",
+    "pista3": "O poema épico conta a viagem de Vasco da Gama à Índia."
   },
   {
     "id": 85,
@@ -762,7 +846,8 @@
     "tema": "história",
     "dificuldade": "intermedia",
     "pista1": "Foi no final do século XV.",
-    "pista2": "Foi seis anos depois de Colombo chegar à América."
+    "pista2": "Foi seis anos depois de Colombo chegar à América.",
+    "pista3": "Nesse ano, em maio, chegou a Calecute depois de contornar o Cabo da Boa Esperança."
   },
   {
     "id": 86,
@@ -771,7 +856,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "A luz dá cerca de 7,5 voltas à Terra num segundo.",
-    "pista2": "É um número na casa das centenas de milhares, começado por 3."
+    "pista2": "É um número na casa das centenas de milhares, começado por 3.",
+    "pista3": "Em metros por segundo, é cerca de 3 × 10⁸."
   },
   {
     "id": 87,
@@ -780,7 +866,8 @@
     "tema": "música",
     "dificuldade": "intermedia",
     "pista1": "É uma cantora britânica que lançou «Rehab».",
-    "pista2": "Morreu em 2011, aos 27 anos; o apelido começa por «W»."
+    "pista2": "Morreu em 2011, aos 27 anos; o apelido começa por «W».",
+    "pista3": "O álbum valeu-lhe vários prémios Grammy em 2008, incluindo o de Álbum do Ano."
   },
   {
     "id": 88,
@@ -789,7 +876,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "O símbolo é ¥.",
-    "pista2": "Começa por «I» e tem quatro letras."
+    "pista2": "Começa por «I» e tem quatro letras.",
+    "pista3": "O código ISO da moeda é JPY."
   },
   {
     "id": 89,
@@ -798,7 +886,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "Foi em 1896.",
-    "pista2": "É a capital da Grécia."
+    "pista2": "É a capital da Grécia.",
+    "pista3": "Os Jogos da Antiguidade também se realizavam na Grécia, em Olímpia, e esta é a capital do país."
   },
   {
     "id": 90,
@@ -807,7 +896,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Foi em 2002 e o filme é da DreamWorks.",
-    "pista2": "O protagonista é um ogre verde."
+    "pista2": "O protagonista é um ogre verde.",
+    "pista3": "Ganhou na cerimónia de 2002, pelo filme estreado em 2001."
   },
   {
     "id": 91,
@@ -816,7 +906,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Não é a Cidade de Ho Chi Minh, a maior do país.",
-    "pista2": "Fica no norte do país e o nome começa por «H»."
+    "pista2": "Fica no norte do país e o nome começa por «H».",
+    "pista3": "Fica junto ao rio Vermelho, no norte do país."
   },
   {
     "id": 92,
@@ -825,7 +916,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É um número entre 40 e 50.",
-    "pista2": "São 23 pares."
+    "pista2": "São 23 pares.",
+    "pista3": "São 22 pares de autossomas e um par de cromossomas sexuais."
   },
   {
     "id": 93,
@@ -834,7 +926,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Também realizou Apocalypse Now.",
-    "pista2": "A filha, Sofia, também é realizadora; o apelido começa por «C»."
+    "pista2": "A filha, Sofia, também é realizadora; o apelido começa por «C».",
+    "pista3": "É tio do ator Nicolas Cage, que usa outro apelido."
   },
   {
     "id": 94,
@@ -843,7 +936,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica na Tanzânia.",
-    "pista2": "É um vulcão com o cume coberto de neve e o nome começa por «K»."
+    "pista2": "É um vulcão com o cume coberto de neve e o nome começa por «K».",
+    "pista3": "É formado por três cones vulcânicos: Kibo, Mawenzi e Shira."
   },
   {
     "id": 95,
@@ -852,7 +946,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "Era um cientista inglês do século XVII.",
-    "pista2": "Diz a lenda que uma maçã lhe caiu na cabeça."
+    "pista2": "Diz a lenda que uma maçã lhe caiu na cabeça.",
+    "pista3": "Também formulou a lei da gravitação universal."
   },
   {
     "id": 96,
@@ -861,7 +956,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica no norte de África.",
-    "pista2": "Atravessa países como Marrocos, Argélia, Líbia e Egito; o nome começa por «S»."
+    "pista2": "Atravessa países como Marrocos, Argélia, Líbia e Egito; o nome começa por «S».",
+    "pista3": "É o maior deserto quente, embora a Antártida seja um deserto ainda maior, mas frio."
   },
   {
     "id": 97,
@@ -870,7 +966,8 @@
     "tema": "literatura",
     "dificuldade": "intermedia",
     "pista1": "É um escritor colombiano, Nobel da Literatura em 1982.",
-    "pista2": "Era conhecido pela alcunha «Gabo»."
+    "pista2": "Era conhecido pela alcunha «Gabo».",
+    "pista3": "A história passa-se na aldeia imaginária de Macondo."
   },
   {
     "id": 98,
@@ -879,7 +976,8 @@
     "tema": "música",
     "dificuldade": "dificil",
     "pista1": "É norte-americana, de origem italiana.",
-    "pista2": "O nome próprio começa por «S» e o apelido por «G»."
+    "pista2": "O nome próprio começa por «S» e o apelido por «G».",
+    "pista3": "Nasceu em Nova Iorque, em 1986."
   },
   {
     "id": 99,
@@ -888,7 +986,8 @@
     "tema": "Portugal",
     "dificuldade": "facil",
     "pista1": "Foi a meio dos anos 70.",
-    "pista2": "Foi 64 anos depois da implantação da República, em 1910."
+    "pista2": "Foi 64 anos depois da implantação da República, em 1910.",
+    "pista3": "A revolução foi conduzida pelo Movimento das Forças Armadas e pôs fim ao Estado Novo."
   },
   {
     "id": 100,
@@ -897,7 +996,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Tem o nome de um engenheiro escocês ligado à máquina a vapor.",
-    "pista2": "É a unidade que aparece nas lâmpadas e começa por «W»."
+    "pista2": "É a unidade que aparece nas lâmpadas e começa por «W».",
+    "pista3": "Um destes equivale a um joule por segundo."
   },
   {
     "id": 101,
@@ -906,7 +1006,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "É a capital de um país soberano mais a norte do mundo.",
-    "pista2": "O nome começa por «R»."
+    "pista2": "O nome começa por «R».",
+    "pista3": "O nome significa «baía dos fumos», por causa do vapor das fontes termais."
   },
   {
     "id": 102,
@@ -915,7 +1016,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É importante para os ossos absorverem o cálcio.",
-    "pista2": "É a letra que vem depois do C."
+    "pista2": "É a letra que vem depois do C.",
+    "pista3": "Encontra-se também em peixes gordos, como o salmão, e é essencial para fixar o cálcio."
   },
   {
     "id": 103,
@@ -924,7 +1026,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "Fez a corrida de Kessel em menos de 12 parsecs.",
-    "pista2": "O nome inclui, em inglês, uma ave de rapina."
+    "pista2": "O nome inclui, em inglês, uma ave de rapina.",
+    "pista3": "É uma nave corelliana do modelo YT-1300."
   },
   {
     "id": 104,
@@ -933,7 +1036,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Tem mais de 200 milhões de habitantes.",
-    "pista2": "Lá fala-se português."
+    "pista2": "Lá fala-se português.",
+    "pista3": "Faz fronteira com todos os países da América do Sul, exceto dois."
   },
   {
     "id": 105,
@@ -942,7 +1046,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "Jogou no Barcelona e mudou-se para o Real Madrid.",
-    "pista2": "O apelido é o nome de um fruto."
+    "pista2": "O apelido é o nome de um fruto.",
+    "pista3": "Ganhou o prémio quando ainda jogava no Barcelona, antes da polémica transferência para Madrid."
   },
   {
     "id": 106,
@@ -951,7 +1056,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Não é Zurique nem Genebra.",
-    "pista2": "O nome começa por «B»."
+    "pista2": "O nome começa por «B».",
+    "pista3": "É atravessada pelo rio Aar e é a sede do governo federal."
   },
   {
     "id": 107,
@@ -960,7 +1066,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Fica no abdómen, atrás do estômago.",
-    "pista2": "Também produz sucos digestivos e o nome começa por «P»."
+    "pista2": "Também produz sucos digestivos e o nome começa por «P».",
+    "pista3": "A insulina é produzida nas suas ilhotas de Langerhans."
   },
   {
     "id": 108,
@@ -969,7 +1076,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "Também realizou E.T. e Tubarão.",
-    "pista2": "O apelido começa por «S»."
+    "pista2": "O apelido começa por «S».",
+    "pista3": "Também realizou «A Lista de Schindler» e «O Resgate do Soldado Ryan»."
   },
   {
     "id": 109,
@@ -978,7 +1086,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Estende-se por dois continentes.",
-    "pista2": "A capital é Moscovo."
+    "pista2": "A capital é Moscovo.",
+    "pista3": "Ocupa cerca de um oitavo das terras emersas do planeta."
   },
   {
     "id": 110,
@@ -987,7 +1096,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "O símbolo não vem do nome em português do elemento.",
-    "pista2": "Vem do latim «natrium»; o elemento está no sal de cozinha."
+    "pista2": "Vem do latim «natrium»; o elemento está no sal de cozinha.",
+    "pista3": "É o elemento número 11 da tabela periódica."
   },
   {
     "id": 111,
@@ -996,7 +1106,8 @@
     "tema": "literatura",
     "dificuldade": "intermedia",
     "pista1": "É um escritor espanhol dos séculos XVI e XVII.",
-    "pista2": "O apelido começa por «C»."
+    "pista2": "O apelido começa por «C».",
+    "pista3": "O protagonista é um fidalgo que enlouquece a ler livros de cavalaria."
   },
   {
     "id": 112,
@@ -1005,7 +1116,8 @@
     "tema": "arte",
     "dificuldade": "intermedia",
     "pista1": "Era um pintor holandês pós-impressionista.",
-    "pista2": "Diz-se que cortou parte de uma orelha."
+    "pista2": "Diz-se que cortou parte de uma orelha.",
+    "pista3": "Pintou-o em 1889, quando estava internado no asilo de Saint-Rémy."
   },
   {
     "id": 113,
@@ -1014,7 +1126,8 @@
     "tema": "história",
     "dificuldade": "facil",
     "pista1": "Foi a meio dos anos 40.",
-    "pista2": "Foi o ano das bombas atómicas de Hiroxima e Nagasáqui."
+    "pista2": "Foi o ano das bombas atómicas de Hiroxima e Nagasáqui.",
+    "pista3": "A Alemanha rendeu-se em maio e o Japão em setembro desse ano."
   },
   {
     "id": 114,
@@ -1023,7 +1136,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "É irlandês e usa quase sempre óculos escuros.",
-    "pista2": "O nome artístico tem quatro letras e começa por «B»."
+    "pista2": "O nome artístico tem quatro letras e começa por «B».",
+    "pista3": "O nome verdadeiro é Paul Hewson."
   },
   {
     "id": 115,
@@ -1032,7 +1146,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Fica no Médio Oriente.",
-    "pista2": "A capital é Amã."
+    "pista2": "A capital é Amã.",
+    "pista3": "A cidade antiga foi a capital dos nabateus e é Património Mundial desde 1985."
   },
   {
     "id": 116,
@@ -1041,7 +1156,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "Plutão deixou de contar em 2006.",
-    "pista2": "São tantos como as patas de uma aranha."
+    "pista2": "São tantos como as patas de uma aranha.",
+    "pista3": "É um número par, maior do que 6 e menor do que 10."
   },
   {
     "id": 117,
@@ -1050,7 +1166,8 @@
     "tema": "desporto",
     "dificuldade": "intermedia",
     "pista1": "É um clube espanhol.",
-    "pista2": "Venceu as cinco primeiras edições seguidas."
+    "pista2": "Venceu as cinco primeiras edições seguidas.",
+    "pista3": "Venceu o Stade de Reims na final, por 4-3."
   },
   {
     "id": 118,
@@ -1059,7 +1176,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "É a língua com mais falantes nativos do mundo.",
-    "pista2": "É também o nome dado aos altos funcionários da China imperial."
+    "pista2": "É também o nome dado aos altos funcionários da China imperial.",
+    "pista3": "Na variedade padrão tem quatro tons principais, mais um tom neutro."
   },
   {
     "id": 119,
@@ -1068,7 +1186,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "É uma sequela de 1991 realizada por James Cameron.",
-    "pista2": "O título original em inglês é «Terminator», seguido de «Judgment Day»."
+    "pista2": "O título original em inglês é «Terminator», seguido de «Judgment Day».",
+    "pista3": "É o filme em que o herói protege o jovem John Connor do T-1000."
   },
   {
     "id": 120,
@@ -1077,7 +1196,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Fica na estratosfera.",
-    "pista2": "É formada por moléculas com três átomos de oxigénio (O₃)."
+    "pista2": "É formada por moléculas com três átomos de oxigénio (O₃).",
+    "pista3": "Fica sobretudo na estratosfera, entre cerca de 15 e 35 km de altitude."
   },
   {
     "id": 121,
@@ -1086,7 +1206,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica no fundo de um fiorde.",
-    "pista2": "Tem quatro letras e começa por «O»."
+    "pista2": "Tem quatro letras e começa por «O».",
+    "pista3": "Entre 1624 e 1925 a cidade chamou-se Cristiania."
   },
   {
     "id": 122,
@@ -1095,7 +1216,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "Inclui os quatro dentes do siso.",
-    "pista2": "São 16 em cima e 16 em baixo."
+    "pista2": "São 16 em cima e 16 em baixo.",
+    "pista3": "Inclui 8 incisivos, 4 caninos, 8 pré-molares e 12 molares."
   },
   {
     "id": 123,
@@ -1104,7 +1226,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "Também realizou Titanic.",
-    "pista2": "O apelido começa por «C»."
+    "pista2": "O apelido começa por «C».",
+    "pista3": "Também realizou «Aliens» e «Exterminador Implacável 2»."
   },
   {
     "id": 124,
@@ -1113,7 +1236,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "É uma capital europeia.",
-    "pista2": "Diz-se que «todos os caminhos vão dar» a esta cidade."
+    "pista2": "Diz-se que «todos os caminhos vão dar» a esta cidade.",
+    "pista3": "Fica junto ao rio Tibre e foi a capital de um grande império da Antiguidade."
   },
   {
     "id": 125,
@@ -1122,7 +1246,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "São duas letras; é o elemento usado para fazer aço.",
-    "pista2": "Vem do latim «ferrum»."
+    "pista2": "Vem do latim «ferrum».",
+    "pista3": "É o elemento número 26 da tabela periódica."
   },
   {
     "id": 126,
@@ -1131,7 +1256,8 @@
     "tema": "literatura",
     "dificuldade": "facil",
     "pista1": "É um dramaturgo inglês dos séculos XVI e XVII.",
-    "pista2": "Também escreveu Hamlet e Macbeth."
+    "pista2": "Também escreveu Hamlet e Macbeth.",
+    "pista3": "Nasceu em Stratford-upon-Avon, em 1564."
   },
   {
     "id": 127,
@@ -1140,7 +1266,8 @@
     "tema": "arte",
     "dificuldade": "intermedia",
     "pista1": "É um artista italiano do Renascimento.",
-    "pista2": "Também pintou o teto da Capela Sistina."
+    "pista2": "Também pintou o teto da Capela Sistina.",
+    "pista3": "A estátua está hoje na Galleria dell'Accademia, em Florença."
   },
   {
     "id": 128,
@@ -1149,7 +1276,8 @@
     "tema": "história",
     "dificuldade": "facil",
     "pista1": "Foi no final do século XV.",
-    "pista2": "Foi seis anos antes de Vasco da Gama chegar à Índia."
+    "pista2": "Foi seis anos antes de Vasco da Gama chegar à Índia.",
+    "pista3": "Partiu de Palos de la Frontera e chegou a uma ilha das Bahamas."
   },
   {
     "id": 129,
@@ -1158,7 +1286,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "Era norte-americano e vivia em Graceland.",
-    "pista2": "Cantou «Jailhouse Rock» e «Hound Dog»."
+    "pista2": "Cantou «Jailhouse Rock» e «Hound Dog».",
+    "pista3": "Nasceu em Tupelo, no Mississippi, em 1935."
   },
   {
     "id": 130,
@@ -1167,7 +1296,8 @@
     "tema": "geografia",
     "dificuldade": "intermedia",
     "pista1": "Fica no Sudeste Asiático.",
-    "pista2": "A capital é Phnom Penh."
+    "pista2": "A capital é Phnom Penh.",
+    "pista3": "Foi mandado construir no século XII pelo rei Suryavarman II."
   },
   {
     "id": 131,
@@ -1176,7 +1306,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "Está tão perto que a vemos de dia.",
-    "pista2": "A luz dela demora cerca de 8 minutos a chegar até nós."
+    "pista2": "A luz dela demora cerca de 8 minutos a chegar até nós.",
+    "pista3": "É uma estrela anã amarela, de tipo espectral G."
   },
   {
     "id": 132,
@@ -1185,7 +1316,8 @@
     "tema": "desporto",
     "dificuldade": "facil",
     "pista1": "Quem lidera a prova veste a camisola amarela.",
-    "pista2": "Faz-se de bicicleta."
+    "pista2": "Faz-se de bicicleta.",
+    "pista3": "É uma das três Grandes Voltas, juntamente com o Giro de Itália e a Vuelta a Espanha."
   },
   {
     "id": 133,
@@ -1194,7 +1326,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "Vive no oceano.",
-    "pista2": "Pode passar dos 30 metros de comprimento e é um cetáceo."
+    "pista2": "Pode passar dos 30 metros de comprimento e é um cetáceo.",
+    "pista3": "Pode pesar mais de 150 toneladas, mais do que qualquer dinossauro conhecido."
   },
   {
     "id": 134,
@@ -1203,7 +1336,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "A canção é cantada pela Elsa.",
-    "pista2": "Em Portugal, o título tem o subtítulo «O Reino do Gelo»."
+    "pista2": "Em Portugal, o título tem o subtítulo «O Reino do Gelo».",
+    "pista3": "É inspirado no conto «A Rainha da Neve», de Hans Christian Andersen."
   },
   {
     "id": 135,
@@ -1212,7 +1346,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "Gira à volta do núcleo.",
-    "pista2": "O nome começa por «E»."
+    "pista2": "O nome começa por «E».",
+    "pista3": "Tem carga oposta à do protão."
   },
   {
     "id": 136,
@@ -1221,7 +1356,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "É atravessada pelo rio Danúbio.",
-    "pista2": "Resultou da união de duas cidades, Buda e Peste."
+    "pista2": "Resultou da união de duas cidades, Buda e Peste.",
+    "pista3": "Buda fica na margem oeste do Danúbio e a outra parte na margem leste."
   },
   {
     "id": 137,
@@ -1230,7 +1366,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "São mais de três.",
-    "pista2": "Duas aurículas e dois ventrículos."
+    "pista2": "Duas aurículas e dois ventrículos.",
+    "pista3": "São duas cavidades superiores e duas inferiores."
   },
   {
     "id": 138,
@@ -1239,7 +1376,8 @@
     "tema": "cinema",
     "dificuldade": "intermedia",
     "pista1": "É britânico e chamavam-lhe o «Mestre do Suspense».",
-    "pista2": "Também realizou Os Pássaros."
+    "pista2": "Também realizou Os Pássaros.",
+    "pista3": "A cena do duche é uma das mais famosas da história do cinema."
   },
   {
     "id": 139,
@@ -1248,7 +1386,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica nos Himalaias.",
-    "pista2": "Fica na fronteira entre o Nepal e a China (Tibete)."
+    "pista2": "Fica na fronteira entre o Nepal e a China (Tibete).",
+    "pista3": "Desde 2020, a altitude oficial, acordada pelo Nepal e pela China, é de 8848,86 metros."
   },
   {
     "id": 140,
@@ -1257,7 +1396,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "O símbolo vem do latim.",
-    "pista2": "O nome latino é «argentum», que deu nome à Argentina."
+    "pista2": "O nome latino é «argentum», que deu nome à Argentina.",
+    "pista3": "É o elemento número 47 da tabela periódica."
   },
   {
     "id": 141,
@@ -1266,7 +1406,8 @@
     "tema": "literatura",
     "dificuldade": "intermedia",
     "pista1": "Era um escritor e aviador francês.",
-    "pista2": "O apelido é composto e começa por «S»."
+    "pista2": "O apelido é composto e começa por «S».",
+    "pista3": "Também escreveu «Terra dos Homens» e desapareceu em voo em 1944."
   },
   {
     "id": 142,
@@ -1275,7 +1416,8 @@
     "tema": "arte",
     "dificuldade": "intermedia",
     "pista1": "É um pintor surrealista espanhol.",
-    "pista2": "Ficou famoso pelo bigode retorcido."
+    "pista2": "Ficou famoso pelo bigode retorcido.",
+    "pista3": "Foi pintado em 1931."
   },
   {
     "id": 143,
@@ -1284,7 +1426,8 @@
     "tema": "Portugal",
     "dificuldade": "facil",
     "pista1": "Foi no início do século XX.",
-    "pista2": "Foi a 5 de outubro, dois anos depois do Regicídio de 1908."
+    "pista2": "Foi a 5 de outubro, dois anos depois do Regicídio de 1908.",
+    "pista3": "Depois da revolução, o rei D. Manuel II partiu para o exílio."
   },
   {
     "id": 144,
@@ -1293,7 +1436,8 @@
     "tema": "música",
     "dificuldade": "facil",
     "pista1": "É uma banda de Liverpool.",
-    "pista2": "Paul McCartney e John Lennon eram membros."
+    "pista2": "Paul McCartney e John Lennon eram membros.",
+    "pista3": "A canção foi escrita principalmente por Paul McCartney."
   },
   {
     "id": 145,
@@ -1302,7 +1446,8 @@
     "tema": "geografia",
     "dificuldade": "facil",
     "pista1": "Fica na cidade de Agra.",
-    "pista2": "É o país mais populoso do mundo e a capital é Nova Deli."
+    "pista2": "É o país mais populoso do mundo e a capital é Nova Deli.",
+    "pista3": "Foi mandado construir pelo imperador Shah Jahan em memória da mulher, Mumtaz Mahal."
   },
   {
     "id": 146,
@@ -1311,7 +1456,8 @@
     "tema": "ciência",
     "dificuldade": "intermedia",
     "pista1": "É mais do que um minuto, mas menos do que um quarto de hora.",
-    "pista2": "São tantos minutos como os planetas do Sistema Solar."
+    "pista2": "São tantos minutos como os planetas do Sistema Solar.",
+    "pista3": "É o tempo que a luz leva a percorrer cerca de 150 milhões de quilómetros."
   },
   {
     "id": 147,
@@ -1320,7 +1466,8 @@
     "tema": "desporto",
     "dificuldade": "facil",
     "pista1": "São menos do que no futebol.",
-    "pista2": "Contando as duas equipas, estão 10 em campo."
+    "pista2": "Contando as duas equipas, estão 10 em campo.",
+    "pista3": "É um número ímpar, maior do que 3 e menor do que 7."
   },
   {
     "id": 148,
@@ -1329,7 +1476,8 @@
     "tema": "ciência",
     "dificuldade": "facil",
     "pista1": "É um animal noturno.",
-    "pista2": "Usa ecolocalização e dorme de cabeça para baixo."
+    "pista2": "Usa ecolocalização e dorme de cabeça para baixo.",
+    "pista3": "É o único mamífero com voo verdadeiro, ao contrário dos esquilos-voadores, que apenas planam."
   },
   {
     "id": 149,
@@ -1338,7 +1486,8 @@
     "tema": "cinema",
     "dificuldade": "facil",
     "pista1": "O rato chama-se Remy.",
-    "pista2": "O título é o nome de um prato francês de legumes."
+    "pista2": "O título é o nome de um prato francês de legumes.",
+    "pista3": "O crítico Anton Ego muda de opinião ao provar o prato do rato."
   },
   {
     "id": 150,
@@ -1347,6 +1496,7 @@
     "tema": "tecnologia",
     "dificuldade": "intermedia",
     "pista1": "Era um inventor nascido na Escócia.",
-    "pista2": "O apelido significa «sino» em inglês."
+    "pista2": "O apelido significa «sino» em inglês.",
+    "pista3": "Fez a primeira chamada para o assistente, Thomas Watson, que estava noutra sala."
   }
 ]

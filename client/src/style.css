@@ -70,6 +70,8 @@ input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 
 .round-header { display: flex; justify-content: space-between; align-items: center; font-weight: var(--weight-medium); }
 .timer { text-align: center; font-variant-numeric: tabular-nums; background: var(--color-surface-muted); padding: var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+.attempts p { margin: 0; }
+.attempts__note { font-size: 0.75rem; }
 .timer--soon { color: var(--color-danger); font-weight: var(--weight-medium); }
 
 /* Answer countdown (max. time to answer after buzzing) */
