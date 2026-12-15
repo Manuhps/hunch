@@ -43,7 +43,7 @@ function close() {
       <p v-if="q.awaitingJudgement" class="judge-note"><strong>Tempo de resposta acabou, avalia a resposta</strong></p>
       <div class="row">
         <button class="btn btn--ok" @click="actions.judge(true)">Correta</button>
-        <button class="btn btn--bad" @click="actions.judge(false)"><span>Errada</span></button>
+        <button class="btn btn--bad" @click="actions.judge(false)">Errada</button>
       </div>
     </div>
 
