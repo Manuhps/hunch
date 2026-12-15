@@ -31,7 +31,8 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
 
 <template>
   <section class="screen home">
-    <LogoHunch />
+    <!-- No início fica só o símbolo, sem a palavra "Hunch". -->
+    <LogoHunch sem-nome />
     <p class="muted">Perguntas, um apresentador e um botão. Quem carregar primeiro responde.</p>
 
     <label class="field">

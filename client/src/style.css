@@ -303,3 +303,5 @@ input::placeholder { color: var(--color-text-3); }
 /* O nome fica na cor clara dos títulos, não no laranja que a regra antiga .logo span dava. */
 .logo-lockup .logo-lockup__name { color: var(--color-heading); }
 .logo-lockup__mark { width: 0.95em; height: 0.95em; flex: none; }
+/* Só o símbolo, sem o nome: maior (68 px) e centrado. */
+.logo-lockup--so-simbolo .logo-lockup__mark { width: 68px; height: 68px; }
