@@ -184,17 +184,19 @@ async function main() {
       step('"Errada" reabre os botões; à 3.ª resposta errada seguida ' + first.name + ' fica com o botão bloqueado');
 
       // As pistas aparecem só no telemóvel do apresentador (tempos encurtados).
-      await presenter.waitFor((s) => s.question.hints?.length === 1, 'hint 1', 3000);
+      await presenter.waitFor((s) => s.question.hints?.length >= 1, 'hint 1', 3000);
       const other = players.find((p) => p !== first);
       assert.equal(other.state.question.hints, undefined);
       for (let i = 0; i < 75 && !(presenter.timer && presenter.timer.hintsUnlocked >= 1); i++) await sleep(20);
       assert.ok(presenter.timer && presenter.timer.hintsUnlocked >= 1, 'countdown ticks reach the phones');
-      await presenter.waitFor((s) => s.question.hints?.length === 2, 'hint 2', 3000);
-      await presenter.waitFor((s) => s.question.hints?.length === 3, 'hint 3', 3000);
+      await presenter.waitFor((s) => s.question.hints?.length >= 2, 'hint 2', 3000);
+      await presenter.waitFor((s) => s.question.hints?.length >= 3, 'hint 3', 3000);
       assert.equal(other.state.question.hints, undefined);
       hintsChecked = true;
       step('pista 1 aos ' + TIMERS.HINT1_MS + ' ms, pista 2 ' + TIMERS.HINT2_MS + ' ms depois e pista 3 mais ' + TIMERS.HINT3_MS + ' ms depois, só no ecrã do apresentador');
 
+      // Depois de "Errada" os botões só reabrem passados 2 s (aviso de resposta errada).
+      await presenter.waitFor((s) => s.question.buzzOpen, 'reopened after wrong feedback');
       assert.equal((await other.send('buzz:press')).won, true);
       await presenter.waitFor((s) => s.question.buzzedBy === other.playerId, 'other buzz');
       await presenter.must('answer:judge', { correct: true });

@@ -44,7 +44,10 @@ const view = computed(() => {
     <TermsView v-else-if="route === '/termos'" />
     <template v-else>
     <!-- Avisos globais -->
-    <LoadingView v-if="!introDone" @continue="introDone = true" />
+    <!-- Enquanto se volta à sala guardada, mostra só um aviso calmo, sem o ecrã de entrada. -->
+    <p v-if="!introDone && store.rejoining" class="banner banner--warn">A voltar à sala…</p>
+    <!-- Quem voltou à sala salta o ecrã de entrada e vê logo a sala. -->
+    <LoadingView v-else-if="!introDone && !(store.state && store.rejoinChecked)" @continue="introDone = true" />
     <template v-else>
     <div v-if="!store.connected" class="banner banner--warn">A ligar ao servidor…</div>
     <div v-if="store.error" class="banner banner--error" @click="store.error = ''">{{ store.error }}</div>

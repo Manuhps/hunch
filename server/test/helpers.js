@@ -16,6 +16,7 @@ export const TEST_CONFIG = Object.freeze({
   drawMs: 3_000,
   answerMs: 3_000,
   roundEndMs: 5_000,
+  wrongFeedbackMs: 2_000,
   roomTtlMs: 60_000,
 });
 

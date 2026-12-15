@@ -38,6 +38,9 @@ export const store = reactive({
   timer: null, // sinais de contagem enviados pelo servidor
   error: '',
   savedName: localStorage.getItem(NAME_KEY) || '',
+  // Verdadeiro enquanto se tenta voltar a uma sala guardada depois de recarregar; o ecrã de entrada é saltado se a volta resultar.
+  rejoining: Boolean(localStorage.getItem(ROOM_KEY) && localStorage.getItem(NAME_KEY)),
+  rejoinChecked: false,
 });
 
 // Nas páginas de informação abertas num novo separador não se liga ao servidor: se ligasse com o mesmo
@@ -87,6 +90,9 @@ socket.on('connect', async () => {
       store.state = null;
     }
   }
+  // A tentativa de voltar à sala terminou (com ou sem sucesso).
+  store.rejoining = false;
+  store.rejoinChecked = true;
 });
 // Falha ao ligar antes de haver qualquer ligação: mostra a opção de tentar de novo no ecrã de entrada.
 socket.on('connect_error', () => {
@@ -152,3 +158,18 @@ export function retryConnection() {
   store.connectFailed = false;
   socket.connect();
 }
+
+/**
+ * Voltar atrás no browser (ou o gesto de voltar no iPhone) pode restaurar a página inicial a partir da cache
+ * (bfcache), tal como ficou ao sair para as Regras, Termos ou Privacidade. A ligação pode ter sido fechada
+ * entretanto e o ecrã de entrada ficava à espera para sempre. Por isso, quando a página volta a aparecer e não é
+ * uma página de informação, volta a ligar se estiver desligada. Nas páginas de informação continua sem ligar,
+ * para não tirar o jogador da sala noutro separador.
+ */
+function reconnectIfNeeded() {
+  if (onInfoPage() || socket.connected) return;
+  store.connectFailed = false;
+  socket.connect();
+}
+window.addEventListener('pageshow', reconnectIfNeeded);
+window.addEventListener('popstate', reconnectIfNeeded);

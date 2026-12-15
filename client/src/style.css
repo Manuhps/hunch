@@ -305,3 +305,11 @@ input::placeholder { color: var(--color-text-3); }
 .logo-lockup__mark { width: 0.95em; height: 0.95em; flex: none; }
 /* Só o símbolo, sem o nome: maior (68 px) e centrado. */
 .logo-lockup--so-simbolo .logo-lockup__mark { width: 68px; height: 68px; }
+
+/* Aviso de resposta errada: estilo neutro com contorno tracejado, sem vermelho. Entrada suave só em CSS. */
+.player--wrongMe .buzzer, .player--wrongOther .buzzer { border-style: dashed; animation: wrong-in 180ms ease-out; }
+.wrong-note { border: 2px dashed var(--color-dash); border-radius: var(--radius-md); padding: var(--space-3); text-align: center; animation: wrong-in 180ms ease-out; }
+@keyframes wrong-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .player--wrongMe .buzzer, .player--wrongOther .buzzer, .wrong-note { animation: none; }
+}
