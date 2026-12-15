@@ -241,7 +241,7 @@ input::placeholder { color: var(--color-text-3); }
 .round-header > :first-child { flex: 1; display: flex; align-items: center; gap: 10px; }
 .round-header > :first-child::after { content: ''; flex: 1; border-top: 2px dashed var(--color-rule); }
 
-/* Pódio (variante A): 2.º e 3.º lugar com contorno amarelo por dentro da linha e etiqueta da posição.
+/* Pódio (variante A): 2.º e 3.º lugar com contorno amarelo por dentro da linha e etiqueta preenchida da posição.
    O contorno é desenhado em cada célula, afastado 3px das divisórias, para não ficar apertado nem as tapar. */
 .sheet__podium td { position: relative; }
 .sheet__podium td::after {
@@ -251,8 +251,9 @@ input::placeholder { color: var(--color-text-3); }
 .sheet__podium td:first-child::after { left: 3px; border-left: 2px solid var(--color-highlight); border-radius: 6px 0 0 6px; }
 .sheet__podium td:last-child::after { right: 3px; border-right: 2px solid var(--color-highlight); border-radius: 0 6px 6px 0; }
 .ptag {
-  display: inline-block; margin-left: 6px; padding: 1px 6px; border: 2px solid var(--color-highlight); border-radius: 5px;
-  color: var(--color-highlight); font-size: 11px; line-height: 14px; font-weight: var(--weight-bold); vertical-align: 1px;
+  /* Etiqueta preenchida a amarelo com texto escuro (como na variante C), sem contorno. */
+  display: inline-block; margin-left: 6px; padding: 3px 6px; border-radius: 5px;
+  background: var(--color-highlight); color: var(--color-ink); font-size: 11px; line-height: 14px; font-weight: var(--weight-bold); vertical-align: 1px;
 }
 
 /* ---- Ecrã de entrada ---- */
