@@ -12,13 +12,15 @@ Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e
 
 ## Capturas de ecrã
 
-| Início | Sala de espera | Apresentador |
+| Introdução | Início | Sala de espera (temas) |
 | --- | --- | --- |
-| <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera com código da sala e lista de jogadores"> | <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo e pistas"> |
+| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o seletor de temas e a lista de jogadores"> |
 
-| Jogador (resposta errada) | Folha de pontos | Regras |
+| Apresentador | Jogador (primeiro a carregar) | Folha de pontos |
 | --- | --- | --- |
-| <img src="docs/screenshots/jogador-errada.png" width="220" alt="Vista do jogador com aviso Errada e tentativas seguidas"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com rondas R1 a R5 e total"> | [Ver página completa](docs/screenshots/regras.png) |
+| <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo e pistas"> | <img src="docs/screenshots/jogador-primeiro.png" width="220" alt="Vista do jogador com o tema e a linha de quem carregou primeiro destacada a ciano"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com rondas R1 a R5, total e pódio"> |
+
+Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [página de regras](docs/screenshots/regras.png).
 
 ## Destaques técnicos
 
@@ -26,7 +28,10 @@ Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e
 - **Máquina de estados em memória:** as regras vivem em `server/src/game/Room.js`, separadas da rede, e são testadas sem sockets. Cada jogador recebe apenas o que pode ver (a resposta e as pistas só vão para o apresentador).
 - **Reconexão:** um identificador guardado no browser permite voltar à mesma sala com os mesmos pontos depois de recarregar ou perder a ligação. Ao voltar atrás a partir das páginas informativas, o cliente volta a ligar-se se o socket estiver fechado (`pageshow`/`popstate`), o que cobre a cache de páginas (bfcache) do Safari no iPhone.
 - **Pistas validadas por código:** as pistas são relativas à resposta (primeira letra, número de letras, intervalos) e são verificadas no arranque; se uma estiver errada, o servidor não arranca.
-- **Testes com `node:test`** e um teste de fumo de ponta a ponta com `socket.io-client`.
+- **Jogar por temas:** 241 perguntas em pt-PT em 13 temas, mais o modo «Geral». Cada tema tem pelo menos 15 perguntas e nenhuma se repete na mesma partida. Só o anfitrião muda o tema, e o servidor valida-o.
+- **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
+- **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
+- **93 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança) e um teste de fumo de ponta a ponta com `socket.io-client`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -51,7 +56,7 @@ Documentação detalhada:
 
 Outros pormenores:
 
-- Em cada partida saem 5 perguntas diferentes, escolhidas ao acaso entre 150. Na mesma sala, as perguntas só se repetem depois de todas terem saído.
+- Em cada partida saem 5 perguntas diferentes, escolhidas ao acaso entre as 241 do banco (ou só entre as do tema escolhido). Na mesma sala, as perguntas só se repetem depois de todas terem saído.
 - Se alguém recarregar a página ou perder a ligação, volta a entrar automaticamente como o mesmo jogador (a app guarda um identificador no browser) e mantém os pontos.
 - Se o apresentador se desligar a meio de uma ronda, qualquer jogador pode sortear um novo apresentador. Nesse caso usa-se uma pergunta nova, porque o apresentador anterior já tinha visto a resposta.
 - Se o anfitrião sair, o papel passa para outro jogador ligado.
@@ -75,7 +80,7 @@ Notas:
 
 ## Stack
 
-- **Servidor:** Node.js, Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. O estado fica só em memória (sem base de dados).
+- **Servidor:** Node.js (22 em produção), Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. O estado fica só em memória (sem base de dados).
 - **Cliente:** Vue 3 com Vite, pensado primeiro para telemóvel (botões grandes, funciona no Safari do iPhone e no Chrome do Android).
 - **Testes:** `node:test` (o test runner que já vem com o Node) para a lógica do jogo, e um teste de ponta a ponta com `socket.io-client`.
 
@@ -148,7 +153,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os testes unitários da lógica do jogo (`server/test`): sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (150 perguntas, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 93 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`) e dos utilitários de animação (`motion.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (241 perguntas em 13 temas com pelo menos 15 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -173,6 +178,13 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 | `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |
 | `ROUND_END_MS` | 6000 | Tempo do ecrã de fim de ronda (ms) |
 | `ROOM_TTL_MS` | 600000 | Tempo até apagar uma sala vazia (ms) |
+| `MAX_ROOMS` | 500 | Salas ativas em memória ao mesmo tempo |
+| `MAX_CONNECTIONS_PER_IP` | 20 | Ligações Socket.IO simultâneas por IP |
+| `HTTP_RATE_LIMIT_MAX` | 120 | Pedidos HTTP por IP em cada janela (`HTTP_RATE_LIMIT_WINDOW_MS`, 60000) |
+| `CREATE_ROOM_RATE_LIMIT_MAX` | 10 | Salas criadas por IP por minuto |
+| `SOCKET_EVENT_RATE_LIMIT_MAX` | 40 | Eventos por ligação em cada 10 s |
+| `MAX_HTTP_BUFFER_SIZE` | 16384 | Tamanho máximo de uma mensagem Socket.IO (bytes) |
+| `ALLOWED_ORIGINS` | (vazio) | Origens extra aceites, separadas por vírgulas (a própria origem e `localhost` já são aceites) |
 
 ## Estrutura do projeto
 
@@ -180,11 +192,12 @@ Todos os valores têm um valor por defeito e podem ser mudados com variáveis de
 hunch/
 ├── package.json            scripts dev, build, start, test e smoke (npm workspaces)
 ├── server/
-│   ├── data/perguntas.json banco de 150 perguntas com 3 pistas cada
+│   ├── data/perguntas.json banco de 241 perguntas em 13 temas, com 3 pistas cada
 │   ├── src/
 │   │   ├── index.js        arranque do servidor e endereços da rede local
 │   │   ├── app.js          Express, Socket.IO e ficheiros da app compilada
 │   │   ├── config.js       configuração por variáveis de ambiente
+│   │   ├── security.js     cabeçalhos, CSP, rate limiting, origem e validação de payloads
 │   │   ├── socket.js       eventos Socket.IO ligados às regras do jogo
 │   │   └── game/
 │   │       ├── Room.js         regras do jogo (sem rede, testável)
@@ -199,6 +212,7 @@ hunch/
     └── src/
         ├── App.vue         escolhe o ecrã conforme a fase do jogo
         ├── store.js        ligação Socket.IO e estado partilhado
+        ├── motion.js       contagem de pontos e text decode (respeitam movimento reduzido)
         ├── tokens.css      cores, espaçamentos e tipografia (variáveis CSS)
         ├── style.css       estilos dos componentes
         └── components/     ecrãs: início, lobby, sorteio, apresentador, jogador, fim de ronda, pódio
@@ -208,14 +222,15 @@ As regras do jogo estão todas em `server/src/game/Room.js`, separadas do Socket
 
 ## Roadmap
 
-Em curso:
+Feito:
 
-- **Jogar por temas:** o anfitrião escolhe o tema na sala de espera (com "Geral" por defeito) e o banco de perguntas é reforçado para ter pelo menos 15 perguntas por tema.
+- Jogar por temas (241 perguntas em 13 temas).
+- Motion design só em CSS, logótipo interativo e text decode na introdução, com respeito por `prefers-reduced-motion`.
+- Revisão de segurança (ver [docs/ARQUITETURA.md](docs/ARQUITETURA.md#segurança)).
 
 Planeado:
 
+- Base de dados SQL (por exemplo PostgreSQL) para perguntas, temas e histórico de partidas, com migrações.
+- Integração contínua no GitHub Actions (testes, build e `npm audit` em cada PR).
+- Testes da interface com Playwright.
 - Protótipo de alta fidelidade no Figma (ver [docs/PROTOTIPO.md](docs/PROTOTIPO.md)).
-- Microinterações e motion design só em CSS, respeitando `prefers-reduced-motion`.
-- Revisão de segurança completa (ver checklist em [docs/ARQUITETURA.md](docs/ARQUITETURA.md#segurança)).
-- Persistência numa base de dados (por exemplo PostgreSQL) quando houver necessidade de guardar salas ou histórico.
-- Testes da interface (por exemplo com Playwright) e integração contínua no GitHub Actions.
