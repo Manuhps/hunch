@@ -1,6 +1,6 @@
 /**
- * Monta a aplicação: HTTP (Express) e Socket.IO, o banco de perguntas e o gestor de salas.
- * É usada pelo index.js e pelos testes, que podem passar outra configuração ou outro banco.
+ * Monta a aplicação: HTTP (Express) e Socket.IO, o banco de perguntas, o gestor de salas
+ * e as proteções de segurança (cabeçalhos, bloqueio de ficheiros ocultos, CORS e rate limiting).
  */
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -10,6 +10,13 @@ import { Server } from 'socket.io';
 import { loadConfig } from './config.js';
 import { loadBank } from './game/questions.js';
 import { RoomManager } from './game/RoomManager.js';
+import {
+  RateLimiter,
+  blockHiddenPathsMiddleware,
+  httpRateLimitMiddleware,
+  isOriginAllowed,
+  securityHeadersMiddleware,
+} from './security.js';
 import { registerSocketHandlers } from './socket.js';
 
 const defaultBankPath = fileURLToPath(new URL('../data/perguntas.json', import.meta.url));
@@ -21,13 +28,26 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
   const manager = new RoomManager({ bank, config });
 
   const app = express();
+  // Esconde a assinatura do Express e confia no primeiro proxy (Render) para ler IP e HTTPS reais.
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  const httpLimiter = new RateLimiter({
+    max: config.httpRateLimitMax,
+    windowMs: config.httpRateLimitWindowMs,
+  });
+
+  app.use(securityHeadersMiddleware());
+  app.use(blockHiddenPathsMiddleware());
+  app.use(httpRateLimitMiddleware(httpLimiter));
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, rooms: manager.rooms.size, questions: bank.length });
   });
 
-  // Em produção o servidor também serve a app Vue já compilada, para os telemóveis só precisarem de um endereço.
+  // Em produção o servidor também serve a app Vue já compilada, sem nunca expor ficheiros ocultos.
   if (existsSync(clientDist)) {
-    app.use(express.static(clientDist));
+    app.use(express.static(clientDist, { dotfiles: 'deny', index: false }));
     app.get('/', (_req, res) => res.sendFile('index.html', { root: clientDist }));
     // Páginas com URL próprio: ao recarregar, o servidor devolve a app e é o cliente que escolhe o ecrã.
     // Só estes caminhos; o Socket.IO (/socket.io) e a API (/api) não são afetados.
@@ -36,15 +56,33 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
     }
   }
 
+  // Tratador de erros HTTP: nunca expõe stack traces ao cliente.
+  app.use((err, _req, res, _next) => {
+    console.error('[http] erro interno:', err?.message || 'erro desconhecido');
+    res.status(500).json({ ok: false, code: 'INTERNAL', error: 'Ocorreu um erro inesperado.' });
+  });
+
   const httpServer = createServer(app);
-  const io = new Server(httpServer);
-  const stopTicker = registerSocketHandlers(io, manager);
+  const io = new Server(httpServer, {
+    // Limita o tamanho de cada mensagem recebida (16 KB chega folgadamente para eventos JSON do jogo).
+    maxHttpBufferSize: config.maxHttpBufferSize ?? 16 * 1024,
+    // Aceita apenas ligações da mesma origem, localhost em dev ou origens em ALLOWED_ORIGINS.
+    allowRequest: (req, callback) => {
+      const allowed = isOriginAllowed(req.headers.origin, req.headers.host, config.allowedOrigins);
+      callback(allowed ? null : 'Origem não autorizada.', allowed);
+    },
+  });
+
+  const stopSockets = registerSocketHandlers(io, manager, config);
   const stopSweeper = manager.startSweeper();
+  const limitSweeper = setInterval(() => httpLimiter.sweep(), 60_000);
+  limitSweeper.unref?.();
 
   /** Pára os temporizadores, as salas e o Socket.IO (útil nos testes). */
   function close() {
-    stopTicker();
+    stopSockets();
     stopSweeper();
+    clearInterval(limitSweeper);
     for (const room of manager.rooms.values()) room.destroy();
     io.close();
   }

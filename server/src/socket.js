@@ -1,19 +1,51 @@
 /**
  * Camada de rede: traduz os eventos do Socket.IO em chamadas às regras da sala (Room) e envia a cada
- * jogador apenas o estado que ele pode ver. A lógica do jogo não vive aqui.
+ * jogador apenas o estado que ele pode ver. Inclui validação estrita de payloads e proteção contra spam.
  */
 import { GameError, PHASES } from './game/Room.js';
+import {
+  RateLimiter,
+  assertRoomCode,
+  assertString,
+  clientIpFromRequest,
+  sanitizePayload,
+} from './security.js';
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
 /**
- * Liga o Socket.IO às salas e devolve uma função que pára o temporizador de contagem.
+ * Liga o Socket.IO às salas e devolve uma função que pára os temporizadores internos.
  */
-export function registerSocketHandlers(io, manager) {
+export function registerSocketHandlers(io, manager, config = manager.config || {}) {
   // "CODIGO:playerId" para socket.id da ligação atual desse jogador. Serve para detetar quando o mesmo jogador
   // abre o jogo noutro separador e para não marcar como desligado quem já foi substituído por uma ligação nova.
   const sockets = new Map();
   const key = (code, playerId) => code + ':' + playerId;
+
+  // Controlo de ligações simultâneas por IP e limitadores de taxa em memória.
+  const connectionsByIp = new Map();
+  const maxConns = config.maxConnectionsPerIp ?? 20;
+  const createRoomLimiter = new RateLimiter({
+    max: config.createRoomRateLimitMax ?? 10,
+    windowMs: config.createRoomRateLimitWindowMs ?? 60_000,
+  });
+  const eventLimiter = new RateLimiter({
+    max: config.socketEventRateLimitMax ?? 40,
+    windowMs: config.socketEventRateLimitWindowMs ?? 10_000,
+  });
+
+  // Limita ligações simultâneas por IP antes de aceitar o socket.
+  io.use((socket, next) => {
+    if (!maxConns || maxConns <= 0) return next();
+    const ip = clientIpFromRequest(socket.request);
+    const active = connectionsByIp.get(ip) || 0;
+    if (active >= maxConns) {
+      return next(new Error('Demasiadas ligações simultâneas a partir desta rede.'));
+    }
+    connectionsByIp.set(ip, active + 1);
+    socket.data._ip = ip;
+    return next();
+  });
 
   /** Envia a cada jogador ligado a sua própria vista da sala, para a resposta e as pistas nunca irem para os jogadores. */
   function broadcast(room) {
@@ -33,7 +65,16 @@ export function registerSocketHandlers(io, manager) {
   }, 1000);
   ticker.unref?.();
 
+  // Limpeza periódica dos baldes de rate limit expirados para não acumular memória.
+  const limiterSweeper = setInterval(() => {
+    createRoomLimiter.sweep();
+    eventLimiter.sweep();
+  }, 60_000);
+  limiterSweeper.unref?.();
+
   io.on('connection', (socket) => {
+    const ip = socket.data._ip || clientIpFromRequest(socket.request);
+
     /** Sala e jogador desta ligação; falha se a ligação ainda não entrou numa sala. */
     const current = () => {
       const { code, playerId } = socket.data;
@@ -50,7 +91,8 @@ export function registerSocketHandlers(io, manager) {
       const { code, playerId } = socket.data;
       if (!code) return null;
       socket.leave(code);
-      socket.data = {};
+      socket.data.code = undefined;
+      socket.data.playerId = undefined;
       const room = manager.get(code);
       if (room && sockets.get(key(code, playerId)) === socket.id) {
         sockets.delete(key(code, playerId));
@@ -64,49 +106,76 @@ export function registerSocketHandlers(io, manager) {
      * depois de recarregar conte como o mesmo jogador. Avisa a ligação anterior se o mesmo jogador abriu noutro lado.
      */
     function attach(room, { name, playerId }) {
+      const safeName = assertString(name, {
+        maxLength: 60,
+        required: true,
+        code: 'INVALID_NAME',
+        message: 'Escreve o teu nome.',
+      });
+      const safeId = assertString(playerId, { maxLength: 64, required: false });
+
       const left = detach();
       if (left && left.room !== room) {
         left.room.disconnect(left.playerId);
         broadcast(left.room);
       }
-      const id = ID_PATTERN.test(playerId ?? '') ? playerId : crypto.randomUUID();
-      const player = room.addPlayer({ id, name });
+      const id = safeId && ID_PATTERN.test(safeId) ? safeId : crypto.randomUUID();
+      const player = room.addPlayer({ id, name: safeName });
       const previous = sockets.get(key(room.code, player.id));
       if (previous && previous !== socket.id) io.to(previous).emit('replaced');
       sockets.set(key(room.code, player.id), socket.id);
-      socket.data = { code: room.code, playerId: player.id };
+      socket.data.code = room.code;
+      socket.data.playerId = player.id;
       socket.join(room.code);
       return { room, result: { code: room.code, playerId: player.id } };
     }
 
     /**
-     * Envolve um tratador de evento: executa-o, responde pelo ack e envia o novo estado da sala.
-     * Os erros esperados do jogo (GameError) voltam como mensagem em pt-PT; os outros não são expostos.
+     * Envolve um tratador de evento: aplica rate limit por socket, valida o payload, executa o tratador
+     * e devolve apenas mensagens controladas em pt-PT em caso de erro.
      */
     function on(event, handler) {
       socket.on(event, (payload, ack) => {
         const reply = typeof ack === 'function' ? ack : () => {};
         try {
-          const { room, result } = handler(payload && typeof payload === 'object' ? payload : {});
+          if (!eventLimiter.hit(socket.id).allowed) {
+            throw new GameError('RATE_LIMITED', 'Demasiados pedidos seguidos. Aguarda uns segundos.');
+          }
+          const safePayload = sanitizePayload(payload);
+          const { room, result } = handler(safePayload);
           reply({ ok: true, ...result });
           if (room) broadcast(room);
         } catch (err) {
           if (err instanceof GameError) {
             reply({ ok: false, code: err.code, error: err.message });
           } else {
-            console.error('[socket] ' + event + ' failed:', err);
+            // Regista apenas o evento e a mensagem sem despejar payloads nem dados do utilizador.
+            console.error('[socket] ' + event + ' falhou:', err?.message || 'erro desconhecido');
             reply({ ok: false, code: 'INTERNAL', error: 'Ocorreu um erro inesperado.' });
           }
         }
       });
     }
 
-    // Criar sala: quem cria é o anfitrião.
-    on('room:create', ({ name, playerId }) => attach(manager.create(), { name, playerId }));
+    // Criar sala: quem cria é o anfitrião (sujeito a limite por IP para travar spam de salas).
+    on('room:create', ({ name, playerId }) => {
+      if (!createRoomLimiter.hit(ip).allowed) {
+        throw new GameError('RATE_LIMITED', 'Criaste demasiadas salas num minuto. Aguarda um pouco.');
+      }
+      // Valida o nome antes de instanciar a sala para não deixar salas órfãs em memória.
+      const safeName = assertString(name, {
+        maxLength: 60,
+        required: true,
+        code: 'INVALID_NAME',
+        message: 'Escreve o teu nome.',
+      });
+      return attach(manager.create(), { name: safeName, playerId });
+    });
 
     // Entrar numa sala pelo código (ou voltar a entrar depois de recarregar).
     on('room:join', ({ code, name, playerId }) => {
-      const room = manager.get(code);
+      const safeCode = assertRoomCode(code);
+      const room = manager.get(safeCode);
       if (!room) throw new GameError('ROOM_NOT_FOUND', 'Não existe nenhuma sala com esse código.');
       return attach(room, { name, playerId });
     });
@@ -120,6 +189,7 @@ export function registerSocketHandlers(io, manager) {
 
     // Marcar ou desmarcar "Pronto" no lobby.
     on('player:ready', ({ ready }) => {
+      if (typeof ready !== 'boolean') throw new GameError('INVALID_INPUT', 'Estado inválido.');
       const { room, playerId } = current();
       room.setReady(playerId, ready);
       return { room };
@@ -127,8 +197,14 @@ export function registerSocketHandlers(io, manager) {
 
     // O anfitrião escolhe ou altera o tema da sala no lobby.
     on('room:setTheme', ({ theme }) => {
+      const safeTheme = assertString(theme, {
+        maxLength: 40,
+        required: true,
+        code: 'INVALID_THEME',
+        message: 'Tema inválido.',
+      });
       const { room, playerId } = current();
-      room.setTheme(playerId, theme);
+      room.setTheme(playerId, safeTheme);
       return { room };
     });
 
@@ -156,8 +232,9 @@ export function registerSocketHandlers(io, manager) {
 
     // O apresentador marca Correta ou Errada. O answerSeq identifica a resposta que ele viu.
     on('answer:judge', ({ correct, answerSeq }) => {
+      if (typeof correct !== 'boolean') throw new GameError('INVALID_INPUT', 'Avaliação inválida.');
       const { room, playerId } = current();
-      room.judge(playerId, correct === true, typeof answerSeq === 'number' ? answerSeq : undefined);
+      room.judge(playerId, correct, typeof answerSeq === 'number' ? answerSeq : undefined);
       return { room };
     });
 
@@ -184,6 +261,11 @@ export function registerSocketHandlers(io, manager) {
 
     // Ligação perdida (rede, separador fechado, telemóvel bloqueado).
     socket.on('disconnect', () => {
+      if (socket.data._ip) {
+        const remaining = (connectionsByIp.get(socket.data._ip) || 1) - 1;
+        if (remaining <= 0) connectionsByIp.delete(socket.data._ip);
+        else connectionsByIp.set(socket.data._ip, remaining);
+      }
       const left = detach();
       if (left) {
         left.room.disconnect(left.playerId);
@@ -192,5 +274,8 @@ export function registerSocketHandlers(io, manager) {
     });
   });
 
-  return () => clearInterval(ticker);
+  return () => {
+    clearInterval(ticker);
+    clearInterval(limiterSweeper);
+  };
 }
