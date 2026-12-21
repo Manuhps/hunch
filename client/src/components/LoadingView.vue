@@ -50,7 +50,8 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
 
 <template>
   <section class="screen intro">
-    <LogoHunch decodificar />
+    <!-- O logótipo faz o decode do nome e o buzz completo 1 vez ao abrir. -->
+    <LogoHunch decodificar animar-entrada />
     <!-- Como se joga, em 3 passos numerados que entram em cascata (só CSS). -->
     <ol class="intro__steps">
       <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
