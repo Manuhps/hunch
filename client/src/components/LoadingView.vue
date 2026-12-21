@@ -30,18 +30,19 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
 <template>
   <section class="screen intro">
     <LogoHunch />
-    <div class="intro__text">
-      <p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p>
-      <p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p>
-      <p>O apresentador decide se está certa: quem acertar ganha 1 ponto, em 5 rondas.</p>
-    </div>
+    <!-- Como se joga, em 3 passos numerados que entram em cascata (só CSS). -->
+    <ol class="intro__steps">
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">01</span><p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">02</span><p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">03</span><p>O apresentador decide se está certa: quem acertar ganha 1 ponto, em 5 rondas.</p></li>
+    </ol>
 
     <div class="intro__action" aria-live="polite">
       <template v-if="failed">
         <p class="muted">Não foi possível ligar ao servidor. Verifica a ligação à internet.</p>
         <button class="btn" @click="retryConnection()">Tentar de novo</button>
       </template>
-      <button v-else-if="canContinue" class="btn btn--primary intro__fade" @click="emit('continue')">Continuar</button>
+      <button v-else-if="canContinue" class="btn btn--primary intro__fade intro__continue" @click="emit('continue')">Continuar</button>
       <p v-else class="muted intro__status"><span class="intro__bar" aria-hidden="true"></span>A ligar ao servidor…</p>
     </div>
   </section>
