@@ -4,10 +4,23 @@
   com mola e um anel amarelo expande para fora. Tudo em CSS; com movimento reduzido não há movimento.
 -->
 <script setup>
-import { ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
+import { startTextDecode } from '../motion.js';
 
 // Com "semNome", mostra só o símbolo, maior e centrado (usado no ecrã inicial).
-defineProps({ semNome: { type: Boolean, default: false } });
+// Com "decodificar", o nome faz o efeito text decode ao aparecer (só na introdução).
+const props = defineProps({ semNome: { type: Boolean, default: false }, decodificar: { type: Boolean, default: false } });
+
+// Texto mostrado no nome; começa no final e só muda durante o decode.
+const nomeVisivel = ref('Hunch');
+let pararDecode = () => {};
+onMounted(() => {
+  if (props.decodificar && !props.semNome) {
+    pararDecode = startTextDecode('Hunch', { duration: 420, onFrame: (txt) => (nomeVisivel.value = txt) });
+  }
+});
+// Limpa o decode se o ecrã sair a meio.
+onUnmounted(() => pararDecode());
 
 // Número de toques: muda a chave do SVG, o que reinicia a animação de forma limpa a cada toque.
 const toques = ref(0);
@@ -41,6 +54,10 @@ function tocar() {
         <circle class="logo-lockup__buzz" cx="32" cy="31" r="14" fill="#E99449" />
       </svg>
     </button>
-    <span v-if="!semNome" class="logo-lockup__name" aria-hidden="true">Hunch</span>
+    <!-- O texto real fica invisível a reservar a largura; o texto em decode sobrepõe-se sem mexer no símbolo. -->
+    <span v-if="!semNome" class="logo-lockup__name" aria-hidden="true">
+      <span class="decode__reserva">Hunch</span>
+      <span class="decode__vivo">{{ nomeVisivel }}</span>
+    </span>
   </h1>
 </template>

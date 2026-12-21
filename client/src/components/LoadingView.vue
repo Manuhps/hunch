@@ -6,6 +6,7 @@
 <script setup>
 import LogoHunch from './LogoHunch.vue';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { startTextDecode } from '../motion.js';
 import { retryConnection, store } from '../store.js';
 
 const emit = defineEmits(['continue']);
@@ -21,6 +22,21 @@ onMounted(() => {
 });
 onUnmounted(() => clearTimeout(timer));
 
+// Números dos passos com text decode, sincronizado com a cascata de entrada (220, 400 e 580 ms).
+const NUMEROS = ['01', '02', '03'];
+const ATRASOS = [220, 400, 580];
+const numeros = ref([...NUMEROS]);
+const paragens = [];
+onMounted(() => {
+  NUMEROS.forEach((n, i) => {
+    paragens.push(
+      startTextDecode(n, { duration: 260, delay: ATRASOS[i], onFrame: (txt) => (numeros.value[i] = txt) }),
+    );
+  });
+});
+// Cancela os decodes se o ecrã sair a meio.
+onUnmounted(() => paragens.forEach((parar) => parar()));
+
 // O botão só aparece depois do tempo mínimo e com o servidor ligado.
 const canContinue = computed(() => minPassed.value && store.everConnected);
 // Falhou e ainda nunca ligou: mostra a mensagem e "Tentar de novo".
@@ -29,12 +45,12 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
 
 <template>
   <section class="screen intro">
-    <LogoHunch />
+    <LogoHunch decodificar />
     <!-- Como se joga, em 3 passos numerados que entram em cascata (só CSS). -->
     <ol class="intro__steps">
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">01</span><p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">02</span><p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">03</span><p>O apresentador decide se está certa: quem acertar ganha 1 ponto, em 5 rondas.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p>O apresentador decide se está certa: quem acertar ganha 1 ponto, em 5 rondas.</p></li>
     </ol>
 
     <div class="intro__action" aria-live="polite">

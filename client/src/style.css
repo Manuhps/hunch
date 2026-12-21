@@ -534,3 +534,13 @@ input::placeholder { color: var(--color-text-3); }
   .logo-lockup__mark--tocado .logo-lockup__ring { animation: none !important; transform: none; }
   .logo-lockup__ring { opacity: 0; }
 }
+
+/* ---- Text decode: largura estável enquanto as letras e os dígitos rodam ---- */
+/* O nome real fica invisível a reservar o espaço exato; o texto em decode fica por cima. */
+.logo-lockup__name { position: relative; display: inline-block; }
+.decode__reserva { visibility: hidden; }
+.decode__vivo { position: absolute; left: 0; top: 0; white-space: nowrap; }
+/* Dígitos com a mesma largura, para os números 01, 02 e 03 não abanarem. */
+.intro__num { font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; }
+/* As partes do nome herdam a cor clara do título (a regra antiga .logo span pintava-as de laranja). */
+.logo-lockup .logo-lockup__name span { color: inherit; }
