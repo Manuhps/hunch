@@ -1,0 +1,93 @@
+# Protótipo de alta fidelidade (guia para o Figma)
+
+Especificação para construir o protótipo do Hunch no Figma. Os tokens e os ecrãs descritos já existem na app (`client/src/tokens.css` e `client/src/components/`), exceto o que está marcado como **Planeado**. O protótipo no Figma ainda não foi feito.
+
+Formato base: telemóvel, 390 x 844 (iPhone), só modo escuro.
+
+## 1. Identidade visual e tokens (Dark Mode Soft v2)
+
+| Papel | Token | Cor |
+| --- | --- | --- |
+| Fundo | `--color-bg` | `#222121` |
+| Superfície | `--color-surface` | `#2C2B2B` |
+| Superfície elevada | `--color-surface-high` | `#3A3939` |
+| Bloqueado | `--color-blocked` | `#333232` |
+| Títulos | `--color-heading` | `#E8E6E3` |
+| Texto | `--color-text` | `#C2C0BE` |
+| Texto secundário | | `#B0AEAC`, `#9C9A98` |
+| Contorno | `--color-outline` | `#6F6E6D` |
+| Tracejado | `--color-dash` | `#8A8987` |
+| Sombra | `--color-shadow` | `#121111` |
+| Linha separadora | `--color-rule` | `#454444` |
+| Ação principal (laranja) | `--color-primary` / sombra | `#E99449` / `#7E491B` |
+| Correta (verde) | `--color-ok` / sombra | `#70B15A` / `#3F6B31` |
+| Destaque (amarelo) | `--color-highlight` | `#E6CC41` |
+| Quem carregou primeiro (ciano) | `--color-first` | `#10B1E1` |
+
+O que **não** usar: vermelho (nem no botão de buzz nem em ações principais), roxo, gradientes, brilhos (glow), neon, glassmorphism, contornos creme ou brancos fortes, ícones emoji e fontes cursivas.
+
+## 2. Tipografia e logótipo
+
+- **Títulos:** Alfa Slab One (serifa egípcia).
+- **Corpo:** Atkinson Hyperlegible (sem serifa, pensada para legibilidade).
+- **Logótipo:** "H" geométrico com um botão laranja na barra central. Na página inicial aparece só o símbolo.
+- **Favicon:** `client/public/favicon.svg` e ícone para iPhone `favicon-180.png` (180 px).
+
+## 3. Mapa de ecrãs e estados
+
+### 3.1 Introdução
+- Três frases sobre o jogo e botão **Continuar**.
+- Erro de ligação com **Tentar de novo**.
+- Jogador a regressar: salta a introdução e mostra "A voltar à sala…".
+
+### 3.2 Início
+![Início](screenshots/inicio.png)
+- Nome, **Criar sala**, ou código da sala e **Entrar**.
+- Rodapé com Regras do jogo, Privacidade e Termos.
+
+### 3.3 Sala de espera
+![Sala de espera](screenshots/sala-de-espera.png)
+- Código da sala e **Copiar link**; lista de jogadores com estado (À espera / Pronto), anfitrião e "Tu".
+- **Começar partida** bloqueado até haver pelo menos 2 jogadores prontos.
+- **Em curso:** seletor de tema para o anfitrião ("Geral" por defeito) e vista só de leitura do tema para os outros jogadores.
+
+### 3.4 Jogo: vista do apresentador
+![Apresentador](screenshots/apresentador.png)
+- Tema e dificuldade, pergunta e resposta.
+- Barra de tempo de 24 blocos de 5 s com marcos P1, P2 e P3 (60, 90 e 120 s) e as pistas desbloqueadas.
+- Estados: à espera de alguém carregar; jogador a responder (3 s); à espera da avaliação (sem limite); **Correta** / **Errada**; **Fechar pergunta**; aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
+- Lista de tentativas seguidas por jogador.
+
+### 3.5 Jogo: vista do jogador
+![Jogador](screenshots/jogador-errada.png)
+- Botão de buzz pronto (laranja) e botão fechado.
+- Carregou primeiro: contagem de 3 s para responder; depois "à espera da avaliação do apresentador".
+- Outro jogador carregou primeiro: "<Nome> carregou primeiro".
+- Errada (2 s): círculo neutro com contorno tracejado, "Errada / Os botões voltam a abrir" para quem respondeu e "<Nome> errou / Botões abertos" para os outros.
+- "Seguidas: X de 3" e estado bloqueado até ao fim da pergunta.
+
+### 3.6 Folha de pontos
+![Folha de pontos](screenshots/folha-de-pontos.png)
+- Tabela R1 a R5 e Total.
+- Pódio: com 5 ou mais jogadores destacam-se as posições 1 a 3 (2.º e 3.º com badge preenchido); com 4 ou menos, só o 1.º. Empates partilham a posição (1, 1, 3). Sem pontos, não há pódio.
+- **Nova partida** (anfitrião) e **Sair da sala**.
+
+### 3.7 Páginas informativas
+- `/regras` ([captura](screenshots/regras.png)), `/privacidade` e `/termos`. Abrem sem tirar o jogador da sala.
+
+## 4. Microinterações e motion design (Planeado)
+
+Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers-reduced-motion` ativo não há movimento.
+
+- Botão de buzz afunda e volta com efeito de mola; o evento é enviado no toque e a animação nunca o atrasa.
+- Pontos sobem a contar quando alguém acerta.
+- A linha de quem carregou primeiro destaca-se a partir da posição onde estava.
+- Nenhuma animação obriga a esperar que acabe.
+
+## 5. Evolução futura (ideias, não implementadas)
+
+- Jogar por temas (em curso).
+- Som opcional com botão para ligar e desligar.
+- Desempate final quando há empate no 1.º lugar.
+- Domínio próprio.
+- Persistência em PostgreSQL quando houver necessidade.

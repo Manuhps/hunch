@@ -2,7 +2,37 @@
 
 Jogo de perguntas para jogar em grupo, na mesma sala, com os telemóveis. Em cada ronda a app sorteia um apresentador, que lê a pergunta em voz alta; os outros jogadores carregam num botão grande e quem carregar primeiro responde de viva voz. Não é preciso instalar nada nem criar conta: basta abrir um link no browser.
 
-É a primeira versão (MVP). O aspeto visual é propositadamente simples e neutro, porque o design vai ser trabalhado à parte.
+**Demo ao vivo:** https://hunch-fpz3.onrender.com
+
+> Corre no plano gratuito do Render: depois de 15 minutos sem tráfego o serviço adormece e a primeira visita pode demorar cerca de 1 minuto a acordar. As salas ficam só em memória e perdem-se quando o serviço reinicia.
+
+## O problema
+
+Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e as apps de quiz habituais pedem contas, instalação ou um ecrã partilhado. O Hunch resolve isto com um servidor que decide a ordem dos toques e com um link que qualquer pessoa abre no telemóvel.
+
+## Capturas de ecrã
+
+| Início | Sala de espera | Apresentador |
+| --- | --- | --- |
+| <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera com código da sala e lista de jogadores"> | <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo e pistas"> |
+
+| Jogador (resposta errada) | Folha de pontos | Regras |
+| --- | --- | --- |
+| <img src="docs/screenshots/jogador-errada.png" width="220" alt="Vista do jogador com aviso Errada e tentativas seguidas"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com rondas R1 a R5 e total"> | [Ver página completa](docs/screenshots/regras.png) |
+
+## Destaques técnicos
+
+- **Servidor autoritativo (Socket.IO):** o servidor decide quem carregou primeiro pela ordem de chegada dos pedidos e controla todos os tempos (pistas, 3 s para responder, 2 s de aviso "Errada"). Os clientes só mostram o estado que recebem.
+- **Máquina de estados em memória:** as regras vivem em `server/src/game/Room.js`, separadas da rede, e são testadas sem sockets. Cada jogador recebe apenas o que pode ver (a resposta e as pistas só vão para o apresentador).
+- **Reconexão:** um identificador guardado no browser permite voltar à mesma sala com os mesmos pontos depois de recarregar ou perder a ligação. Ao voltar atrás a partir das páginas informativas, o cliente volta a ligar-se se o socket estiver fechado (`pageshow`/`popstate`), o que cobre a cache de páginas (bfcache) do Safari no iPhone.
+- **Pistas validadas por código:** as pistas são relativas à resposta (primeira letra, número de letras, intervalos) e são verificadas no arranque; se uma estiver errada, o servidor não arranca.
+- **Testes com `node:test`** e um teste de fumo de ponta a ponta com `socket.io-client`.
+- **Código comentado e interface em português de Portugal.**
+
+Documentação detalhada:
+
+- [Arquitetura e decisões técnicas](docs/ARQUITETURA.md)
+- [Guia do protótipo de alta fidelidade (Figma)](docs/PROTOTIPO.md)
 
 ## Como funciona o jogo
 
@@ -176,11 +206,16 @@ hunch/
 
 As regras do jogo estão todas em `server/src/game/Room.js`, separadas do Socket.IO, para poderem ser testadas sem rede. O `socket.js` só traduz eventos em chamadas a essas regras e envia a cada jogador o estado que ele pode ver (a resposta e as pistas só vão para o apresentador).
 
-## Próximos passos
+## Roadmap
 
-- Aplicar o design system (as cores, espaçamentos e tipos de letra já estão isolados em `client/src/tokens.css`).
-- Publicar online (por exemplo Render, Railway ou Fly.io) para jogar sem estar na mesma rede.
-- Mais perguntas e melhor equilíbrio entre temas e dificuldades (hoje há muitas de ciência e geografia e poucas difíceis).
-- Escolher temas ou dificuldade antes da partida.
-- Guardar salas e classificações numa base de dados (por exemplo Redis), para não se perderem quando o servidor reinicia.
+Em curso:
+
+- **Jogar por temas:** o anfitrião escolhe o tema na sala de espera (com "Geral" por defeito) e o banco de perguntas é reforçado para ter pelo menos 15 perguntas por tema.
+
+Planeado:
+
+- Protótipo de alta fidelidade no Figma (ver [docs/PROTOTIPO.md](docs/PROTOTIPO.md)).
+- Microinterações e motion design só em CSS, respeitando `prefers-reduced-motion`.
+- Revisão de segurança completa (ver checklist em [docs/ARQUITETURA.md](docs/ARQUITETURA.md#segurança)).
+- Persistência numa base de dados (por exemplo PostgreSQL) quando houver necessidade de guardar salas ou histórico.
 - Testes da interface (por exemplo com Playwright) e integração contínua no GitHub Actions.
