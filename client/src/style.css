@@ -483,10 +483,10 @@ input::placeholder { color: var(--color-text-3); }
 .intro__step p { margin: 0; }
 /* Número em amarelo da paleta, com a fonte de destaque. */
 .intro__num { font-family: var(--font-display); color: var(--color-highlight); font-size: var(--text-md); }
-/* Cascata curta: cada passo entra um pouco depois do anterior. */
-.intro__step:nth-child(1) { animation-delay: 220ms; }
-.intro__step:nth-child(2) { animation-delay: 400ms; }
-.intro__step:nth-child(3) { animation-delay: 580ms; }
+/* Cascata em sequência com o decode: cada passo entra quando o anterior assenta. */
+.intro__step:nth-child(1) { animation-delay: 380ms; }
+.intro__step:nth-child(2) { animation-delay: 720ms; }
+.intro__step:nth-child(3) { animation-delay: 1060ms; }
 
 /* Entrar: entra com mola. */
 .intro__continue { animation: intro-spring 280ms var(--motion-spring) both; }
@@ -548,3 +548,7 @@ input::placeholder { color: var(--color-text-3); }
 /* Hierarquia dos passos da introdução: frase curta em destaque, resto em texto secundário legível. */
 .intro__step p { color: var(--color-text); }
 .intro__step strong { color: var(--color-heading); font-weight: var(--weight-bold); }
+/* Título do passo com decode: o texto real invisível reserva a largura; o decode fica por cima sem quebrar linha. */
+.decode { position: relative; display: inline-block; }
+/* O texto real (decode__reserva) fica escondido dos olhos mas é o que os leitores de ecrã leem. */
+.intro__step .decode__reserva { visibility: visible; color: transparent; }

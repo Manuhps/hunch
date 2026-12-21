@@ -12,7 +12,7 @@ import { retryConnection, store } from '../store.js';
 const emit = defineEmits(['continue']);
 
 // Tempo mínimo em que o ecrã fica visível, mesmo que a ligação seja imediata.
-const MIN_MS = 1200;
+const MIN_MS = 1450; // o botão Entrar aparece logo depois de o passo 3 assentar
 const minPassed = ref(false);
 let timer;
 onMounted(() => {
@@ -22,15 +22,20 @@ onMounted(() => {
 });
 onUnmounted(() => clearTimeout(timer));
 
-// Números dos passos com text decode, sincronizado com a cascata de entrada (220, 400 e 580 ms).
+// Passos com text decode em sequência: o 1 acaba antes de o 2 começar, e o 2 antes do 3
+// (Hunch de 0 a 380 ms; passos aos 380, 720 e 1060 ms, 320 ms cada).
 const NUMEROS = ['01', '02', '03'];
-const ATRASOS = [220, 400, 580];
+const TITULOS = ['Sai o apresentador.', 'Quem for mais rápido carrega.', 'Certa vale 1 ponto.'];
+const ATRASOS = [380, 720, 1060];
 const numeros = ref([...NUMEROS]);
+const titulos = ref([...TITULOS]);
 const paragens = [];
 onMounted(() => {
   NUMEROS.forEach((n, i) => {
+    // Número e título do passo descodificam juntos, com o mesmo atraso.
     paragens.push(
-      startTextDecode(n, { duration: 260, delay: ATRASOS[i], onFrame: (txt) => (numeros.value[i] = txt) }),
+      startTextDecode(n, { duration: 320, delay: ATRASOS[i], onFrame: (txt) => (numeros.value[i] = txt) }),
+      startTextDecode(TITULOS[i], { duration: 320, delay: ATRASOS[i], onFrame: (txt) => (titulos.value[i] = txt) }),
     );
   });
 });
@@ -48,9 +53,12 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
     <LogoHunch decodificar />
     <!-- Como se joga, em 3 passos numerados que entram em cascata (só CSS). -->
     <ol class="intro__steps">
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p><strong>Sai o apresentador.</strong> Em cada ronda, um de vocês lê a pergunta em voz alta.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p><strong>Quem for mais rápido carrega.</strong> Só tens 3 segundos para responder.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p><strong>Certa vale 1 ponto.</strong> São 5 rondas até descobrir quem ganha.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
+        <strong class="decode"><span class="decode__reserva">Sai o apresentador.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[0] }}</span></strong> Em cada ronda, um de vocês lê a pergunta em voz alta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
+        <strong class="decode"><span class="decode__reserva">Quem for mais rápido carrega.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[1] }}</span></strong> Só tens 3 segundos para responder.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
+        <strong class="decode"><span class="decode__reserva">Certa vale 1 ponto.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[2] }}</span></strong> São 5 rondas até descobrir quem ganha.</p></li>
     </ol>
 
     <div class="intro__action" aria-live="polite">

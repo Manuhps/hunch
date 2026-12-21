@@ -16,7 +16,7 @@ const nomeVisivel = ref('Hunch');
 let pararDecode = () => {};
 onMounted(() => {
   if (props.decodificar && !props.semNome) {
-    pararDecode = startTextDecode('Hunch', { duration: 420, onFrame: (txt) => (nomeVisivel.value = txt) });
+    pararDecode = startTextDecode('Hunch', { duration: 380, onFrame: (txt) => (nomeVisivel.value = txt) });
   }
 });
 // Limpa o decode se o ecrã sair a meio.
