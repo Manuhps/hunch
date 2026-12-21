@@ -10,7 +10,17 @@ function readNumber(env, name, fallback) {
   return Number.isFinite(value) && value >= 0 ? value : fallback;
 }
 
-/** Junta todos os valores configuráveis do jogo. */
+/** Lê uma lista separada por vírgulas de origens permitidas (normalizadas em minúsculas). */
+function readOrigins(env, name) {
+  const raw = env[name];
+  if (!raw || typeof raw !== 'string') return [];
+  return raw
+    .split(',')
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** Junta todos os valores configuráveis do jogo e das proteções do servidor. */
 export function loadConfig(env = process.env) {
   return {
     port: readNumber(env, 'PORT', 3000),
@@ -30,5 +40,17 @@ export function loadConfig(env = process.env) {
     // Tempo em que se mostra "Errada" antes de os botões voltarem a abrir (WRONG_FEEDBACK_MS).
     wrongFeedbackMs: readNumber(env, 'WRONG_FEEDBACK_MS', 2_000),
     roomTtlMs: readNumber(env, 'ROOM_TTL_MS', 10 * 60_000),
+
+    // Limites de segurança e proteção contra abuso (configuráveis por variável de ambiente).
+    maxRooms: readNumber(env, 'MAX_ROOMS', 500),
+    maxConnectionsPerIp: readNumber(env, 'MAX_CONNECTIONS_PER_IP', 20),
+    httpRateLimitMax: readNumber(env, 'HTTP_RATE_LIMIT_MAX', 120),
+    httpRateLimitWindowMs: readNumber(env, 'HTTP_RATE_LIMIT_WINDOW_MS', 60_000),
+    createRoomRateLimitMax: readNumber(env, 'CREATE_ROOM_RATE_LIMIT_MAX', 10),
+    createRoomRateLimitWindowMs: readNumber(env, 'CREATE_ROOM_RATE_LIMIT_WINDOW_MS', 60_000),
+    socketEventRateLimitMax: readNumber(env, 'SOCKET_EVENT_RATE_LIMIT_MAX', 40),
+    socketEventRateLimitWindowMs: readNumber(env, 'SOCKET_EVENT_RATE_LIMIT_WINDOW_MS', 10_000),
+    maxHttpBufferSize: readNumber(env, 'MAX_HTTP_BUFFER_SIZE', 16 * 1024),
+    allowedOrigins: readOrigins(env, 'ALLOWED_ORIGINS'),
   };
 }

@@ -2,7 +2,7 @@
  * Gestão das salas em memória: cria salas com códigos únicos, encontra-as pelo código e apaga as que
  * ficam vazias durante muito tempo, para a memória não crescer sem limite.
  */
-import { Room } from './Room.js';
+import { GameError, Room } from './Room.js';
 
 // Sem 0/O nem 1/I, para os códigos serem fáceis de ler em voz alta e de escrever no telemóvel.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -28,8 +28,12 @@ export class RoomManager {
     return this.generateCode(length + 1);
   }
 
-  /** Cria uma sala nova; as mudanças feitas por temporizadores são reenviadas aos jogadores através de onRoomChange. */
+  /** Cria uma sala nova; recusa se o limite global de salas ativas em memória for atingido. */
   create() {
+    const maxRooms = this.config?.maxRooms;
+    if (typeof maxRooms === 'number' && maxRooms > 0 && this.rooms.size >= maxRooms) {
+      throw new GameError('SERVER_FULL', 'O servidor atingiu o limite de salas ativas. Tenta novamente dentro de momentos.');
+    }
     const code = this.generateCode();
     const room = new Room({
       code,
