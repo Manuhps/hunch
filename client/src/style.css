@@ -463,3 +463,39 @@ input::placeholder { color: var(--color-text-3); }
 .seg {
   transition: background-color var(--motion-fast) ease-out;
 }
+
+/* ---- Introdução coreografada: logótipo, passos 01/02/03 em cascata e botão Continuar ---- */
+
+/* Logótipo: sobe um pouco e aparece. */
+.intro .logo-lockup { animation: intro-rise 260ms var(--motion-out) both; }
+/* Botão laranja do H: afunda e volta com mola, como um buzz de boas-vindas. */
+.intro .logo-lockup__buzz { transform-box: fill-box; transform-origin: center; animation: logo-buzz 300ms var(--motion-spring) 260ms both; }
+@keyframes logo-buzz {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes intro-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Lista ordenada limpa, assente no fundo, sem caixas. */
+.intro__steps { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); max-width: 32ch; text-align: left; }
+.intro__step { display: grid; grid-template-columns: 2.4em 1fr; align-items: baseline; gap: var(--space-2); animation: intro-rise 260ms var(--motion-out) both; }
+.intro__step p { margin: 0; }
+/* Número em amarelo da paleta, com a fonte de destaque. */
+.intro__num { font-family: var(--font-display); color: var(--color-highlight); font-size: var(--text-md); }
+/* Cascata curta: cada passo entra um pouco depois do anterior. */
+.intro__step:nth-child(1) { animation-delay: 220ms; }
+.intro__step:nth-child(2) { animation-delay: 400ms; }
+.intro__step:nth-child(3) { animation-delay: 580ms; }
+
+/* Continuar: entra com mola. */
+.intro__continue { animation: intro-spring 280ms var(--motion-spring) both; }
+@keyframes intro-spring { from { opacity: 0; transform: translateY(8px) scale(0.95); } to { opacity: 1; transform: none; } }
+
+/* Ecrã inicial: entrada curta e suave depois de Continuar; não bloqueia cliques nem o campo do nome. */
+.home { animation: intro-rise 200ms var(--motion-out) both; }
+
+/* Movimento reduzido: tudo visível de imediato e sem movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .intro .logo-lockup, .intro .logo-lockup__buzz, .intro__step, .intro__continue, .home { animation: none !important; opacity: 1; transform: none; }
+}

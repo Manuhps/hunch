@@ -14,7 +14,8 @@ defineProps({ semNome: { type: Boolean, default: false } });
       <rect x="3" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
       <rect x="47" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
       <circle cx="32" cy="35" r="14" fill="#7E491B" />
-      <circle cx="32" cy="31" r="14" fill="#E99449" />
+      <!-- Botão laranja: na introdução faz um pequeno toque de mola de boas-vindas (CSS). -->
+      <circle class="logo-lockup__buzz" cx="32" cy="31" r="14" fill="#E99449" />
     </svg>
     <span v-if="!semNome" class="logo-lockup__name" aria-hidden="true">Hunch</span>
   </h1>
