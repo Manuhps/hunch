@@ -1,22 +1,46 @@
 <!--
   Logótipo do Hunch: o símbolo (um H geométrico com o botão de resposta laranja na barra do meio) e o nome "Hunch".
-  O conjunto é anunciado como uma só imagem com o nome "Hunch".
+  O símbolo é um botão: ao tocar, o botão central afunda e fica amarelo, as barras do H recuam para os lados
+  com mola e um anel amarelo expande para fora. Tudo em CSS; com movimento reduzido não há movimento.
 -->
 <script setup>
+import { ref } from 'vue';
+
 // Com "semNome", mostra só o símbolo, maior e centrado (usado no ecrã inicial).
 defineProps({ semNome: { type: Boolean, default: false } });
+
+// Número de toques: muda a chave do SVG, o que reinicia a animação de forma limpa a cada toque.
+const toques = ref(0);
+
+/** Dispara a animação do logótipo (pode ser repetida a qualquer momento, sem esperar pela anterior). */
+function tocar() {
+  toques.value += 1;
+}
 </script>
 
 <template>
-  <h1 class="logo logo-lockup" :class="{ 'logo-lockup--so-simbolo': semNome }" role="img" aria-label="Hunch">
-    <!-- Símbolo: duas hastes claras e o botão laranja com sombra ao centro. -->
-    <svg class="logo-lockup__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect x="3" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
-      <rect x="47" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
-      <circle cx="32" cy="35" r="14" fill="#7E491B" />
-      <!-- Botão laranja: na introdução faz um pequeno toque de mola de boas-vindas (CSS). -->
-      <circle class="logo-lockup__buzz" cx="32" cy="31" r="14" fill="#E99449" />
-    </svg>
+  <!-- O título tem o nome "Hunch" dado pelo botão; o nome visível fica escondido dos leitores de ecrã para não repetir. -->
+  <h1 class="logo logo-lockup" :class="{ 'logo-lockup--so-simbolo': semNome }">
+    <button type="button" class="logo-lockup__tap" aria-label="Hunch" @click="tocar">
+      <!-- A chave muda a cada toque para recomeçar as animações CSS do zero. -->
+      <svg
+        :key="toques"
+        class="logo-lockup__mark"
+        :class="{ 'logo-lockup__mark--tocado': toques > 0 }"
+        viewBox="0 0 64 64"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <!-- Anel amarelo que expande a partir do botão central (só visível durante a animação). -->
+        <circle class="logo-lockup__ring" cx="32" cy="31" r="14" fill="none" stroke="#E6CC41" stroke-width="3" />
+        <!-- Barras do H: recuam para os lados ao tocar. -->
+        <rect class="logo-lockup__bar logo-lockup__bar--esq" x="3" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
+        <rect class="logo-lockup__bar logo-lockup__bar--dir" x="47" y="5" width="14" height="54" rx="3" fill="#E8E6E3" />
+        <circle cx="32" cy="35" r="14" fill="#7E491B" />
+        <!-- Botão laranja: na introdução faz um buzz de boas-vindas; ao tocar afunda e fica amarelo. -->
+        <circle class="logo-lockup__buzz" cx="32" cy="31" r="14" fill="#E99449" />
+      </svg>
+    </button>
     <span v-if="!semNome" class="logo-lockup__name" aria-hidden="true">Hunch</span>
   </h1>
 </template>

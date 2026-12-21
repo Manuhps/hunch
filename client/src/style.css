@@ -499,3 +499,38 @@ input::placeholder { color: var(--color-text-3); }
 @media (prefers-reduced-motion: reduce) {
   .intro .logo-lockup, .intro .logo-lockup__buzz, .intro__step, .intro__continue, .home { animation: none !important; opacity: 1; transform: none; }
 }
+
+/* ---- Logótipo interativo: tocar no símbolo faz um buzz com anel amarelo ---- */
+
+/* Botão sem aspeto de botão: só o símbolo, com área de toque confortável e foco visível. */
+.logo-lockup__tap { display: inline-flex; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-radius: 8px; }
+.logo-lockup__tap:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 4px; }
+/* O anel pode sair dos limites do SVG sem ficar cortado. */
+.logo-lockup__mark { overflow: visible; }
+.logo-lockup__ring, .logo-lockup__bar, .logo-lockup__buzz { transform-box: fill-box; transform-origin: center; }
+/* Anel escondido fora da animação. */
+.logo-lockup__ring { opacity: 0; }
+
+/* Botão central: afunda logo para a sombra, fica amarelo e volta a laranja com mola. */
+.logo-lockup__mark--tocado .logo-lockup__buzz { animation: logo-tap-buzz 420ms var(--motion-spring) both; }
+@keyframes logo-tap-buzz {
+  0% { transform: translateY(4px); fill: #E6CC41; }
+  45% { transform: translateY(4px); fill: #E6CC41; }
+  100% { transform: translateY(0); fill: #E99449; }
+}
+/* Barras do H: recuam para os lados e voltam ao centro com mola. */
+.logo-lockup__mark--tocado .logo-lockup__bar--esq { animation: logo-tap-esq 380ms var(--motion-spring) both; }
+.logo-lockup__mark--tocado .logo-lockup__bar--dir { animation: logo-tap-dir 380ms var(--motion-spring) both; }
+@keyframes logo-tap-esq { 0% { transform: translateX(0); } 30% { transform: translateX(-3.5px); } 100% { transform: translateX(0); } }
+@keyframes logo-tap-dir { 0% { transform: translateX(0); } 30% { transform: translateX(3.5px); } 100% { transform: translateX(0); } }
+/* Anel amarelo sólido: expande para fora e desaparece (sem brilho nem desfoque). */
+.logo-lockup__mark--tocado .logo-lockup__ring { animation: logo-tap-ring 520ms var(--motion-out) both; }
+@keyframes logo-tap-ring { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+
+/* Movimento reduzido: sem deslocações nem anel; o toque não mexe no logótipo. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-lockup__mark--tocado .logo-lockup__buzz,
+  .logo-lockup__mark--tocado .logo-lockup__bar,
+  .logo-lockup__mark--tocado .logo-lockup__ring { animation: none !important; transform: none; }
+  .logo-lockup__ring { opacity: 0; }
+}
