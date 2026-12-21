@@ -35,6 +35,8 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
           <RulesLink />
     </header>
     <h2>Folha de pontos</h2>
+    <!-- Indica o tema jogado na partida quando foi escolhido um tema específico. -->
+    <p v-if="s.theme && s.theme !== 'geral'" class="muted small">Tema da partida: {{ s.themeLabel }}</p>
 
     <div class="tabwrap">
       <span v-if="winners.length" class="tab">Vencedor: {{ winnerLabel }}</span>

@@ -74,8 +74,8 @@ async function waitForServer() {
 
 async function main() {
   const health = await waitForServer();
-  assert.equal(health.questions, 150);
-  step('servidor arrancou com 150 perguntas');
+  assert.equal(health.questions, 241);
+  step('servidor arrancou com 241 perguntas');
 
   const page = await fetch(URL_BASE + '/');
   if (page.ok && (page.headers.get('content-type') || '').includes('text/html')) step('o servidor serve a app Vue compilada em /');

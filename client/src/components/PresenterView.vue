@@ -35,7 +35,7 @@ function close() {
     <div class="tabwrap">
       <span class="tab">Apresentador</span>
       <div class="card">
-        <p class="muted small">{{ q.tema }} · {{ DIFFICULTY_LABEL[q.dificuldade] || q.dificuldade }}</p>
+        <p class="muted small">{{ q.temaLabel || q.tema }} · {{ DIFFICULTY_LABEL[q.dificuldade] || q.dificuldade }}</p>
         <p class="muted small label">Pergunta</p>
         <p class="question">{{ q.pergunta }}</p>
         <p class="muted small label">Resposta</p>

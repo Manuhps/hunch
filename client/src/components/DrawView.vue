@@ -45,6 +45,8 @@ onBeforeUnmount(() => {
           <RulesLink />
     </header>
     <h2>Quem vai apresentar?</h2>
+    <!-- Mostra o tema da partida quando não está em "Geral". -->
+    <p v-if="s.theme && s.theme !== 'geral'" class="muted small">Tema: {{ s.themeLabel }}</p>
     <div class="draw__name" :class="{ 'draw__name--revealed': revealed }">{{ shown }}</div>
     <p v-if="revealed && s.isPresenter" class="status status--you">És tu! Prepara-te para ler a pergunta.</p>
     <p v-else-if="revealed" class="status">{{ s.presenterName }} vai ler a pergunta.</p>

@@ -4,7 +4,7 @@
  * são permitidas. As mudanças feitas por temporizadores (fim do sorteio, pistas, ronda seguinte) chamam
  * onChange para a camada de rede as enviar aos jogadores.
  */
-import { pickQuestions, randomItem } from './questions.js';
+import { DEFAULT_THEME, filterBankByTheme, listThemes, pickQuestions, randomItem, themeLabel } from './questions.js';
 
 /** Fases da sala, pela ordem em que acontecem numa partida. */
 export const PHASES = Object.freeze({
@@ -41,6 +41,7 @@ export class Room {
     this.players = new Map(); // id -> { id, name, ready, connected, score, joinedAt }
     this.hostId = null;
     this.phase = PHASES.LOBBY;
+    this.theme = DEFAULT_THEME; // tema escolhido pelo anfitrião ('geral' por omissão)
     this.round = 0;
     this.drawCount = 0; // número de sorteios feitos; o ecrã do sorteio recomeça a animação quando muda
     this.usedQuestionIds = new Set(); // perguntas já usadas em todas as partidas desta sala
@@ -137,6 +138,31 @@ export class Room {
     return this.phase === PHASES.LOBBY && this.readyCount() >= this.config.minPlayers;
   }
 
+  /** Lista de temas válidos para esta sala (apenas categorias com perguntas suficientes para uma partida). */
+  availableThemes() {
+    return listThemes(this.bank, this.config.rounds);
+  }
+
+  /**
+   * Altera o tema da sala. Só o anfitrião pode mudar o tema, apenas no lobby (entre partidas),
+   * e o valor é validado contra a lista real de categorias do banco.
+   */
+  setTheme(requesterId, theme) {
+    this._requireHost(requesterId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes mudar o tema na sala de espera.');
+    }
+    if (typeof theme !== 'string') {
+      throw new GameError('INVALID_THEME', 'Escolhe um tema válido.');
+    }
+    const clean = theme.trim();
+    const match = this.availableThemes().find((t) => t.id === clean);
+    if (!match) {
+      throw new GameError('INVALID_THEME', 'Esse tema não existe ou não tem perguntas suficientes.');
+    }
+    this.theme = match.id;
+  }
+
   // ---------- match flow ----------
 
   /** Começa a partida: só o anfitrião, e só com jogadores prontos suficientes. Reinicia pontos e histórico. */
@@ -165,9 +191,13 @@ export class Room {
     this._startRound(this._takeQuestion());
   }
 
-  /** Uma pergunta ainda não usada nesta partida, evitando também, enquanto possível, as de partidas anteriores. */
+  /**
+   * Uma pergunta do tema escolhido ainda não usada nesta partida, evitando também, enquanto possível,
+   * as de partidas anteriores na mesma sala.
+   */
   _takeQuestion() {
-    const [question] = pickQuestions(this.bank, {
+    const pool = filterBankByTheme(this.bank, this.theme);
+    const [question] = pickQuestions(pool, {
       count: 1,
       usedIds: this.usedQuestionIds,
       exclude: this.matchQuestionIds,
@@ -175,9 +205,12 @@ export class Room {
     });
     this.matchQuestionIds.add(question.id);
     this.usedQuestionIds.add(question.id);
-    if (this.usedQuestionIds.size >= this.bank.length) {
-      // Banco todo usado: recomeça, mas mantém excluídas as perguntas desta partida.
-      this.usedQuestionIds = new Set(this.matchQuestionIds);
+    // Quando todas as perguntas deste tema já foram usadas, limpa apenas os ids deste tema para recomeçar,
+    // mantendo excluídas as perguntas já usadas na partida atual e preservando o histórico dos outros temas.
+    if (pool.every((q) => this.usedQuestionIds.has(q.id))) {
+      for (const q of pool) {
+        if (!this.matchQuestionIds.has(q.id)) this.usedQuestionIds.delete(q.id);
+      }
     }
     return question;
   }
@@ -464,6 +497,7 @@ export class Room {
     if (q && (inRound || this.phase === PHASES.ROUND_END)) {
       question = {
         tema: q.data.tema,
+        temaLabel: themeLabel(q.data.tema),
         dificuldade: q.data.dificuldade,
         buzzOpen: q.buzzOpen,
         buzzedBy: q.buzzedBy,
@@ -514,6 +548,9 @@ export class Room {
       readyCount: this.readyCount(),
       minPlayers: this.config.minPlayers,
       canStart: this.canStart(),
+      theme: this.theme,
+      themeLabel: themeLabel(this.theme),
+      themes: this.availableThemes(),
       round: this.round,
       totalRounds: this.config.rounds,
       maxConsecutiveAttempts: this.config.maxConsecutiveAttempts,

@@ -130,7 +130,7 @@ test('validateHintStyle throws with every problem listed', () => {
 
 test('every hint in the real bank is true, narrower than the one before, and has no leak', () => {
   const bank = JSON.parse(readFileSync(bankPath, 'utf8'));
-  assert.equal(bank.length, 150);
+  assert.equal(bank.length, 241);
   const bad = [];
   for (const item of bank) {
     for (const f of ['pista1', 'pista2', 'pista3']) {

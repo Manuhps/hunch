@@ -49,7 +49,7 @@ function press() {
 
     <PresenterAway />
 
-    <p class="muted center small">Tema: {{ q.tema }}</p>
+    <p class="muted center small">Tema: {{ q.temaLabel || q.tema }}</p>
     <TimerBadge />
     <AnswerCountdown />
     <p v-if="q.hintsUnlocked > 0" class="center small">

@@ -72,6 +72,28 @@ async function share() {
       </div>
     </div>
 
+    <!-- Escolha de tema: o anfitrião escolhe no lobby; os outros jogadores veem o tema escolhido em tempo real. -->
+    <h3>Tema</h3>
+    <div v-if="s.isHost" class="themes" role="radiogroup" aria-label="Tema da partida">
+      <button
+        v-for="t in s.themes"
+        :key="t.id"
+        type="button"
+        role="radio"
+        class="theme-chip"
+        :class="{ 'theme-chip--active': s.theme === t.id }"
+        :aria-checked="s.theme === t.id"
+        @click="actions.setTheme(t.id)"
+      >
+        <span>{{ t.label }}</span>
+        <small class="theme-chip__count">{{ t.count }}</small>
+      </button>
+    </div>
+    <div v-else class="theme-readonly">
+      <span class="theme-readonly__label">{{ s.themeLabel }}</span>
+      <span class="muted small">Escolhido pelo anfitrião</span>
+    </div>
+
     <!-- Lista de jogadores -->
     <h3>Jogadores</h3>
     <ul class="list">
