@@ -30,7 +30,8 @@ const isLast = computed(() => s.value.round >= s.value.totalRounds);
       </div>
     </div>
 
-    <RankingList :ranking="s.ranking" :you="s.you" />
+    <!-- Passa quem ganhou a ronda para animar o +1 na tabela de classificação. -->
+    <RankingList :ranking="s.ranking" :you="s.you" :winner-id="last.winnerId || ''" />
     <p class="muted small">{{ isLast ? 'A calcular o pódio…' : 'A próxima ronda vai começar…' }}</p>
   </section>
 </template>

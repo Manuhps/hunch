@@ -6,6 +6,7 @@ import RulesLink from './RulesLink.vue';
 import { computed } from 'vue';
 import { actions, store } from '../store.js';
 import { podiumLevel } from '../podium.js';
+import AnimatedScore from './AnimatedScore.vue';
 
 // Folha de pontos: uma linha por jogador, uma coluna por ronda e o total.
 const s = computed(() => store.state);
@@ -55,7 +56,7 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
               <span v-if="wonBy.get(r) === p.id" class="mk" aria-label="ronda ganha">1</span>
               <span v-else class="dot" aria-label="sem ponto">·</span>
             </td>
-            <td class="sheet__total">{{ p.score }}</td>
+            <td class="sheet__total"><AnimatedScore :value="p.score" /></td>
           </tr>
         </tbody>
       </table>

@@ -82,6 +82,7 @@ function press() {
     </div>
     <p v-if="mode === 'open'" class="status status--open">Botões abertos</p>
 
-    <RankingList :ranking="s.ranking" :you="s.you" compact />
+    <!-- Passa quem carregou primeiro para destacar suavemente a sua linha na classificação. -->
+    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" compact />
   </section>
 </template>

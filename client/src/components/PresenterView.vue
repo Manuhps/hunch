@@ -84,6 +84,7 @@ function close() {
     <button class="btn btn--ghost" @click="close">Fechar pergunta</button>
 
     <h3>Classificação</h3>
-    <RankingList :ranking="s.ranking" :you="s.you" compact />
+    <!-- Passa quem carregou primeiro para destacar suavemente a sua linha na classificação. -->
+    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" compact />
   </section>
 </template>
