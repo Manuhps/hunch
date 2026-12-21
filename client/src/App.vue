@@ -18,7 +18,7 @@ import PrivacyView from './components/PrivacyView.vue';
 import TermsView from './components/TermsView.vue';
 import LoadingView from './components/LoadingView.vue';
 
-// Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Continuar".
+// Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Entrar".
 const introDone = ref(false);
 
 // Ecrã atual. Na pergunta, o apresentador e os jogadores veem ecrãs diferentes.

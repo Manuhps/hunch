@@ -464,7 +464,7 @@ input::placeholder { color: var(--color-text-3); }
   transition: background-color var(--motion-fast) ease-out;
 }
 
-/* ---- Introdução coreografada: logótipo, passos 01/02/03 em cascata e botão Continuar ---- */
+/* ---- Introdução coreografada: logótipo, passos 01/02/03 em cascata e botão Entrar ---- */
 
 /* Logótipo: sobe um pouco e aparece. */
 .intro .logo-lockup { animation: intro-rise 260ms var(--motion-out) both; }
@@ -488,11 +488,11 @@ input::placeholder { color: var(--color-text-3); }
 .intro__step:nth-child(2) { animation-delay: 400ms; }
 .intro__step:nth-child(3) { animation-delay: 580ms; }
 
-/* Continuar: entra com mola. */
+/* Entrar: entra com mola. */
 .intro__continue { animation: intro-spring 280ms var(--motion-spring) both; }
 @keyframes intro-spring { from { opacity: 0; transform: translateY(8px) scale(0.95); } to { opacity: 1; transform: none; } }
 
-/* Ecrã inicial: entrada curta e suave depois de Continuar; não bloqueia cliques nem o campo do nome. */
+/* Ecrã inicial: entrada curta e suave depois de Entrar; não bloqueia cliques nem o campo do nome. */
 .home { animation: intro-rise 200ms var(--motion-out) both; }
 
 /* Movimento reduzido: tudo visível de imediato e sem movimento. */
@@ -544,3 +544,7 @@ input::placeholder { color: var(--color-text-3); }
 .intro__num { font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; }
 /* As partes do nome herdam a cor clara do título (a regra antiga .logo span pintava-as de laranja). */
 .logo-lockup .logo-lockup__name span { color: inherit; }
+
+/* Hierarquia dos passos da introdução: frase curta em destaque, resto em texto secundário legível. */
+.intro__step p { color: var(--color-text); }
+.intro__step strong { color: var(--color-heading); font-weight: var(--weight-bold); }

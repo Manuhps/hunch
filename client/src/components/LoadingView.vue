@@ -1,7 +1,7 @@
 <!--
   Ecrã de entrada, mostrado quando a app abre: o logótipo do Hunch e uma breve explicação do jogo.
   Fica visível até o servidor estar ligado e durante pelo menos 1,2 s, para não piscar; depois mostra o botão
-  "Continuar". Se a ligação falhar, mostra uma mensagem calma e a opção de tentar de novo.
+  "Entrar". Se a ligação falhar, mostra uma mensagem calma e a opção de tentar de novo.
 -->
 <script setup>
 import LogoHunch from './LogoHunch.vue';
@@ -48,9 +48,9 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
     <LogoHunch decodificar />
     <!-- Como se joga, em 3 passos numerados que entram em cascata (só CSS). -->
     <ol class="intro__steps">
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p>Em cada ronda, um jogador é sorteado para apresentar e lê uma pergunta em voz alta.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p>Os outros carregam no botão para responder e têm 3 segundos para dizer a resposta.</p></li>
-      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p>O apresentador decide se está certa: quem acertar ganha 1 ponto, em 5 rondas.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[0] }}</span><p><strong>Sai o apresentador.</strong> Em cada ronda, um de vocês lê a pergunta em voz alta.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p><strong>Quem for mais rápido carrega.</strong> Só tens 3 segundos para responder.</p></li>
+      <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p><strong>Certa vale 1 ponto.</strong> São 5 rondas até descobrir quem ganha.</p></li>
     </ol>
 
     <div class="intro__action" aria-live="polite">
@@ -58,7 +58,7 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
         <p class="muted">Não foi possível ligar ao servidor. Verifica a ligação à internet.</p>
         <button class="btn" @click="retryConnection()">Tentar de novo</button>
       </template>
-      <button v-else-if="canContinue" class="btn btn--primary intro__fade intro__continue" @click="emit('continue')">Continuar</button>
+      <button v-else-if="canContinue" class="btn btn--primary intro__fade intro__continue" @click="emit('continue')">Entrar</button>
       <p v-else class="muted intro__status"><span class="intro__bar" aria-hidden="true"></span>A ligar ao servidor…</p>
     </div>
   </section>

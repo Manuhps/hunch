@@ -36,7 +36,7 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ## 3. Mapa de ecrãs e estados
 
 ### 3.1 Introdução
-- Três frases sobre o jogo e botão **Continuar**.
+- Três frases sobre o jogo e botão **Entrar**.
 - Erro de ligação com **Tentar de novo**.
 - Jogador a regressar: salta a introdução e mostra "A voltar à sala…".
 
