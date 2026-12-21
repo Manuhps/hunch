@@ -108,6 +108,11 @@ Regras importantes:
 | `bank.test.js` | Integridade do banco de perguntas |
 | `podium.test.js` | Regras do pódio na folha de pontos |
 | `rejoin-errada.test.js` | Voltar à sala depois de recarregar e aviso "Errada" de 2 s |
+| `themes.test.js` | Temas: só o anfitrião muda, validação, filtro por tema e mínimo de 15 por tema |
+| `motion.test.js` | Movimento reduzido, contagem de pontos e text decode |
+| `security.test.js` | Ficheiros ocultos, cabeçalhos, rate limiting, limite de salas, origem, payloads e ações forjadas |
+
+No total são 93 testes.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`.
 
@@ -120,11 +125,12 @@ Postura atual:
 - O nome do jogador é limpo e cortado a um tamanho máximo (`MAX_NAME_LENGTH` em `Room.js`).
 - As ações do apresentador e do anfitrião são validadas no servidor contra o papel do jogador na sala.
 
-Checklist da revisão de segurança (**Planeado**):
+Revisão de segurança (feita, `server/src/security.js` e `server/test/security.test.js`):
 
-- [ ] Um jogador não consegue fingir ser apresentador ou anfitrião.
-- [ ] Limite de frequência para `buzz:press` e outros eventos (spam).
-- [ ] Nomes com HTML ou scripts são mostrados como texto.
-- [ ] Limites de salas e de ligações por IP.
-- [ ] Cabeçalhos de segurança HTTP e CORS.
-- [ ] Dependências sem vulnerabilidades conhecidas (`npm audit`).
+- [x] Um jogador não consegue fingir ser apresentador ou anfitrião (testado com sockets reais).
+- [x] Rate limiting: 120 pedidos HTTP por minuto por IP, 10 salas por minuto por IP e 40 eventos em 10 s por ligação, sem atrasar um buzz normal.
+- [x] Nomes com HTML ou scripts são mostrados como texto (não há `v-html` nem `innerHTML` no cliente).
+- [x] Limite de 500 salas em memória e de 20 ligações simultâneas por IP; mensagens Socket.IO até 16 KB.
+- [x] Cabeçalhos de segurança HTTP (CSP estrita, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS em HTTPS), sem `X-Powered-By`, e verificação da origem no Socket.IO.
+- [x] Ficheiros ocultos (`.git`, `.env`) devolvem 404; os erros nunca mostram stack traces ao cliente.
+- [x] Dependências sem vulnerabilidades conhecidas (`npm audit`).

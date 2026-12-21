@@ -36,7 +36,8 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ## 3. Mapa de ecrãs e estados
 
 ### 3.1 Introdução
-- Três frases sobre o jogo e botão **Entrar**.
+![Introdução](screenshots/introducao.png)
+- Logótipo com text decode em «Hunch», três passos numerados `01`, `02` e `03` (Opção B) e botão **Entrar**.
 - Erro de ligação com **Tentar de novo**.
 - Jogador a regressar: salta a introdução e mostra "A voltar à sala…".
 
@@ -49,7 +50,7 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ![Sala de espera](screenshots/sala-de-espera.png)
 - Código da sala e **Copiar link**; lista de jogadores com estado (À espera / Pronto), anfitrião e "Tu".
 - **Começar partida** bloqueado até haver pelo menos 2 jogadores prontos.
-- **Em curso:** seletor de tema para o anfitrião ("Geral" por defeito) e vista só de leitura do tema para os outros jogadores.
+- Seletor de tema para o anfitrião ("Geral" por defeito) e vista só de leitura do tema para os outros jogadores.
 
 ### 3.4 Jogo: vista do apresentador
 ![Apresentador](screenshots/apresentador.png)
@@ -59,7 +60,9 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 - Lista de tentativas seguidas por jogador.
 
 ### 3.5 Jogo: vista do jogador
-![Jogador](screenshots/jogador-errada.png)
+![Jogador](screenshots/jogador-primeiro.png)
+
+Outro estado: [aviso «Errada»](screenshots/jogador-errada.png).
 - Botão de buzz pronto (laranja) e botão fechado.
 - Carregou primeiro: contagem de 3 s para responder; depois "à espera da avaliação do apresentador".
 - Outro jogador carregou primeiro: "<Nome> carregou primeiro".
@@ -75,7 +78,7 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ### 3.7 Páginas informativas
 - `/regras` ([captura](screenshots/regras.png)), `/privacidade` e `/termos`. Abrem sem tirar o jogador da sala.
 
-## 4. Microinterações e motion design (Planeado)
+## 4. Microinterações e motion design (implementado)
 
 Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers-reduced-motion` ativo não há movimento.
 
@@ -83,10 +86,11 @@ Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers
 - Pontos sobem a contar quando alguém acerta.
 - A linha de quem carregou primeiro destaca-se a partir da posição onde estava.
 - Nenhuma animação obriga a esperar que acabe.
+- Introdução: o logótipo faz o buzz completo 1 vez ao abrir (botão amarelo, anel amarelo e barras do H com mola) e «Hunch», `01`, `02` e `03` descodificam em sequência.
+- Tocar no símbolo do logótipo repete o buzz em qualquer ecrã.
 
 ## 5. Evolução futura (ideias, não implementadas)
 
-- Jogar por temas (em curso).
 - Som opcional com botão para ligar e desligar.
 - Desempate final quando há empate no 1.º lugar.
 - Domínio próprio.
