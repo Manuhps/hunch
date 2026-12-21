@@ -112,3 +112,40 @@ export function randomItem(items, rng = Math.random) {
   if (items.length === 0) return undefined;
   return items[Math.floor(rng() * items.length)];
 }
+
+/** Tema por omissão: junta todas as perguntas do banco. */
+export const DEFAULT_THEME = 'geral';
+
+/**
+ * Formata o nome de um tema para mostrar na interface (primeira letra maiúscula em pt-PT).
+ * Ex.: "ciência" -> "Ciência", "Portugal" -> "Portugal", "geral" -> "Geral".
+ */
+export function themeLabel(theme) {
+  const clean = String(theme ?? '').trim();
+  if (!clean) return 'Geral';
+  return clean.charAt(0).toLocaleUpperCase('pt-PT') + clean.slice(1);
+}
+
+/**
+ * Devolve os temas jogáveis a partir do banco de perguntas: "Geral" primeiro, seguido das categorias
+ * ordenadas alfabeticamente em pt-PT que tenham pelo menos minQuestions perguntas.
+ */
+export function listThemes(bank, minQuestions = 1) {
+  const counts = new Map();
+  for (const q of bank) {
+    counts.set(q.tema, (counts.get(q.tema) ?? 0) + 1);
+  }
+  const categories = [...counts.entries()]
+    .filter(([, count]) => count >= minQuestions)
+    .map(([id, count]) => ({ id, label: themeLabel(id), count }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'pt'));
+  return [{ id: DEFAULT_THEME, label: themeLabel(DEFAULT_THEME), count: bank.length }, ...categories];
+}
+
+/**
+ * Filtra o banco pelo tema escolhido. Para "geral", devolve todas as perguntas.
+ */
+export function filterBankByTheme(bank, theme) {
+  if (!theme || theme === DEFAULT_THEME) return bank;
+  return bank.filter((q) => q.tema === theme);
+}

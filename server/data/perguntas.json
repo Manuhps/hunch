@@ -1498,5 +1498,915 @@
     "pista1": "É um homem nascido no século XIX.",
     "pista2": "É escocês, nascido na década de 1840.",
     "pista3": "Tem 3 palavras (9, 6 e 4 letras) e começa por «A»."
+  },
+  {
+    "id": 151,
+    "pergunta": "Em que desporto se disputa o torneio de Wimbledon?",
+    "resposta": "Ténis",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um desporto de raquete jogado em campo dividido por uma rede.",
+    "pista2": "Este torneio joga-se em relva, em Londres.",
+    "pista3": "Começa por «T» e tem 5 letras."
+  },
+  {
+    "id": 152,
+    "pergunta": "Que nadador norte-americano ganhou 23 medalhas de ouro olímpicas?",
+    "resposta": "Michael Phelps",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um atleta olímpico dos Estados Unidos.",
+    "pista2": "Competiu em cinco edições dos Jogos Olímpicos, entre 2000 e 2016.",
+    "pista3": "Tem 2 palavras (7 e 6 letras) e começa por «M»."
+  },
+  {
+    "id": 153,
+    "pergunta": "Em que desporto se usa o termo «strike» quando caem todos os pinos de uma vez?",
+    "resposta": "Bowling",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um jogo praticado em pista interior com uma bola pesada.",
+    "pista2": "O objetivo é derrubar dez pinos alinhados no fundo da pista.",
+    "pista3": "Começa por «B» e tem 7 letras."
+  },
+  {
+    "id": 154,
+    "pergunta": "Quantos minutos dura cada parte regulamentar de um jogo de futebol?",
+    "resposta": "45",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Tem 2 algarismos.",
+    "pista2": "Está entre 40 e 50.",
+    "pista3": "Está entre 43 e 47 e termina em 5."
+  },
+  {
+    "id": 155,
+    "pergunta": "Em que país nasceu o judo?",
+    "resposta": "Japão",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Fica no leste da Ásia.",
+    "pista2": "É um arquipélago no Oceano Pacífico.",
+    "pista3": "Começa por «J» e tem 5 letras."
+  },
+  {
+    "id": 156,
+    "pergunta": "Que corredor jamaicano detém o recorde mundial dos 100 metros rasos?",
+    "resposta": "Usain Bolt",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um velocista das Caraíbas.",
+    "pista2": "Brilhou nos Jogos Olímpicos de 2008, 2012 e 2016.",
+    "pista3": "Tem 2 palavras (5 e 4 letras) e começa por «U»."
+  },
+  {
+    "id": 157,
+    "pergunta": "Quem pintou «A Rapariga com Brinco de Pérola»?",
+    "resposta": "Johannes Vermeer",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor europeu do século XVII.",
+    "pista2": "Pertence à Idade de Ouro dos Países Baixos.",
+    "pista3": "Tem 2 palavras (8 e 7 letras) e começa por «J»."
+  },
+  {
+    "id": 158,
+    "pergunta": "Em que museu de Paris está exposta a Mona Lisa?",
+    "resposta": "Louvre",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "Fica na margem direita do rio Sena, em França.",
+    "pista2": "Tem uma pirâmide de vidro no pátio principal.",
+    "pista3": "Começa por «L» e tem 6 letras."
+  },
+  {
+    "id": 159,
+    "pergunta": "Quem pintou a série «Nenúfares» e «Impressão, Nascer do Sol»?",
+    "resposta": "Claude Monet",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor francês do século XIX.",
+    "pista2": "Foi um dos fundadores do movimento impressionista.",
+    "pista3": "Tem 2 palavras (6 e 5 letras) e começa por «C»."
+  },
+  {
+    "id": 160,
+    "pergunta": "Quem pintou «O Nascimento de Vénus»?",
+    "resposta": "Sandro Botticelli",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor italiano do Renascimento.",
+    "pista2": "Trabalhou sobretudo em Florença no século XV.",
+    "pista3": "Tem 2 palavras (6 e 10 letras) e começa por «S»."
+  },
+  {
+    "id": 161,
+    "pergunta": "Que arquiteto catalão projetou a Sagrada Família?",
+    "resposta": "Antoni Gaudí",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um arquiteto espanhol da viragem do século XIX para o XX.",
+    "pista2": "É a principal figura do modernismo catalão em Barcelona.",
+    "pista3": "Tem 2 palavras (6 e 5 letras) e começa por «A»."
+  },
+  {
+    "id": 162,
+    "pergunta": "Quem pintou «As Meninas», obra exposta no Museu do Prado?",
+    "resposta": "Diego Velázquez",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um pintor espanhol do século XVII.",
+    "pista2": "Foi o pintor da corte do rei Filipe IV de Espanha.",
+    "pista3": "Tem 2 palavras (5 e 9 letras) e começa por «D»."
+  },
+  {
+    "id": 163,
+    "pergunta": "Quem esculpiu «O Pensador»?",
+    "resposta": "Auguste Rodin",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É um escultor europeu do século XIX.",
+    "pista2": "Nasceu em França e é um dos pais da escultura moderna.",
+    "pista3": "Tem 2 palavras (7 e 5 letras) e começa por «A»."
+  },
+  {
+    "id": 164,
+    "pergunta": "Que pintora mexicana ficou célebre pelos seus autorretratos?",
+    "resposta": "Frida Kahlo",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "É uma artista da América Latina do século XX.",
+    "pista2": "Nasceu na Cidade do México e pintava muitas vezes a própria imagem.",
+    "pista3": "Tem 2 palavras (5 e 5 letras) e começa por «F»."
+  },
+  {
+    "id": 165,
+    "pergunta": "Em que ano começou a Revolução Francesa?",
+    "resposta": "1789",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XVIII.",
+    "pista2": "É um ano da década de 1780.",
+    "pista3": "Está depois de 1786 e antes de 1791 e termina em 9."
+  },
+  {
+    "id": 166,
+    "pergunta": "Que rainha do Egito antigo se aliou a Júlio César e a Marco António?",
+    "resposta": "Cleópatra",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi uma governante do norte de África na Antiguidade.",
+    "pista2": "Foi a última soberana ativa do Egito ptolemaico.",
+    "pista3": "Começa por «C» e tem 9 letras."
+  },
+  {
+    "id": 167,
+    "pergunta": "Que civilização pré-colombiana construiu a cidade de Machu Picchu?",
+    "resposta": "Incas",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Era um império da América do Sul.",
+    "pista2": "Estendia-se ao longo da cordilheira dos Andes, com capital em Cusco.",
+    "pista3": "Começa por «I» e tem 5 letras."
+  },
+  {
+    "id": 168,
+    "pergunta": "Em que ano afundou o Titanic?",
+    "resposta": "1912",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1910.",
+    "pista3": "Está depois de 1910 e antes de 1914 e termina em 2."
+  },
+  {
+    "id": 169,
+    "pergunta": "Quem foi o primeiro presidente dos Estados Unidos da América?",
+    "resposta": "George Washington",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi um líder político da América do Norte no século XVIII.",
+    "pista2": "Comandou o exército na guerra da independência e dá nome à capital do país.",
+    "pista3": "Tem 2 palavras (6 e 10 letras) e começa por «G»."
+  },
+  {
+    "id": 170,
+    "pergunta": "Em que ano ocorreu a Revolução de Outubro na Rússia?",
+    "resposta": "1917",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1910.",
+    "pista3": "Está depois de 1915 e antes de 1919 e termina em 7."
+  },
+  {
+    "id": 171,
+    "pergunta": "Que líder sul-africano esteve preso 27 anos e chegou a presidente em 1994?",
+    "resposta": "Nelson Mandela",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi um político africano do século XX.",
+    "pista2": "Lutou contra o apartheid e recebeu o Nobel da Paz em 1993.",
+    "pista3": "Tem 2 palavras (6 e 7 letras) e começa por «N»."
+  },
+  {
+    "id": 172,
+    "pergunta": "Que tratado de 1494 dividiu as terras descobertas entre Portugal e Castela?",
+    "resposta": "Tratado de Tordesilhas",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Foi um acordo diplomático ibérico do século XV.",
+    "pista2": "Foi assinado numa vila espanhola perto de Valladolid.",
+    "pista3": "Tem 3 palavras (7, 2 e 11 letras) e começa por «T»."
+  },
+  {
+    "id": 173,
+    "pergunta": "Quem escreveu o romance «Os Maias»?",
+    "resposta": "Eça de Queirós",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um escritor português do século XIX.",
+    "pista2": "É o principal nome do realismo em Portugal.",
+    "pista3": "Tem 3 palavras (3, 2 e 7 letras) e começa por «E»."
+  },
+  {
+    "id": 174,
+    "pergunta": "Que escritor português recebeu o Prémio Nobel da Literatura em 1998?",
+    "resposta": "José Saramago",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um romancista português do século XX.",
+    "pista2": "Escreveu «Memorial do Convento» e «Ensaio sobre a Cegueira».",
+    "pista3": "Tem 2 palavras (4 e 8 letras) e começa por «J»."
+  },
+  {
+    "id": 175,
+    "pergunta": "Quem criou os heterónimos Alberto Caeiro, Ricardo Reis e Álvaro de Campos?",
+    "resposta": "Fernando Pessoa",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É um poeta português do século XX.",
+    "pista2": "Nasceu em Lisboa e escreveu «Mensagem».",
+    "pista3": "Tem 2 palavras (8 e 6 letras) e começa por «F»."
+  },
+  {
+    "id": 176,
+    "pergunta": "Quem escreveu «A Metamorfose»?",
+    "resposta": "Franz Kafka",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor europeu de língua alemã do início do século XX.",
+    "pista2": "Nasceu em Praga e escreveu também «O Processo».",
+    "pista3": "Tem 2 palavras (5 e 5 letras) e começa por «F»."
+  },
+  {
+    "id": 177,
+    "pergunta": "Quem escreveu «Orgulho e Preconceito»?",
+    "resposta": "Jane Austen",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É uma escritora britânica da viragem do século XVIII para o XIX.",
+    "pista2": "Escreveu também «Sensibilidade e Bom Senso» e «Emma».",
+    "pista3": "Tem 2 palavras (4 e 6 letras) e começa por «J»."
+  },
+  {
+    "id": 178,
+    "pergunta": "Quem escreveu «Moby Dick»?",
+    "resposta": "Herman Melville",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor norte-americano do século XIX.",
+    "pista2": "Serviu em navios baleeiros no Pacífico antes de publicar o romance.",
+    "pista3": "Tem 2 palavras (6 e 8 letras) e começa por «H»."
+  },
+  {
+    "id": 179,
+    "pergunta": "Quem escreveu «Os Miseráveis»?",
+    "resposta": "Victor Hugo",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É um escritor francês do século XIX.",
+    "pista2": "Escreveu também «Nossa Senhora de Paris».",
+    "pista3": "Tem 2 palavras (6 e 4 letras) e começa por «V»."
+  },
+  {
+    "id": 180,
+    "pergunta": "Quem escreveu «Frankenstein»?",
+    "resposta": "Mary Shelley",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "É uma escritora inglesa do século XIX.",
+    "pista2": "Publicou o romance em 1818, quando tinha apenas vinte anos.",
+    "pista3": "Tem 2 palavras (4 e 7 letras) e começa por «M»."
+  },
+  {
+    "id": 181,
+    "pergunta": "Qual é a montanha mais alta de Portugal, incluindo as ilhas?",
+    "resposta": "Montanha do Pico",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica num arquipélago português no Atlântico.",
+    "pista2": "É um vulcão nos Açores com 2351 metros de altitude.",
+    "pista3": "Tem 3 palavras (8, 2 e 4 letras) e começa por «M»."
+  },
+  {
+    "id": 182,
+    "pergunta": "Que cidade portuguesa é conhecida como a «cidade dos arcebispos»?",
+    "resposta": "Braga",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no norte de Portugal.",
+    "pista2": "É capital de distrito no Minho e tem o santuário do Bom Jesus.",
+    "pista3": "Começa por «B» e tem 5 letras."
+  },
+  {
+    "id": 183,
+    "pergunta": "Qual é a universidade mais antiga de Portugal?",
+    "resposta": "Universidade de Coimbra",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica na região Centro do país.",
+    "pista2": "Foi fundada por D. Dinis em 1290 e fica junto ao Mondego.",
+    "pista3": "Tem 3 palavras (12, 2 e 7 letras) e começa por «U»."
+  },
+  {
+    "id": 184,
+    "pergunta": "Em que cidade portuguesa fica a Torre dos Clérigos?",
+    "resposta": "Porto",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica no norte de Portugal, junto ao Atlântico.",
+    "pista2": "Situa-se na foz do rio Douro e é a segunda maior cidade do país.",
+    "pista3": "Começa por «P» e tem 5 letras."
+  },
+  {
+    "id": 185,
+    "pergunta": "Qual é o arquipélago português composto por nove ilhas?",
+    "resposta": "Açores",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "É uma região autónoma portuguesa no Oceano Atlântico.",
+    "pista2": "A sua maior ilha é São Miguel, com capital em Ponta Delgada.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 186,
+    "pergunta": "Qual é a capital do distrito mais a sul de Portugal continental?",
+    "resposta": "Faro",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica no sul de Portugal.",
+    "pista2": "É a capital do Algarve e fica junto à Ria Formosa.",
+    "pista3": "Começa por «F» e tem 4 letras."
+  },
+  {
+    "id": 187,
+    "pergunta": "Que género musical português foi classificado Património Cultural Imaterial da Humanidade em 2011?",
+    "resposta": "Fado",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "É uma tradição musical urbana de Portugal.",
+    "pista2": "É acompanhado habitualmente pela guitarra portuguesa.",
+    "pista3": "Começa por «F» e tem 4 letras."
+  },
+  {
+    "id": 188,
+    "pergunta": "Em que ano Portugal aderiu à Comunidade Económica Europeia?",
+    "resposta": "1986",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1980.",
+    "pista3": "Está depois de 1984 e antes de 1988 e termina em 6."
+  },
+  {
+    "id": 189,
+    "pergunta": "Que ponte suspensa liga Lisboa a Almada sobre o rio Tejo?",
+    "resposta": "Ponte 25 de Abril",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "É uma grande travessia rodoviária e ferroviária em Portugal.",
+    "pista2": "Foi inaugurada em 1966 e tem o nome da revolução portuguesa.",
+    "pista3": "Tem 3 palavras (5, 2 e 5 letras) e começa por «P»."
+  },
+  {
+    "id": 190,
+    "pergunta": "Qual é o nome do cabo mais ocidental da Europa continental, situado em Sintra?",
+    "resposta": "Cabo da Roca",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Fica na costa oeste de Portugal.",
+    "pista2": "Situa-se no distrito de Lisboa, onde a terra acaba e o mar começa.",
+    "pista3": "Tem 3 palavras (4, 2 e 4 letras) e começa por «C»."
+  },
+  {
+    "id": 191,
+    "pergunta": "Em informática, o que significam as letras HTML?",
+    "resposta": "HyperText Markup Language",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma expressão em inglês ligada às páginas da web.",
+    "pista2": "Descreve a estrutura de um documento com etiquetas de marcação.",
+    "pista3": "Tem 3 palavras (9, 6 e 8 letras) e começa por «H»."
+  },
+  {
+    "id": 192,
+    "pergunta": "Que matemático britânico concebeu o teste para avaliar a inteligência de uma máquina?",
+    "resposta": "Alan Turing",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Foi um cientista europeu do século XX.",
+    "pista2": "Ajudou a decifrar a máquina Enigma durante a Segunda Guerra Mundial.",
+    "pista3": "Tem 2 palavras (4 e 6 letras) e começa por «A»."
+  },
+  {
+    "id": 193,
+    "pergunta": "Quem criou o núcleo (kernel) do sistema operativo Linux em 1991?",
+    "resposta": "Linus Torvalds",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um engenheiro de software europeu.",
+    "pista2": "Nasceu na Finlândia e desenvolveu também o sistema Git.",
+    "pista3": "Tem 2 palavras (5 e 8 letras) e começa por «L»."
+  },
+  {
+    "id": 194,
+    "pergunta": "Em informática, o que significam as letras CPU?",
+    "resposta": "Central Processing Unit",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É uma expressão em inglês para um componente do computador.",
+    "pista2": "Refere-se ao processador principal que executa as instruções.",
+    "pista3": "Tem 3 palavras (7, 10 e 4 letras) e começa por «C»."
+  },
+  {
+    "id": 195,
+    "pergunta": "Em que ano foi lançado o primeiro iPhone?",
+    "resposta": "2007",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É um ano do século XXI.",
+    "pista2": "É um ano da década de 2000.",
+    "pista3": "Está depois de 2005 e antes de 2009 e termina em 7."
+  },
+  {
+    "id": 196,
+    "pergunta": "Que linguagem de programação foi criada por Guido van Rossum e tem o nome inspirado num grupo de comédia?",
+    "resposta": "Python",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É uma linguagem de programação muito usada em ciência de dados e web.",
+    "pista2": "O seu logótipo tem duas serpentes entrelaçadas.",
+    "pista3": "Começa por «P» e tem 6 letras."
+  },
+  {
+    "id": 197,
+    "pergunta": "Em informática, o que significam as letras URL?",
+    "resposta": "Uniform Resource Locator",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma expressão em inglês usada na internet.",
+    "pista2": "Designa o endereço único de uma página ou ficheiro na web.",
+    "pista3": "Tem 3 palavras (7, 8 e 7 letras) e começa por «U»."
+  },
+  {
+    "id": 198,
+    "pergunta": "Que tecnologia sem fios de curto alcance tem o nome de um rei viking dinamarquês?",
+    "resposta": "Bluetooth",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "Serve para ligar dispositivos próximos sem cabos.",
+    "pista2": "É muito usada em auscultadores, colunas e telemóveis.",
+    "pista3": "Começa por «B» e tem 9 letras."
+  },
+  {
+    "id": 199,
+    "pergunta": "Quem foi a matemática britânica do século XIX considerada a primeira programadora da história?",
+    "resposta": "Ada Lovelace",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Foi uma matemática inglesa do século XIX.",
+    "pista2": "Escreveu o primeiro algoritmo para a máquina analítica de Charles Babbage.",
+    "pista3": "Tem 2 palavras (3 e 8 letras) e começa por «A»."
+  },
+  {
+    "id": 200,
+    "pergunta": "Em informática, o que significam as letras RAM?",
+    "resposta": "Random Access Memory",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É uma expressão em inglês ligada ao hardware de um computador.",
+    "pista2": "É a memória volátil de acesso rápido onde correm os programas ativos.",
+    "pista3": "Tem 3 palavras (6, 6 e 6 letras) e começa por «R»."
+  },
+  {
+    "id": 201,
+    "pergunta": "Em que ano foi fundada a empresa Google?",
+    "resposta": "1998",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XX.",
+    "pista2": "É um ano da década de 1990.",
+    "pista3": "Está depois de 1996 e antes de 2000 e termina em 8."
+  },
+  {
+    "id": 202,
+    "pergunta": "Que sistema de controlo de versões distribuído foi criado em 2005 para o desenvolvimento do Linux?",
+    "resposta": "Git",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É uma ferramenta de programação usada para gerir código.",
+    "pista2": "Está na base de plataformas como o GitHub e o GitLab.",
+    "pista3": "Começa por «G» e tem 3 letras."
+  },
+  {
+    "id": 203,
+    "pergunta": "Na mitologia grega, quem é o rei dos deuses do Olimpo?",
+    "resposta": "Zeus",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma divindade da Grécia Antiga.",
+    "pista2": "É o deus do céu e do raio.",
+    "pista3": "Começa por «Z» e tem 4 letras."
+  },
+  {
+    "id": 204,
+    "pergunta": "Na mitologia grega, quem é o deus dos mares?",
+    "resposta": "Posídon",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É um dos principais deuses do Olimpo.",
+    "pista2": "Empunha um tridente e provoca terramotos.",
+    "pista3": "Começa por «P» e tem 7 letras."
+  },
+  {
+    "id": 205,
+    "pergunta": "Na mitologia grega, que deusa da sabedoria deu o nome à capital da Grécia?",
+    "resposta": "Atena",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma deusa do Olimpo.",
+    "pista2": "É associada à coruja e à oliveira.",
+    "pista3": "Começa por «A» e tem 5 letras."
+  },
+  {
+    "id": 206,
+    "pergunta": "Na mitologia grega, que criatura com cabeça de touro e corpo de homem vivia no Labirinto de Creta?",
+    "resposta": "Minotauro",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É um monstro da mitologia clássica.",
+    "pista2": "Foi derrotado pelo herói Teseu com a ajuda do fio de Ariadne.",
+    "pista3": "Começa por «M» e tem 9 letras."
+  },
+  {
+    "id": 207,
+    "pergunta": "Na mitologia grega, que herói tinha o calcanhar como único ponto vulnerável?",
+    "resposta": "Aquiles",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É um guerreiro célebre da Guerra de Troia.",
+    "pista2": "É a figura central da Ilíada de Homero.",
+    "pista3": "Começa por «A» e tem 7 letras."
+  },
+  {
+    "id": 208,
+    "pergunta": "Na mitologia grega, que górgona tinha serpentes no lugar de cabelos e petrificava quem a olhasse?",
+    "resposta": "Medusa",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma criatura feminina da mitologia clássica.",
+    "pista2": "Foi derrotada por Perseu com a ajuda de um escudo espelhado.",
+    "pista3": "Começa por «M» e tem 6 letras."
+  },
+  {
+    "id": 209,
+    "pergunta": "Na mitologia grega, quem voou demasiado perto do Sol com asas presas por cera?",
+    "resposta": "Ícaro",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma figura trágica da mitologia clássica.",
+    "pista2": "Era filho do inventor Dédalo e fugiu de Creta pelo ar.",
+    "pista3": "Começa por «I» e tem 5 letras."
+  },
+  {
+    "id": 210,
+    "pergunta": "Na mitologia nórdica, quem é o deus do trovão?",
+    "resposta": "Thor",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma divindade escandinava.",
+    "pista2": "É filho de Odin e empunha o martelo Mjölnir.",
+    "pista3": "Começa por «T» e tem 4 letras."
+  },
+  {
+    "id": 211,
+    "pergunta": "Na mitologia nórdica, quem é o pai de todos os deuses e senhor de Asgard?",
+    "resposta": "Odin",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É a principal divindade escandinava.",
+    "pista2": "Tem apenas um olho e é acompanhado por dois corvos.",
+    "pista3": "Começa por «O» e tem 4 letras."
+  },
+  {
+    "id": 212,
+    "pergunta": "Na mitologia nórdica, quem é o deus das partidas e da astúcia?",
+    "resposta": "Loki",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "É uma figura da mitologia escandinava.",
+    "pista2": "Consegue mudar de forma e prega partidas aos deuses de Asgard.",
+    "pista3": "Começa por «L» e tem 4 letras."
+  },
+  {
+    "id": 213,
+    "pergunta": "Na mitologia egípcia, que deus dos mortos e da mumificação tem cabeça de chacal?",
+    "resposta": "Anúbis",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma divindade do Egito Antigo.",
+    "pista2": "Guiava as almas no além e presidia à pesagem do coração.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 214,
+    "pergunta": "Na mitologia grega, que titã roubou o fogo aos deuses para o oferecer aos humanos?",
+    "resposta": "Prometeu",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "É um titã da mitologia clássica.",
+    "pista2": "Foi castigado por Zeus e acorrentado a um rochedo.",
+    "pista3": "Começa por «P» e tem 8 letras."
+  },
+  {
+    "id": 215,
+    "pergunta": "Na mitologia grega, que cão de três cabeças guarda a entrada do submundo?",
+    "resposta": "Cérbero",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "É uma criatura monstruosa da mitologia clássica.",
+    "pista2": "Impedia os mortos de saírem do reino de Hades.",
+    "pista3": "Começa por «C» e tem 7 letras."
+  },
+  {
+    "id": 216,
+    "pergunta": "De que país é originário o prato tradicional «paella»?",
+    "resposta": "Espanha",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um país do sul da Europa.",
+    "pista2": "Este prato de arroz nasceu na região de Valência.",
+    "pista3": "Começa por «E» e tem 7 letras."
+  },
+  {
+    "id": 217,
+    "pergunta": "Qual é o ingrediente principal do guacamole?",
+    "resposta": "Abacate",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um fruto tropical originário da América Central.",
+    "pista2": "Tem casca escura, polpa verde cremosa e um caroço grande.",
+    "pista3": "Começa por «A» e tem 7 letras."
+  },
+  {
+    "id": 218,
+    "pergunta": "Qual é a leguminosa principal usada para fazer húmus?",
+    "resposta": "Grão-de-bico",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É uma leguminosa muito comum na cozinha mediterrânica e do Médio Oriente.",
+    "pista2": "É também usado em Portugal no bacalhau cozido e no cozido.",
+    "pista3": "Começa por «G» e tem 10 letras."
+  },
+  {
+    "id": 219,
+    "pergunta": "Que queijo cremoso italiano é tradicionalmente usado no tiramisù?",
+    "resposta": "Mascarpone",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É um laticínio fresco originário do norte de Itália.",
+    "pista2": "Nasceu na Lombardia e tem textura suave e ligeiramente doce.",
+    "pista3": "Começa por «M» e tem 10 letras."
+  },
+  {
+    "id": 220,
+    "pergunta": "Que doce tradicional português tem origem no Mosteiro dos Jerónimos?",
+    "resposta": "Pastel de Belém",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um doce de pastelaria tradicional de Lisboa.",
+    "pista2": "Tem massa folhada estaladiça e creme de ovos, servido com canela.",
+    "pista3": "Tem 3 palavras (6, 2 e 5 letras) e começa por «P»."
+  },
+  {
+    "id": 221,
+    "pergunta": "De que fruto são extraídas as sementes usadas para fazer chocolate?",
+    "resposta": "Cacau",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um fruto tropical originário da América.",
+    "pista2": "As suas favas são fermentadas, secas e torradas.",
+    "pista3": "Começa por «C» e tem 5 letras."
+  },
+  {
+    "id": 222,
+    "pergunta": "Que pão italiano achatado, regado com azeite e alecrim, é típico da Ligúria?",
+    "resposta": "Focaccia",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É um pão tradicional do Mediterrâneo.",
+    "pista2": "A sua massa lembra a da pizza, mas é mais alta e fofa.",
+    "pista3": "Começa por «F» e tem 8 letras."
+  },
+  {
+    "id": 223,
+    "pergunta": "Que sopa fria ibérica é feita sobretudo com tomate, pepino, pimento e azeite?",
+    "resposta": "Gaspacho",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É uma sopa fria tradicional do sul da Península Ibérica.",
+    "pista2": "É típica da Andaluzia e do Alentejo, muito consumida no verão.",
+    "pista3": "Começa por «G» e tem 8 letras."
+  },
+  {
+    "id": 224,
+    "pergunta": "Que pasta verde picante de origem japonesa acompanha tradicionalmente o sushi?",
+    "resposta": "Wasabi",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um condimento tradicional da culinária asiática.",
+    "pista2": "É feito a partir de uma raiz da família do rábano.",
+    "pista3": "Começa por «W» e tem 6 letras."
+  },
+  {
+    "id": 225,
+    "pergunta": "De que país é originário o queijo Roquefort?",
+    "resposta": "França",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um país da Europa Ocidental.",
+    "pista2": "É um queijo azul de leite de ovelha curado em grutas no sul desse país.",
+    "pista3": "Começa por «F» e tem 6 letras."
+  },
+  {
+    "id": 226,
+    "pergunta": "Que prato suíço consiste em queijo derretido numa panela partilhada onde se mergulha pão?",
+    "resposta": "Fondue",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É uma especialidade tradicional dos Alpes.",
+    "pista2": "Usa garfos compridos para mergulhar pedaços de pão no queijo quente.",
+    "pista3": "Começa por «F» e tem 6 letras."
+  },
+  {
+    "id": 227,
+    "pergunta": "Qual é o cereal usado para produzir o saquê japonês?",
+    "resposta": "Arroz",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É um dos cereais mais consumidos na Ásia.",
+    "pista2": "É fermentado para criar esta bebida alcoólica tradicional.",
+    "pista3": "Começa por «A» e tem 5 letras."
+  },
+  {
+    "id": 228,
+    "pergunta": "Que erva aromática é a base tradicional do molho pesto genovês?",
+    "resposta": "Manjericão",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É uma planta aromática muito usada na cozinha italiana.",
+    "pista2": "Combina-se com pinhões, alho, azeite e parmesão.",
+    "pista3": "Começa por «M» e tem 10 letras."
+  },
+  {
+    "id": 229,
+    "pergunta": "Como se chama o protagonista de túnica verde da série «The Legend of Zelda»?",
+    "resposta": "Link",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um herói de uma série clássica japonesa.",
+    "pista2": "Empunha a Master Sword no reino de Hyrule.",
+    "pista3": "Começa por «L» e tem 4 letras."
+  },
+  {
+    "id": 230,
+    "pergunta": "Que estúdio sueco desenvolveu o jogo «Minecraft»?",
+    "resposta": "Mojang",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "É um estúdio europeu de videojogos.",
+    "pista2": "Foi fundado por Markus Persson e comprado pela Microsoft em 2014.",
+    "pista3": "Começa por «M» e tem 6 letras."
+  },
+  {
+    "id": 231,
+    "pergunta": "Como se chama o ouriço azul velocista, mascote da Sega?",
+    "resposta": "Sonic",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É uma personagem clássica dos anos 90.",
+    "pista2": "Apanha anéis dourados e enfrenta o Doutor Eggman.",
+    "pista3": "Começa por «S» e tem 5 letras."
+  },
+  {
+    "id": 232,
+    "pergunta": "Que jogo de blocos que caem, criado na União Soviética, consiste em completar linhas horizontais?",
+    "resposta": "Tetris",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um jogo de puzzle clássico dos anos 80.",
+    "pista2": "Foi criado por Alexey Pajitnov em 1984.",
+    "pista3": "Começa por «T» e tem 6 letras."
+  },
+  {
+    "id": 233,
+    "pergunta": "Como se chama a protagonista arqueóloga da série «Tomb Raider»?",
+    "resposta": "Lara Croft",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É uma heroína britânica de videojogos de aventura.",
+    "pista2": "Estreou-se em 1996 e teve várias adaptações ao cinema.",
+    "pista3": "Tem 2 palavras (4 e 5 letras) e começa por «L»."
+  },
+  {
+    "id": 234,
+    "pergunta": "Que personagem amarela come pontos num labirinto enquanto foge de quatro fantasmas?",
+    "resposta": "Pac-Man",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um ícone das máquinas arcade de 1980.",
+    "pista2": "Foi criado pela Namco no Japão.",
+    "pista3": "Começa por «P» e tem 6 letras."
+  },
+  {
+    "id": 235,
+    "pergunta": "Em que ano foi lançado «Grand Theft Auto V» pela primeira vez?",
+    "resposta": "2013",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "É um ano do século XXI.",
+    "pista2": "É um ano da década de 2010.",
+    "pista3": "Está depois de 2011 e antes de 2015 e termina em 3."
+  },
+  {
+    "id": 236,
+    "pergunta": "Como se chama o protagonista espartano da série «God of War»?",
+    "resposta": "Kratos",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um guerreiro de uma série exclusiva das consolas PlayStation.",
+    "pista2": "Enfrenta deuses da mitologia grega e, nos jogos recentes, da nórdica.",
+    "pista3": "Começa por «K» e tem 6 letras."
+  },
+  {
+    "id": 237,
+    "pergunta": "Que empresa japonesa fabrica a consola Switch?",
+    "resposta": "Nintendo",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É uma empresa histórica da indústria de videojogos, com sede em Quioto.",
+    "pista2": "Criou também a Game Boy, a Wii e a série Mario.",
+    "pista3": "Começa por «N» e tem 8 letras."
+  },
+  {
+    "id": 238,
+    "pergunta": "Em «Pokémon», qual é o nome da criatura elétrica amarela mais famosa da série?",
+    "resposta": "Pikachu",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É a mascote de uma franquia japonesa dos anos 90.",
+    "pista2": "É o companheiro inseparável de Ash na série animada.",
+    "pista3": "Começa por «P» e tem 7 letras."
+  },
+  {
+    "id": 239,
+    "pergunta": "Como se chama a série de videojogos da Rockstar passada no Velho Oeste?",
+    "resposta": "Red Dead Redemption",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "É uma série de mundo aberto de ação e aventura.",
+    "pista2": "Os protagonistas são fora-da-lei como John Marston e Arthur Morgan.",
+    "pista3": "Tem 3 palavras (3, 4 e 10 letras) e começa por «R»."
+  },
+  {
+    "id": 240,
+    "pergunta": "Que jogo de batalha campal da Epic Games ficou famoso pelas construções e danças?",
+    "resposta": "Fortnite",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um jogo multijogador online lançado em 2017.",
+    "pista2": "Cem jogadores saltam de um autocarro voador para uma ilha.",
+    "pista3": "Começa por «F» e tem 8 letras."
+  },
+  {
+    "id": 241,
+    "pergunta": "Que estúdio polaco desenvolveu «The Witcher 3» e «Cyberpunk 2077»?",
+    "resposta": "CD Projekt Red",
+    "tema": "videojogos",
+    "dificuldade": "dificil",
+    "pista1": "É um estúdio europeu de videojogos.",
+    "pista2": "Tem sede em Varsóvia e também gere a loja digital GOG.",
+    "pista3": "Tem 3 palavras (2, 7 e 3 letras) e começa por «C»."
   }
 ]

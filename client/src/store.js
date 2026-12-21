@@ -138,6 +138,8 @@ export const actions = {
     history.replaceState(null, '', '/');
   },
   setReady: (ready) => request('player:ready', { ready }),
+  // Só o anfitrião pode mudar o tema na sala de espera.
+  setTheme: (theme) => request('room:setTheme', { theme }),
   startMatch: () => request('match:start'),
   openBuzz: () => request('buzz:open'),
   buzz: () => request('buzz:press'),

@@ -125,6 +125,13 @@ export function registerSocketHandlers(io, manager) {
       return { room };
     });
 
+    // O anfitrião escolhe ou altera o tema da sala no lobby.
+    on('room:setTheme', ({ theme }) => {
+      const { room, playerId } = current();
+      room.setTheme(playerId, theme);
+      return { room };
+    });
+
     // O anfitrião começa a partida.
     on('match:start', () => {
       const { room, playerId } = current();

@@ -32,6 +32,7 @@ function back(event) {
       <li>Os outros entram pelo link ou escrevendo o código e o nome. Não é preciso criar conta.</li>
       <li>No lobby, cada jogador carrega em «Pronto» quando estiver preparado.</li>
       <li>Quem criou a sala é o anfitrião e começa a partida. São precisos pelo menos 2 jogadores prontos: o apresentador e pelo menos 1 jogador.</li>
+      <li>Na sala de espera, o anfitrião pode jogar em «Geral» (todas as perguntas) ou escolher um tema específico, e mudar de tema entre partidas.</li>
     </ul>
 
     <h3>Rondas e apresentador</h3>
