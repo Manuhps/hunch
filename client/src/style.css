@@ -468,13 +468,7 @@ input::placeholder { color: var(--color-text-3); }
 
 /* Logótipo: sobe um pouco e aparece. */
 .intro .logo-lockup { animation: intro-rise 260ms var(--motion-out) both; }
-/* Botão laranja do H: afunda e volta com mola, como um buzz de boas-vindas. */
-.intro .logo-lockup__buzz { transform-box: fill-box; transform-origin: center; animation: logo-buzz 300ms var(--motion-spring) 260ms both; }
-@keyframes logo-buzz {
-  0% { transform: translateY(0); }
-  40% { transform: translateY(3px); }
-  100% { transform: translateY(0); }
-}
+/* O buzz de entrada do botão laranja é agora o buzz completo do toque, disparado 1 vez por LogoHunch (animarEntrada). */
 @keyframes intro-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
 /* Lista ordenada limpa, assente no fundo, sem caixas. */

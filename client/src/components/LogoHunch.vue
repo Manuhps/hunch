@@ -5,11 +5,14 @@
 -->
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
-import { startTextDecode } from '../motion.js';
+import { prefersReducedMotion, startTextDecode } from '../motion.js';
 
 // Com "semNome", mostra só o símbolo, maior e centrado (usado no ecrã inicial).
 // Com "decodificar", o nome faz o efeito text decode ao aparecer (só na introdução).
-const props = defineProps({ semNome: { type: Boolean, default: false }, decodificar: { type: Boolean, default: false } });
+const props = defineProps({ semNome: { type: Boolean, default: false }, decodificar: { type: Boolean, default: false },
+  // Com "animarEntrada", o buzz completo do logótipo dispara 1 vez sozinho ao abrir (só na introdução).
+  animarEntrada: { type: Boolean, default: false },
+});
 
 // Texto mostrado no nome; começa no final e só muda durante o decode.
 const nomeVisivel = ref('Hunch');
@@ -29,6 +32,19 @@ const toques = ref(0);
 function tocar() {
   toques.value += 1;
 }
+
+// Buzz automático de entrada: espera 80 ms para o símbolo aparecer no primeiro frame e depois dispara 1 vez,
+// só se ninguém tiver tocado entretanto e sem movimento reduzido.
+let entradaTimer = null;
+onMounted(() => {
+  if (!props.animarEntrada || prefersReducedMotion()) return;
+  entradaTimer = setTimeout(() => {
+    entradaTimer = null;
+    if (toques.value === 0) tocar();
+  }, 80);
+});
+// Cancela o buzz automático se o ecrã sair antes de disparar.
+onUnmounted(() => clearTimeout(entradaTimer));
 </script>
 
 <template>
