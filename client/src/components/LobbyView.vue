@@ -124,10 +124,13 @@ async function copyLink() {
       >
         <span>{{ t.label }}</span>
         <small class="theme-chip__count">{{ t.count }}</small>
+        <!-- Marcação discreta: tema já jogado nesta sala (continua clicável para repetir). -->
+        <small v-if="(s.playedThemes || []).includes(t.id)" class="theme-chip__played">jogado</small>
       </button>
     </div>
     <div v-else class="theme-readonly">
       <span class="theme-readonly__label">{{ s.themeLabel }}</span>
+      <small v-if="(s.playedThemes || []).includes(s.theme)" class="theme-chip__played">jogado</small>
       <span class="muted small">Escolhido pelo anfitrião</span>
     </div>
 

@@ -73,6 +73,7 @@ function back(event) {
     <ul>
       <li>O apresentador pode carregar em «Fechar pergunta» quando quiser terminar a ronda sem vencedor.</li>
       <li>Nesse caso ninguém ganha pontos nessa ronda (0 pontos) e passa-se à seguinte.</li>
+      <li>Antes de alguém carregar no botão, o apresentador pode usar «Trocar pergunta» (no máximo 1 vez por ronda). Cada partida tem 1 troca com 6 rondas, 2 com 12 e 3 com 18.</li>
     </ul>
 
     <h3>Ligações e anfitrião</h3>

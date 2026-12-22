@@ -81,9 +81,9 @@ function close() {
     </ul>
     <p class="muted small center attempts__note">reinicia quando outro responde</p>
 
-    <!-- Botão discreto para trocar a pergunta (máximo 1 vez por ronda, enquanto ninguém carregou). -->
+    <!-- Botão discreto para trocar a pergunta (1 por ronda, orçamento 1/2/3 por partida, enquanto ninguém carregou). -->
     <div class="row presenter-secondary">
-      <button v-if="q.canSwap" type="button" class="btn btn--ghost" @click="actions.swapQuestion()">Trocar pergunta</button>
+      <button v-if="q.canSwap" type="button" class="btn btn--ghost" @click="actions.swapQuestion()">Trocar pergunta ({{ q.swapsLeft }} {{ q.swapsLeft === 1 ? 'restante' : 'restantes' }})</button>
       <button type="button" class="btn btn--ghost" @click="close">Fechar pergunta</button>
     </div>
 

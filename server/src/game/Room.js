@@ -42,6 +42,16 @@ export function suggestedRounds(playerCount) {
  * rng e now podem ser substituídos nos testes (sorteio previsível e relógio falso). Cada sala guarda o seu
  * estado só em memória.
  */
+/**
+ * Número máximo de trocas de pergunta por partida, conforme o número de rondas.
+ * Até 6 rondas: 1 troca; até 12 rondas: 2 trocas; acima disso (18): 3 trocas.
+ */
+export function maxSwapsForRounds(totalRounds) {
+  if (totalRounds <= 6) return 1;
+  if (totalRounds <= 12) return 2;
+  return 3;
+}
+
 export class Room {
   constructor({ code, bank, config, rng = Math.random, now = Date.now, onChange = () => {} }) {
     this.code = code;
@@ -59,6 +69,8 @@ export class Room {
     // Número de rondas da partida: começa no valor da config e ajusta automaticamente no lobby se autoRounds estiver ativo.
     this.totalRounds = this.config.autoRounds ? suggestedRounds(0) : this.config.rounds;
     this.roundsManual = false;
+    this.swapsUsed = 0; // trocas de pergunta já gastas nesta partida (orçamento 1/2/3)
+    this.playedThemes = new Set(); // temas (exceto 'geral') de partidas já terminadas nesta sala
     this.drawCount = 0; // número de sorteios feitos; o ecrã do sorteio recomeça a animação quando muda
     this.usedQuestionIds = new Set(); // perguntas já usadas em todas as partidas desta sala
     this.matchQuestionIds = new Set(); // perguntas já usadas só nesta partida
@@ -220,6 +232,7 @@ export class Room {
     this.round = 0;
     this.history = [];
     this.matchQuestionIds = new Set();
+    this.swapsUsed = 0; // cada partida começa com o orçamento de trocas completo
     this.lastResult = null;
     this._nextRound();
   }
@@ -433,11 +446,16 @@ export class Room {
     if (q.swapped) {
       throw new GameError('ALREADY_SWAPPED', 'Já trocaste a pergunta nesta ronda.');
     }
+    // Orçamento de trocas por partida: 6 rondas -> 1, 12 -> 2, 18 -> 3.
+    if (this.swapsLeft() <= 0) {
+      throw new GameError('NO_SWAPS_LEFT', 'Já não há trocas de pergunta disponíveis nesta partida.');
+    }
     if (q.buzzedBy || q.awaitingJudgement || q.wrongBy) {
       throw new GameError('CANNOT_SWAP_NOW', 'Não podes trocar a pergunta enquanto há uma resposta em curso.');
     }
     this._clearTimers();
     const nextQuestion = this._takeQuestion();
+    this.swapsUsed += 1; // gasta uma troca do orçamento da partida
     this.question = {
       data: nextQuestion,
       buzzOpen: false,
@@ -453,6 +471,11 @@ export class Room {
       awaitingJudgement: false,
       swapped: true,
     };
+  }
+
+  /** Trocas de pergunta que ainda restam nesta partida (nunca negativo). */
+  swapsLeft() {
+    return Math.max(0, maxSwapsForRounds(this.totalRounds) - this.swapsUsed);
   }
 
   /** Fecha a pergunta sem pontos. O anfitrião também o pode fazer se o apresentador se desligou. */
@@ -510,6 +533,8 @@ export class Room {
   /** Fim da partida: passa à folha de pontos. */
   _finish() {
     this.phase = PHASES.FINISHED;
+    // Regista o tema jogado para o lobby o marcar discretamente na próxima partida ('geral' não conta).
+    if (this.theme !== DEFAULT_THEME) this.playedThemes.add(this.theme);
     this.presenterId = null;
     this.question = null;
   }
@@ -522,6 +547,7 @@ export class Room {
     this.round = 0;
     this.history = [];
     this.lastResult = null;
+    this.swapsUsed = 0; // nova partida, orçamento de trocas reposto
     for (const p of this.players.values()) p.score = 0;
   }
 
@@ -606,7 +632,8 @@ export class Room {
           pergunta: q.data.pergunta,
           resposta: q.data.resposta,
           hints: [q.data.pista1, q.data.pista2, q.data.pista3].slice(0, q.hintsUnlocked),
-          canSwap: this.phase === PHASES.QUESTION && !q.swapped && !q.buzzedBy && !q.awaitingJudgement && !q.wrongBy,
+          swapsLeft: this.swapsLeft(),
+          canSwap: this.phase === PHASES.QUESTION && this.swapsLeft() > 0 && !q.swapped && !q.buzzedBy && !q.awaitingJudgement && !q.wrongBy,
         });
       }
     }
@@ -631,6 +658,8 @@ export class Room {
       theme: this.theme,
       themeLabel: themeLabel(this.theme),
       themes: this.availableThemes(),
+      playedThemes: [...this.playedThemes], // temas já jogados nesta sala
+
       round: this.round,
       totalRounds: this.totalRounds,
       allowedRounds: ALLOWED_ROUNDS,
