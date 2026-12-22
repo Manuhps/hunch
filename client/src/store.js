@@ -86,7 +86,9 @@ socket.on('connect', async () => {
   if (code && name) {
     const res = await request('room:join', { code, name, playerId: storedPlayerId() });
     if (!res.ok) {
-      localStorage.removeItem(ROOM_KEY);
+      // Só esquece a sala se o servidor a recusou explicitamente (ex.: sala já expirou); numa falha
+      // transitória de rede mantém o código guardado para tentar de novo ao reconectar.
+      if (res.code) localStorage.removeItem(ROOM_KEY);
       store.state = null;
     }
   }
@@ -169,7 +171,8 @@ export function retryConnection() {
  * para não tirar o jogador da sala noutro separador.
  */
 function reconnectIfNeeded() {
-  if (onInfoPage() || socket.connected) return;
+  // Se o socket já está ligado ou a estabelecer ligação (socket.active), não interrompe o handshake.
+  if (onInfoPage() || socket.connected || socket.active) return;
   store.connectFailed = false;
   socket.connect();
 }

@@ -111,3 +111,14 @@ test('fechar a pergunta durante o aviso de "Errada" não reabre os botões depoi
   time.advance(2000);
   assert.equal(room.phase, PHASES.ROUND_END);
 });
+
+test('regressão: RoundEndView usa r?.winnerId (sem referência a last.winnerId) e store protege pageshow/ROOM_KEY', async () => {
+  const { readFileSync } = await import('node:fs');
+  const roundEnd = readFileSync(new URL('../../client/src/components/RoundEndView.vue', import.meta.url), 'utf8');
+  assert.doesNotMatch(roundEnd, /\blast\.winnerId\b/, 'RoundEndView não pode usar last.winnerId');
+  assert.match(roundEnd, /r\?\.winnerId/, 'RoundEndView deve usar r?.winnerId');
+
+  const storeSrc = readFileSync(new URL('../../client/src/store.js', import.meta.url), 'utf8');
+  assert.match(storeSrc, /socket\.active/, 'reconnectIfNeeded deve verificar socket.active');
+  assert.match(storeSrc, /if \(res\.code\) localStorage\.removeItem\(ROOM_KEY\)/, 'só apaga ROOM_KEY com erro explícito do servidor');
+});
