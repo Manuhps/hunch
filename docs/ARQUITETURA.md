@@ -112,7 +112,7 @@ Regras importantes:
 | `motion.test.js` | Movimento reduzido, contagem de pontos e text decode |
 | `security.test.js` | Ficheiros ocultos, cabeçalhos, rate limiting, limite de salas, origem, payloads e ações forjadas |
 
-No total são 93 testes.
+No total são 101 testes.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`.
 
