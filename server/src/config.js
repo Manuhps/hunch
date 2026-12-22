@@ -24,8 +24,11 @@ function readOrigins(env, name) {
 export function loadConfig(env = process.env) {
   return {
     port: readNumber(env, 'PORT', 3000),
-    rounds: readNumber(env, 'ROUNDS', 5),
+    // Por defeito as rondas adaptam-se ao tamanho da sala (6, 12 ou 18); se ROUNDS for definido, fica fixo.
+    rounds: readNumber(env, 'ROUNDS', 6),
+    autoRounds: env.ROUNDS === undefined || env.ROUNDS === '',
     minPlayers: readNumber(env, 'MIN_PLAYERS', 2),
+    maxPlayers: readNumber(env, 'MAX_PLAYERS', 16),
     maxConsecutiveAttempts: readNumber(env, 'MAX_CONSECUTIVE_ATTEMPTS', 3),
     // A pista 1 aparece HINT1_MS depois de as respostas abrirem pela primeira vez (60 s); a pista 2 aparece
     // HINT2_MS depois da pista 1 (90 s) e a pista 3 aparece HINT3_MS depois da pista 2 (120 s).

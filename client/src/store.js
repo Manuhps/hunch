@@ -11,6 +11,13 @@ const ID_KEY = 'hunch.playerId';
 const NAME_KEY = 'hunch.name';
 const ROOM_KEY = 'hunch.room';
 
+/** Lê o código de sala do link de convite (?sala=XXXX), mantendo-o mesmo após passar pela introdução. */
+function initialInviteCode() {
+  const raw = new URLSearchParams(location.search).get('sala') || '';
+  const clean = raw.trim().toUpperCase();
+  return /^[A-Z0-9]{4,8}$/.test(clean) ? clean : '';
+}
+
 /**
  * crypto.randomUUID só existe em HTTPS ou localhost e, na rede local, o jogo corre em HTTP
  * simples, por isso o identificador é construído com getRandomValues.
@@ -41,6 +48,8 @@ export const store = reactive({
   // Verdadeiro enquanto se tenta voltar a uma sala guardada depois de recarregar; o ecrã de entrada é saltado se a volta resultar.
   rejoining: Boolean(localStorage.getItem(ROOM_KEY) && localStorage.getItem(NAME_KEY)),
   rejoinChecked: false,
+  // Código vindo de ?sala=XXXX guardado no arranque para pré-preencher o ecrã inicial.
+  pendingRoomCode: initialInviteCode(),
 });
 
 // Nas páginas de informação abertas num novo separador não se liga ao servidor: se ligasse com o mesmo
@@ -142,6 +151,10 @@ export const actions = {
   setReady: (ready) => request('player:ready', { ready }),
   // Só o anfitrião pode mudar o tema na sala de espera.
   setTheme: (theme) => request('room:setTheme', { theme }),
+  // Só o anfitrião pode mudar o número de rondas na sala de espera (6, 12 ou 18).
+  setRounds: (rounds) => request('set_rounds', { rounds }),
+  // Só o apresentador pode trocar a pergunta atual (no máximo 1 vez por ronda).
+  swapQuestion: () => request('swap_question'),
   startMatch: () => request('match:start'),
   openBuzz: () => request('buzz:open'),
   buzz: () => request('buzz:press'),
