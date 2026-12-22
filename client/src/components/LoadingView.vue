@@ -59,7 +59,7 @@ const failed = computed(() => store.connectFailed && !store.everConnected);
       <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[1] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
         <strong class="decode"><span class="decode__reserva">Quem for mais rápido carrega.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[1] }}</span></strong> Só tens 3 segundos para responder.</p></li>
       <li class="intro__step"><span class="intro__num" aria-hidden="true">{{ numeros[2] }}</span><p><!-- Título com decode: o texto real fica para leitores de ecrã e reserva a largura; o decode é só visual. -->
-        <strong class="decode"><span class="decode__reserva">Certa vale 1 ponto.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[2] }}</span></strong> São 5 rondas até descobrir quem ganha.</p></li>
+        <strong class="decode"><span class="decode__reserva">Certa vale 1 ponto.</span><span class="decode__vivo" aria-hidden="true">{{ titulos[2] }}</span></strong> Várias rondas até descobrir quem ganha.</p></li>
     </ol>
 
     <div class="intro__action" aria-live="polite">

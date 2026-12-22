@@ -81,7 +81,11 @@ function close() {
     </ul>
     <p class="muted small center attempts__note">reinicia quando outro responde</p>
 
-    <button class="btn btn--ghost" @click="close">Fechar pergunta</button>
+    <!-- Botão discreto para trocar a pergunta (máximo 1 vez por ronda, enquanto ninguém carregou). -->
+    <div class="row presenter-secondary">
+      <button v-if="q.canSwap" type="button" class="btn btn--ghost" @click="actions.swapQuestion()">Trocar pergunta</button>
+      <button type="button" class="btn btn--ghost" @click="close">Fechar pergunta</button>
+    </div>
 
     <h3>Classificação</h3>
     <!-- Passa quem carregou primeiro para destacar suavemente a sua linha na classificação. -->

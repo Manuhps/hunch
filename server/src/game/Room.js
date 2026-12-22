@@ -25,6 +25,19 @@ export class GameError extends Error {
 
 const MAX_NAME_LENGTH = 20;
 
+/** Valores permitidos para o número de rondas configurável no lobby. */
+export const ALLOWED_ROUNDS = Object.freeze([6, 12, 18]);
+
+/**
+ * Sugere o número de rondas consoante o tamanho do grupo:
+ * 2 a 5 jogadores -> 6 rondas; 6 a 10 -> 12 rondas; 11 a 16 -> 18 rondas.
+ */
+export function suggestedRounds(playerCount) {
+  if (playerCount <= 5) return 6;
+  if (playerCount <= 10) return 12;
+  return 18;
+}
+
   /**
  * rng e now podem ser substituídos nos testes (sorteio previsível e relógio falso). Cada sala guarda o seu
  * estado só em memória.
@@ -43,6 +56,9 @@ export class Room {
     this.phase = PHASES.LOBBY;
     this.theme = DEFAULT_THEME; // tema escolhido pelo anfitrião ('geral' por omissão)
     this.round = 0;
+    // Número de rondas da partida: começa no valor da config e ajusta automaticamente no lobby se autoRounds estiver ativo.
+    this.totalRounds = this.config.autoRounds ? suggestedRounds(0) : this.config.rounds;
+    this.roundsManual = false;
     this.drawCount = 0; // número de sorteios feitos; o ecrã do sorteio recomeça a animação quando muda
     this.usedQuestionIds = new Set(); // perguntas já usadas em todas as partidas desta sala
     this.matchQuestionIds = new Set(); // perguntas já usadas só nesta partida
@@ -84,11 +100,16 @@ export class Room {
         this.question.awaitingJudgement = true;
       }
     } else {
+      const maxPlayers = this.config.maxPlayers ?? 16;
+      if (maxPlayers > 0 && this.players.size >= maxPlayers) {
+        throw new GameError('ROOM_FULL', 'Esta sala já atingiu o limite de ' + maxPlayers + ' jogadores.');
+      }
       player = { id, name: cleanName, ready: false, connected: true, score: 0, joinedAt: this.now() };
       this.players.set(id, player);
     }
     // Se não há anfitrião ligado, quem entra (ou volta) passa a ser o anfitrião.
     if (!this.hostId || !this.players.get(this.hostId)?.connected) this.hostId = player.id;
+    this._syncAutoRounds();
     return player;
   }
 
@@ -105,6 +126,7 @@ export class Room {
       const next = this.connectedPlayers()[0];
       if (next) this.hostId = next.id;
     }
+    this._syncAutoRounds();
   }
 
   /** Saída de propósito: no lobby o jogador é removido; durante a partida fica guardado para a classificação. */
@@ -112,6 +134,7 @@ export class Room {
     if (this.phase === PHASES.LOBBY) {
       this.players.delete(playerId);
       if (this.hostId === playerId) this.hostId = this.connectedPlayers()[0]?.id ?? null;
+      this._syncAutoRounds();
     } else {
       this.disconnect(playerId);
     }
@@ -138,9 +161,30 @@ export class Room {
     return this.phase === PHASES.LOBBY && this.readyCount() >= this.config.minPlayers;
   }
 
-  /** Lista de temas válidos para esta sala (apenas categorias com perguntas suficientes para uma partida). */
+  /** Atualiza o número de rondas sugerido enquanto a sala está no lobby e o anfitrião não escolheu manualmente. */
+  _syncAutoRounds() {
+    if (this.phase !== PHASES.LOBBY || !this.config.autoRounds || this.roundsManual) return;
+    this.totalRounds = suggestedRounds(this.connectedPlayers().length);
+  }
+
+  /**
+   * Altera o número de rondas da partida (6, 12 ou 18). Só o anfitrião, apenas na sala de espera.
+   */
+  setRounds(requesterId, rounds) {
+    this._requireHost(requesterId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes mudar o número de rondas na sala de espera.');
+    }
+    if (!Number.isInteger(rounds) || !ALLOWED_ROUNDS.includes(rounds)) {
+      throw new GameError('INVALID_ROUNDS', 'Escolhe 6, 12 ou 18 rondas.');
+    }
+    this.totalRounds = rounds;
+    this.roundsManual = true;
+  }
+
+  /** Lista de temas válidos para esta sala (exige pelo menos minPerTheme perguntas, no máximo 15). */
   availableThemes() {
-    return listThemes(this.bank, this.config.rounds);
+    return listThemes(this.bank, Math.min(this.totalRounds, 15));
   }
 
   /**
@@ -183,7 +227,7 @@ export class Room {
   /** Passa à ronda seguinte ou termina a partida quando já se jogaram todas (5 por omissão). */
   _nextRound() {
     this._clearTimers();
-    if (this.round >= this.config.rounds) {
+    if (this.round >= this.totalRounds) {
       this._finish();
       return;
     }
@@ -241,6 +285,7 @@ export class Room {
       answerSeq: 0, // identificador da vitória no botão atual (ou da última)
       answerStartedAt: null, // quando começou a contagem dos 3 s atual
       awaitingJudgement: false, // os 3 s para responder acabaram: à espera que o apresentador avalie
+      swapped: false, // verdadeiro depois de o apresentador usar a única troca permitida nesta ronda
     };
     this._stopAnswerTimer();
     this._schedule(this.config.drawMs, () => {
@@ -375,6 +420,39 @@ export class Room {
       this.answerTimer = null;
     }
     if (this.question) this.question.answerStartedAt = null;
+  }
+
+  /**
+   * Troca a pergunta atual por outra do mesmo tema (no máximo 1 vez por ronda).
+   * Só o apresentador atual pode trocar, durante a pergunta e enquanto ninguém carregou no botão.
+   */
+  swapQuestion(requesterId) {
+    this._requirePresenter(requesterId);
+    this._requirePhase(PHASES.QUESTION);
+    const q = this.question;
+    if (q.swapped) {
+      throw new GameError('ALREADY_SWAPPED', 'Já trocaste a pergunta nesta ronda.');
+    }
+    if (q.buzzedBy || q.awaitingJudgement || q.wrongBy) {
+      throw new GameError('CANNOT_SWAP_NOW', 'Não podes trocar a pergunta enquanto há uma resposta em curso.');
+    }
+    this._clearTimers();
+    const nextQuestion = this._takeQuestion();
+    this.question = {
+      data: nextQuestion,
+      buzzOpen: false,
+      buzzedBy: null,
+      startedAt: null,
+      hintsUnlocked: 0,
+      attempts: new Map(),
+      streak: { playerId: null, count: 0 },
+      blocked: new Set(),
+      wrongBy: null,
+      answerSeq: 0,
+      answerStartedAt: null,
+      awaitingJudgement: false,
+      swapped: true,
+    };
   }
 
   /** Fecha a pergunta sem pontos. O anfitrião também o pode fazer se o apresentador se desligou. */
@@ -528,6 +606,7 @@ export class Room {
           pergunta: q.data.pergunta,
           resposta: q.data.resposta,
           hints: [q.data.pista1, q.data.pista2, q.data.pista3].slice(0, q.hintsUnlocked),
+          canSwap: this.phase === PHASES.QUESTION && !q.swapped && !q.buzzedBy && !q.awaitingJudgement && !q.wrongBy,
         });
       }
     }
@@ -547,12 +626,14 @@ export class Room {
       ranking: this.ranking(),
       readyCount: this.readyCount(),
       minPlayers: this.config.minPlayers,
+      maxPlayers: this.config.maxPlayers ?? 16,
       canStart: this.canStart(),
       theme: this.theme,
       themeLabel: themeLabel(this.theme),
       themes: this.availableThemes(),
       round: this.round,
-      totalRounds: this.config.rounds,
+      totalRounds: this.totalRounds,
+      allowedRounds: ALLOWED_ROUNDS,
       maxConsecutiveAttempts: this.config.maxConsecutiveAttempts,
       drawCount: this.drawCount,
       drawMs: this.config.drawMs,

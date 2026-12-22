@@ -1,6 +1,6 @@
 <!--
   Página /regras: todas as regras do jogo, escritas a partir do comportamento do servidor e da configuração
-  (5 rondas, mínimo de 2 jogadores prontos, pistas aos 60, 90 e 120 s, 3 s para responder, 3 tentativas seguidas).
+  (6, 12 ou 18 rondas, mínimo de 2 jogadores prontos, pistas aos 60, 90 e 120 s, 3 s para responder, 3 tentativas seguidas).
 -->
 <script setup>
 import LogoHunch from './LogoHunch.vue';
@@ -37,7 +37,7 @@ function back(event) {
 
     <h3>Rondas e apresentador</h3>
     <ul>
-      <li>Uma partida tem 5 rondas e cada ronda tem uma pergunta, lida em voz alta.</li>
+      <li>Uma partida tem 6, 12 ou 18 rondas e cada ronda tem uma pergunta, lida em voz alta.</li>
       <li>No início de cada ronda, a app sorteia o apresentador ao acaso entre os jogadores ligados. A mesma pessoa pode ser sorteada mais do que uma vez.</li>
       <li>O apresentador vê a pergunta, a resposta certa e as pistas. Não responde nem ganha pontos nessa ronda.</li>
       <li>As respostas são ditas em voz alta. O apresentador carrega em «Iniciar resposta» para abrir os botões dos jogadores.</li>
@@ -86,7 +86,7 @@ function back(event) {
 
     <h3>Fim da partida e pódio</h3>
     <ul>
-      <li>Depois das 5 rondas aparece a folha de pontos, com as rondas ganhas por cada jogador e o total.</li>
+      <li>Depois das 6, 12 ou 18 rondas aparece a folha de pontos, com as rondas ganhas por cada jogador e o total.</li>
       <li>Ganha quem tiver mais pontos. Se houver empate na pontuação mais alta, todos os empatados são vencedores.</li>
       <li>Com 5 ou mais jogadores, ficam destacados o 1.º, o 2.º e o 3.º lugar. O 1.º fica a amarelo cheio; o 2.º e o 3.º têm um contorno amarelo à volta da linha e uma etiqueta amarela preenchida com a posição.</li>
       <li>Com 4 ou menos jogadores, só o 1.º lugar fica destacado.</li>

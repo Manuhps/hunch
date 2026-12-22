@@ -1,6 +1,6 @@
 /**
  * Testes da funcionalidade "Jogar por temas":
- * - validação dos 13 temas do banco real (>= 15 perguntas cada e pistas válidas);
+ * - validação dos 13 temas do banco real (>= 25 perguntas cada e pistas válidas);
  * - seleção de tema pelo anfitrião e rejeição para não-anfitrião;
  * - rejeição de temas inválidos, inputs maliciosos e mudanças a meio do jogo;
  * - filtragem de perguntas por tema durante a partida e mudança de tema entre partidas.
@@ -43,7 +43,7 @@ describe('jogar por temas', () => {
   });
   afterEach(() => time.restore());
 
-  test('todos os 13 temas do banco real têm >= 15 perguntas válidas e passam a validação de pistas', () => {
+  test('todos os 13 temas do banco real têm >= 25 perguntas válidas e passam a validação de pistas', () => {
     const bank = loadBank(realBankPath);
     const themes = listThemes(bank, 5);
     // "Geral" + 13 categorias
@@ -52,7 +52,7 @@ describe('jogar por temas', () => {
     assert.equal(themes[0].label, 'Geral');
     assert.equal(themes[0].count, bank.length);
     for (const t of themes.slice(1)) {
-      assert.ok(t.count >= 15, 'tema ' + t.id + ' tem ' + t.count);
+      assert.ok(t.count >= 25, 'tema ' + t.id + ' tem ' + t.count);
       // A etiqueta começa por maiúscula
       assert.equal(t.label[0], t.label[0].toLocaleUpperCase('pt-PT'));
     }

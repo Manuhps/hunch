@@ -3,15 +3,20 @@
 -->
 <script setup>
 import LogoHunch from './LogoHunch.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { actions, store } from '../store.js';
 
-// Código da sala vindo do link de convite.
-const params = new URLSearchParams(location.search);
-const linkCode = (params.get('sala') || '').toUpperCase();
+// Código da sala vindo do link de convite (?sala=XXXX), preservado mesmo após a introdução.
+const linkCode = store.pendingRoomCode || (new URLSearchParams(location.search).get('sala') || '').trim().toUpperCase();
 
 const name = ref(store.savedName);
 const code = ref(linkCode);
+const nameInput = ref(null);
+
+// Quando chega por link de convite, foca logo o campo do nome para entrar num toque.
+onMounted(() => {
+  if (linkCode && nameInput.value) nameInput.value.focus();
+});
 const busy = ref(false);
 
 /** Valida o nome e executa a ação, bloqueando os botões enquanto o servidor responde. */
@@ -37,7 +42,7 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
 
     <label class="field">
       <span>O teu nome</span>
-      <input v-model="name" maxlength="20" autocomplete="nickname" placeholder="Ex.: Manuel" @keyup.enter="linkCode ? join() : null" />
+      <input ref="nameInput" v-model="name" maxlength="20" autocomplete="nickname" placeholder="Ex.: Manuel" @keyup.enter="linkCode ? join() : null" />
     </label>
 
     <template v-if="linkCode">

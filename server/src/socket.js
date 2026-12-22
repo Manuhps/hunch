@@ -208,6 +208,23 @@ export function registerSocketHandlers(io, manager, config = manager.config || {
       return { room };
     });
 
+    // O anfitrião escolhe o número de rondas da partida no lobby (6, 12 ou 18).
+    on('set_rounds', ({ rounds }) => {
+      if (typeof rounds !== 'number' || !Number.isInteger(rounds)) {
+        throw new GameError('INVALID_ROUNDS', 'Escolhe 6, 12 ou 18 rondas.');
+      }
+      const { room, playerId } = current();
+      room.setRounds(playerId, rounds);
+      return { room };
+    });
+
+    // O apresentador troca a pergunta atual por outra do mesmo tema (máx. 1 vez por ronda).
+    on('swap_question', () => {
+      const { room, playerId } = current();
+      room.swapQuestion(playerId);
+      return { room };
+    });
+
     // O anfitrião começa a partida.
     on('match:start', () => {
       const { room, playerId } = current();
