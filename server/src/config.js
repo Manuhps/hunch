@@ -30,9 +30,9 @@ export function loadConfig(env = process.env) {
     minPlayers: readNumber(env, 'MIN_PLAYERS', 2),
     maxPlayers: readNumber(env, 'MAX_PLAYERS', 16),
     maxConsecutiveAttempts: readNumber(env, 'MAX_CONSECUTIVE_ATTEMPTS', 3),
-    // A pista 1 aparece HINT1_MS depois de as respostas abrirem pela primeira vez (60 s); a pista 2 aparece
-    // HINT2_MS depois da pista 1 (90 s) e a pista 3 aparece HINT3_MS depois da pista 2 (120 s).
-    hint1Ms: readNumber(env, 'HINT1_MS', 60_000),
+    // A pista 1 aparece HINT1_MS depois de as respostas abrirem pela primeira vez (30 s); a pista 2 aparece
+    // HINT2_MS depois da pista 1 (60 s no total) e a pista 3 aparece HINT3_MS depois da pista 2 (90 s no total).
+    hint1Ms: readNumber(env, 'HINT1_MS', 30_000),
     hint2Ms: readNumber(env, 'HINT2_MS', 30_000),
     hint3Ms: readNumber(env, 'HINT3_MS', 30_000),
     drawMs: readNumber(env, 'DRAW_MS', 3_500),

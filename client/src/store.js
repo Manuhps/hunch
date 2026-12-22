@@ -129,6 +129,15 @@ socket.on('replaced', () => {
   store.error = 'Abriste o jogo noutro separador ou dispositivo.';
 });
 
+// O anfitrião expulsou este jogador: esquece a sala (para não voltar a entrar ao recarregar) e volta ao início.
+socket.on('room:kicked', (payload) => {
+  localStorage.removeItem(ROOM_KEY);
+  store.state = null;
+  store.timer = null;
+  store.error = typeof payload?.message === 'string' ? payload.message.slice(0, 120) : 'Foste removido da sala pelo anfitrião.';
+  history.replaceState(null, '', '/');
+});
+
 /** Ações que os ecrãs podem pedir ao servidor. */
 export const actions = {
   async createRoom(name) {
@@ -163,6 +172,8 @@ export const actions = {
   closeQuestion: () => request('question:close'),
   redraw: () => request('round:redraw'),
   newMatch: () => request('match:new'),
+  // Só o anfitrião: expulsa outro jogador (o servidor valida tudo).
+  kickPlayer: (targetId) => request('room:kick', { targetId }),
 };
 
 /** Link de convite que abre a app com o código da sala já preenchido. */

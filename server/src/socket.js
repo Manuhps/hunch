@@ -269,6 +269,31 @@ export function registerSocketHandlers(io, manager, config = manager.config || {
       return { room };
     });
 
+    // O anfitrião expulsa um jogador: valida o id, avisa a ligação do expulso e tira-a da sala.
+    on('room:kick', ({ targetId }) => {
+      const safeTarget = assertString(targetId, {
+        maxLength: 64,
+        required: true,
+        code: 'INVALID_INPUT',
+        message: 'Jogador inválido.',
+      });
+      if (!ID_PATTERN.test(safeTarget)) throw new GameError('INVALID_INPUT', 'Jogador inválido.');
+      const { room, playerId } = current();
+      room.kickPlayer(playerId, safeTarget);
+      const targetSocketId = sockets.get(key(room.code, safeTarget));
+      sockets.delete(key(room.code, safeTarget));
+      if (targetSocketId) {
+        const target = io.sockets.sockets.get(targetSocketId);
+        io.to(targetSocketId).emit('room:kicked', { message: 'Foste removido da sala pelo anfitrião.' });
+        if (target) {
+          target.leave(room.code);
+          target.data.code = undefined;
+          target.data.playerId = undefined;
+        }
+      }
+      return { room };
+    });
+
     // Voltar ao lobby depois do fim da partida.
     on('match:new', () => {
       const { room, playerId } = current();

@@ -75,6 +75,9 @@ export class Room {
     this.usedQuestionIds = new Set(); // perguntas já usadas em todas as partidas desta sala
     this.matchQuestionIds = new Set(); // perguntas já usadas só nesta partida
     this.presenterId = null;
+    this.presenterCounts = new Map(); // playerId -> vezes que já apresentou nesta partida (sorteio justo)
+    this.lastPresenterId = null; // apresentador da ronda anterior, para evitar repetir logo a seguir
+    this.kickedIds = new Set(); // jogadores expulsos pelo anfitrião: não podem voltar a entrar nesta sala
     this.question = null; // estado da ronda atual, ver _startRound
     this.lastResult = null;
     this.history = []; // { round, winnerId, reason } de cada ronda terminada desta partida (folha de pontos)
@@ -93,6 +96,10 @@ export class Room {
     const cleanName = String(name ?? '').trim().replace(/\s+/g, ' ').slice(0, MAX_NAME_LENGTH);
     if (!cleanName) throw new GameError('NAME_REQUIRED', 'Escreve o teu nome.');
 
+    // Quem foi expulso pelo anfitrião não volta a entrar com o mesmo identificador.
+    if (this.kickedIds.has(id)) {
+      throw new GameError('KICKED', 'Foste removido desta sala pelo anfitrião.');
+    }
     let player = this.players.get(id);
     if (!player) {
       // Mesmo nome de um jogador desligado: trata-se como esse jogador a voltar.
@@ -233,6 +240,8 @@ export class Room {
     this.history = [];
     this.matchQuestionIds = new Set();
     this.swapsUsed = 0; // cada partida começa com o orçamento de trocas completo
+    this.presenterCounts = new Map(); // contagem de apresentações recomeça em cada partida
+    this.lastPresenterId = null;
     this.lastResult = null;
     this._nextRound();
   }
@@ -282,7 +291,7 @@ export class Room {
       this.phase = PHASES.LOBBY;
       return;
     }
-    this.presenterId = randomItem(candidates, this.rng).id;
+    this.presenterId = this._pickPresenter(candidates);
     this.drawCount += 1;
     this.phase = PHASES.DRAW;
     this.question = {
@@ -308,6 +317,44 @@ export class Room {
   }
 
   /**
+   * Sorteio justo do apresentador: escolhe ao acaso só entre quem apresentou menos vezes nesta partida
+   * e, havendo empate, evita repetir o apresentador da ronda anterior. Assim, com 6 jogadores e 6 rondas,
+   * todos apresentam 1 vez; com 4 jogadores e 6 rondas, ninguém apresenta 3 vezes.
+   */
+  _pickPresenter(candidates) {
+    // Quem entrou a meio começa no mínimo atual, para ter a sua vez sem desequilibrar os outros.
+    const known = candidates.filter((p) => this.presenterCounts.has(p.id)).map((p) => this.presenterCounts.get(p.id));
+    const floor = known.length ? Math.min(...known) : 0;
+    for (const p of candidates) {
+      if (!this.presenterCounts.has(p.id)) this.presenterCounts.set(p.id, floor);
+    }
+    const min = Math.min(...candidates.map((p) => this.presenterCounts.get(p.id)));
+    let pool = candidates.filter((p) => this.presenterCounts.get(p.id) === min);
+    // Só evita o apresentador anterior se houver outra opção empatada.
+    if (pool.length > 1) pool = pool.filter((p) => p.id !== this.lastPresenterId);
+    const chosen = randomItem(pool, this.rng).id;
+    this.presenterCounts.set(chosen, this.presenterCounts.get(chosen) + 1);
+    this.lastPresenterId = chosen;
+    return chosen;
+  }
+
+  /**
+   * Verdadeiro se, além de playerId, há outro jogador que ainda pode carregar nesta ronda
+   * (ligado, não é o apresentador e não está bloqueado). Serve para a regra de não responder duas vezes
+   * seguidas não deixar a ronda presa quando só resta quem acabou de errar.
+   */
+  _othersCanBuzz(playerId) {
+    const q = this.question;
+    return this.connectedPlayers().some((p) => p.id !== playerId && p.id !== this.presenterId && !q.blocked.has(p.id));
+  }
+
+  /** Verdadeiro se este jogador errou a última resposta e tem de esperar que outro jogador tente primeiro. */
+  _mustWaitTurn(playerId) {
+    const q = this.question;
+    return Boolean(q && q.lastWrongBy === playerId && this._othersCanBuzz(playerId));
+  }
+
+  /**
    * O apresentador abre as respostas. Só a primeira vez inicia a contagem das pistas: se as respostas
    * reabrirem depois de uma Errada, o tempo das pistas continua a contar desde o início.
    */
@@ -325,7 +372,7 @@ export class Room {
     }
   }
 
-  /** Desbloqueia a pista n (1 aos 60 s, 2 aos 90 s, 3 aos 120 s). As pistas só são enviadas ao apresentador. */
+  /** Desbloqueia a pista n (por omissão 1 aos 30 s, 2 aos 60 s, 3 aos 90 s). As pistas só são enviadas ao apresentador. */
   _unlockHint(n) {
     if (this.phase !== PHASES.QUESTION || !this.question) return;
     this.question.hintsUnlocked = Math.max(this.question.hintsUnlocked, n);
@@ -343,6 +390,10 @@ export class Room {
     if (!q.buzzOpen || q.buzzedBy) return false;
     if (playerId === this.presenterId) return false;
     if (q.blocked.has(playerId)) return false;
+    // Na mesma ronda, quem acabou de errar não pode carregar logo a seguir: outro jogador tenta primeiro.
+    if (this._mustWaitTurn(playerId)) return false;
+    // Outro jogador carregou: quem errou antes já pode voltar a tentar depois desta resposta.
+    if (q.lastWrongBy && q.lastWrongBy !== playerId) q.lastWrongBy = null;
     q.buzzedBy = playerId;
     q.buzzOpen = false;
     q.answerSeq = ++this.answerSeq;
@@ -387,6 +438,7 @@ export class Room {
     q.buzzedBy = null;
     q.buzzOpen = false;
     q.wrongBy = playerId;
+    q.lastWrongBy = playerId; // fica à espera que outro jogador tente antes de poder carregar outra vez
     this._schedule(this.config.wrongFeedbackMs, () => {
       // Se a pergunta já acabou entretanto, não há nada a reabrir.
       if (this.phase !== PHASES.QUESTION || this.question !== q || !q.wrongBy) return;
@@ -513,6 +565,68 @@ export class Room {
     });
   }
 
+  /**
+   * O anfitrião expulsa um jogador. O jogador sai da sala (e dos pontos) e não pode voltar a entrar
+   * com o mesmo identificador. Se estava a responder, o botão reabre para os outros; se era o apresentador,
+   * sorteia-se outro com uma pergunta nova; se ficarem menos jogadores do que o mínimo, volta-se ao lobby.
+   */
+  kickPlayer(requesterId, targetId) {
+    this._requireHost(requesterId);
+    if (requesterId === targetId) throw new GameError('CANNOT_KICK_SELF', 'Não te podes expulsar a ti próprio.');
+    if (!this.players.has(targetId)) throw new GameError('PLAYER_NOT_FOUND', 'Esse jogador já não está na sala.');
+
+    this.players.delete(targetId);
+    this.presenterCounts.delete(targetId);
+    this.kickedIds.add(targetId);
+    if (this.lastPresenterId === targetId) this.lastPresenterId = null;
+
+    const inRound = this.phase === PHASES.DRAW || this.phase === PHASES.QUESTION || this.phase === PHASES.ROUND_END;
+    if (inRound && this.connectedPlayers().length < this.config.minPlayers) {
+      // Já não há jogadores suficientes para continuar: volta ao lobby com os pontos a zero.
+      this._resetToLobby();
+    } else if ((this.phase === PHASES.DRAW || this.phase === PHASES.QUESTION) && targetId === this.presenterId) {
+      // O apresentador já viu a resposta: novo sorteio com uma pergunta nova, na mesma ronda.
+      this._clearTimers();
+      this._startRound(this._takeQuestion());
+    } else if (this.phase === PHASES.QUESTION && this.question) {
+      const q = this.question;
+      q.blocked.delete(targetId);
+      q.attempts.delete(targetId);
+      if (q.lastWrongBy === targetId) q.lastWrongBy = null;
+      if (q.streak.playerId === targetId) q.streak = { playerId: null, count: 0 };
+      if (q.buzzedBy === targetId) {
+        // Estava a responder: pára os 3 s e reabre os botões para os outros.
+        this._stopAnswerTimer();
+        q.buzzedBy = null;
+        q.awaitingJudgement = false;
+        q.buzzOpen = true;
+      }
+      if (q.wrongBy === targetId) {
+        // Estava no aviso "Errada": reabre já, o temporizador do aviso deixa de ter efeito.
+        q.wrongBy = null;
+        q.buzzOpen = true;
+      }
+    }
+    this._syncAutoRounds();
+    return true;
+  }
+
+  /** Volta ao lobby a meio de uma partida (por exemplo, sem jogadores suficientes depois de uma expulsão). */
+  _resetToLobby() {
+    this._clearTimers();
+    this.phase = PHASES.LOBBY;
+    this.round = 0;
+    this.history = [];
+    this.lastResult = null;
+    this.presenterId = null;
+    this.question = null;
+    this.swapsUsed = 0;
+    for (const p of this.players.values()) {
+      p.score = 0;
+      p.ready = false;
+    }
+  }
+
   /** Verdadeiro se o apresentador da ronda atual está desligado. */
   presenterAway() {
     if (this.phase !== PHASES.DRAW && this.phase !== PHASES.QUESTION) return false;
@@ -618,6 +732,8 @@ export class Room {
             blocked: q.blocked.has(p.id),
           })),
         youBlocked: q.blocked.has(playerId),
+        // Errou a última resposta e tem de esperar que outro jogador tente (regra da mesma ronda).
+        youWaitingTurn: !q.blocked.has(playerId) && this._mustWaitTurn(playerId),
         answerSeq: q.answerSeq,
         answerMs: this.config.answerMs,
         answerRemainingMs: this._answerRemainingMs(),

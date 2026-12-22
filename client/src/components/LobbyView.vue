@@ -4,6 +4,7 @@
 <script setup>
 import RulesLink from './RulesLink.vue';
 import QrCodeSvg from './QrCodeSvg.vue';
+import KickButton from './KickButton.vue';
 import { computed, ref } from 'vue';
 import { actions, shareLink, store } from '../store.js';
 
@@ -144,6 +145,8 @@ async function copyLink() {
           <small v-if="p.id === s.hostId" class="muted">Anfitrião</small>
         </span>
         <span class="tag" :class="p.ready ? '' : 'tag--wait'">{{ p.ready ? 'Pronto' : 'À espera' }}</span>
+        <!-- Só o anfitrião vê o botão de expulsar, e nunca na própria linha. -->
+        <KickButton v-if="s.isHost && p.id !== s.you" :target-id="p.id" :name="p.name" />
       </li>
     </ul>
 

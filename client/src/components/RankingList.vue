@@ -4,6 +4,7 @@
 -->
 <script setup>
 import AnimatedScore from './AnimatedScore.vue';
+import KickButton from './KickButton.vue';
 
 defineProps({
   ranking: { type: Array, required: true },
@@ -12,6 +13,8 @@ defineProps({
   /** Quando indicado (ex.: fim da ronda), anima o +1 do vencedor ao montar a lista. */
   winnerId: { type: String, default: '' },
   compact: { type: Boolean, default: false },
+  /** Verdadeiro para o anfitrião: mostra «Expulsar» nas linhas dos outros jogadores durante a partida. */
+  kickable: { type: Boolean, default: false },
 });
 </script>
 
@@ -34,6 +37,7 @@ defineProps({
           suffix=" pt"
         />
       </span>
+      <KickButton v-if="kickable && p.id !== you" :target-id="p.id" :name="p.name" />
     </li>
   </ol>
 </template>
