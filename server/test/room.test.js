@@ -67,7 +67,7 @@ describe('presenter draw', () => {
     assert.equal(room.phase, PHASES.QUESTION);
   });
 
-  test('every round draws again, so the same person may present twice in a row', () => {
+  test('every round draws again, but fairly: whoever presented already is not drawn again while others have not', () => {
     const room = makeRoom({ rng: () => 0, time });
     startAndSkipDraw(room, time);
     const first = room.presenterId;
@@ -75,7 +75,8 @@ describe('presenter draw', () => {
     time.advance(room.config.roundEndMs);
     time.advance(room.config.drawMs);
     assert.equal(room.round, 2);
-    assert.equal(room.presenterId, first);
+    // Sorteio justo: com o rng sempre a 0, o apresentador anterior não sai outra vez enquanto houver outros por apresentar.
+    assert.notEqual(room.presenterId, first);
   });
 
   test('the draw phase lasts drawMs before the question appears', () => {
@@ -156,9 +157,12 @@ describe('answers and scoring', () => {
   });
 
   test('after 3 consecutive wrong attempts a player is blocked for the rest of the question', () => {
+    // Só é possível errar 3 vezes seguidas quando mais ninguém pode tentar (aqui o outro jogador está desligado).
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const [p1, p2] = nonPresenters(room);
+    const p2Name = room.players.get(p2).name;
+    room.disconnect(p2);
     room.openBuzz(room.presenterId);
     for (let i = 0; i < 3; i++) {
       assert.equal(room.buzz(p1), true, 'attempt ' + (i + 1));
@@ -169,6 +173,7 @@ describe('answers and scoring', () => {
     assert.equal(room.viewFor(p1).question.youBlocked, true);
     const row = room.viewFor(room.presenterId).question.attempts.find((a) => a.id === p1);
     assert.deepEqual({ total: row.total, blocked: row.blocked }, { total: 3, blocked: true });
+    room.addPlayer({ id: p2, name: p2Name });
     assert.equal(room.buzz(p2), true, 'others can still answer');
   });
 
@@ -183,26 +188,34 @@ describe('answers and scoring', () => {
       time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     };
     wrong(p1);
-    wrong(p1);
+    // Regra da mesma ronda: quem acabou de errar espera que outro jogador tente primeiro.
+    assert.equal(room.buzz(p1), false);
+    assert.equal(room.viewFor(p1).question.youWaitingTurn, true);
     wrong(p2);
     wrong(p1);
     assert.equal(room.question.blocked.has(p1), false);
-    assert.equal(room.question.attempts.get(p1), 3);
+    assert.equal(room.question.attempts.get(p1), 2);
   });
 
   test('the block only lasts for that question', () => {
     const room = makeRoom({ rng: () => 0, time });
     startAndSkipDraw(room, time);
-    const [p1] = nonPresenters(room);
+    // O rng a 0 sorteia a Ana; a Carla erra 3 vezes com o Bruno desligado (único a poder tentar).
+    const p1 = 'carla';
+    room.disconnect('bruno');
     room.openBuzz(room.presenterId);
     for (let i = 0; i < 3; i++) {
       room.buzz(p1);
       room.judge(room.presenterId, false);
       time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
     }
+    assert.equal(room.question.blocked.has(p1), true);
+    room.addPlayer({ id: 'bruno', name: 'Bruno' });
     room.closeQuestion(room.presenterId);
     time.advance(room.config.roundEndMs);
     time.advance(room.config.drawMs);
+    // Sorteio justo: na ronda 2 apresenta o Bruno, e a Carla volta a poder carregar.
+    assert.equal(room.presenterId, 'bruno');
     room.openBuzz(room.presenterId);
     assert.equal(room.buzz(p1), true);
   });
@@ -225,7 +238,7 @@ describe('timer and hints', () => {
     const room = makeRoom({ time, config: { hint3Ms: 45_000 } });
     startAndSkipDraw(room, time);
     room.openBuzz(room.presenterId);
-    time.advance(90_000);
+    time.advance(60_000); // pista 2 aos 60 s
     assert.equal(room.question.hintsUnlocked, 2);
     time.advance(44_999);
     assert.equal(room.question.hintsUnlocked, 2);
@@ -233,18 +246,18 @@ describe('timer and hints', () => {
     assert.equal(room.question.hintsUnlocked, 3);
   });
 
-  test('closing the question after hint 2 but before 120 s cancels hint 3', () => {
+  test('closing the question after hint 2 but before 90 s cancels hint 3', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     room.openBuzz(room.presenterId);
-    time.advance(100_000);
+    time.advance(70_000); // entre a pista 2 (60 s) e a pista 3 (90 s)
     assert.equal(room.question.hintsUnlocked, 2);
     room.closeQuestion(room.presenterId);
     time.advance(60_000);
     assert.notEqual(room.phase, PHASES.QUESTION);
   });
 
-  test('hint 1 unlocks 60 s after buzzing opens, hint 2 at 90 s and hint 3 at 120 s, only for the presenter', () => {
+  test('hint 1 unlocks 30 s after buzzing opens, hint 2 at 60 s and hint 3 at 90 s, only for the presenter', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const [p1] = nonPresenters(room);
@@ -254,7 +267,7 @@ describe('timer and hints', () => {
     assert.equal(room.timerInfo(), null);
 
     room.openBuzz(room.presenterId);
-    time.advance(59_999);
+    time.advance(29_999); // pista 1 aos 30 s
     assert.equal(room.question.hintsUnlocked, 0);
     assert.equal(room.timerInfo().nextHintInMs, 1);
 
@@ -294,15 +307,15 @@ describe('timer and hints', () => {
     startAndSkipDraw(room, time);
     const [p1] = nonPresenters(room);
     room.openBuzz(room.presenterId);
-    time.advance(40_000);
+    time.advance(20_000);
     room.buzz(p1);
     room.judge(room.presenterId, false);
     time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
-    time.advance(20_000);
+    time.advance(10_000); // 32 s no total: só a pista 1 (30 s) já saiu
     assert.equal(room.question.hintsUnlocked, 1);
   });
 
-  test('a correct answer before 60 s cancels the hints', () => {
+  test('a correct answer before 30 s cancels the hints', () => {
     const changes = [];
     const room = makeRoom({ time });
     room.onChange = () => changes.push(room.phase);
@@ -524,6 +537,9 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
   test('3 consecutive wrong answers block the player; waiting past 3 s does not count', () => {
     const room = setup();
     const [p1, p2] = nonPresenters(room);
+    // O outro jogador está desligado, por isso o p1 é o único que pode tentar e pode errar 3 vezes seguidas.
+    const p2Name = room.players.get(p2).name;
+    room.disconnect(p2);
     for (let i = 0; i < 3; i++) {
       assert.equal(room.buzz(p1), true);
       time.advance(room.config.answerMs + 1000);
@@ -534,6 +550,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
     assert.equal(attemptsOf(room, p1), 3);
     assert.equal(room.question.blocked.has(p1), true);
     assert.equal(room.buzz(p1), false);
+    room.addPlayer({ id: p2, name: p2Name });
     assert.equal(room.buzz(p2), true);
   });
 
@@ -652,7 +669,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
 });
 
 describe('hint times in the state', () => {
-  test('viewFor exposes when each hint unlocks (60, 90 and 120 s with the test config)', () => {
+  test('viewFor exposes when each hint unlocks (30, 60 and 90 s with the test config)', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const c = room.config;

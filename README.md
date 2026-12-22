@@ -112,7 +112,7 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **101 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
+- **113 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -126,13 +126,13 @@ Documentação detalhada:
 2. **Entrar:** os outros abrem o link, leem o QR code do lobby (ou escrevem o código), põem o nome e entram. No lobby vê-se quem está ligado e cada um carrega em **Pronto**.
 3. **Começar:** quem criou a sala (o anfitrião) começa a partida quando houver pelo menos 2 jogadores prontos (o apresentador e pelo menos 1 jogador).
 4. **Partida:** uma partida tem **6, 12 ou 18 rondas** (sugestão automática: 2 a 5 jogadores, 6; 6 a 10, 12; 11 a 16, 18; o anfitrião pode escolher outra) e cada ronda tem **uma pergunta**. Cabem no máximo 16 jogadores por sala.
-5. **Sorteio:** no início de cada ronda a app sorteia o apresentador entre todos os jogadores ligados. O sorteio é aleatório, por isso a mesma pessoa pode sair mais do que uma vez.
+5. **Sorteio justo:** no início de cada ronda a app sorteia o apresentador entre os jogadores ligados que apresentaram menos vezes nessa partida e, havendo empate, evita repetir o da ronda anterior. Com 6 jogadores e 6 rondas, todos apresentam exatamente 1 vez.
 6. **Ecrã do apresentador:** vê a pergunta, a resposta certa, as pistas quando ficam disponíveis, quem carregou primeiro, as tentativas de cada jogador e os botões **Iniciar resposta**, **Correta**, **Errada**, **Fechar pergunta** e **Trocar pergunta** (antes de alguém carregar, no máximo 1 vez por ronda; 1 troca por partida com 6 rondas, 2 com 12 e 3 com 18).
 7. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
 8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
 9. **Tempo para responder:** quem carrega primeiro tem **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. O apresentador pode marcar **Correta** ou **Errada** logo, dentro desses 3 segundos. Se os 3 segundos acabarem sem marcação, **nada é dado como errado**: a resposta fica **à espera da avaliação do apresentador**, sem limite de tempo, e o botão continua fechado para os outros. O jogador que respondeu vê «Tempo de resposta acabou» e «à espera da avaliação do apresentador»; os outros jogadores veem «Rui carregou primeiro» e «a aguardar avaliação do apresentador» (durante e depois dos 3 segundos); o apresentador vê «Tempo de resposta acabou, avalia a resposta». Uma marcação para uma resposta que já terminou e foi substituída por outra é recusada. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára; quando ele volta não há novos 3 segundos: a resposta fica à espera da avaliação e ele só tem de avaliar.
-10. **Errada:** os botões voltam a abrir. Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
-11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **60 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (90 no total) aparece a **pista 2**, e mais **30 segundos** depois (120 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+10. **Errada:** os botões voltam a abrir, mas quem errou espera que outro jogador tente primeiro (só nessa ronda; se mais ninguém puder tentar, pode voltar a carregar). Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **30 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (60 no total) aparece a **pista 2**, e mais **30 segundos** depois (90 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
 12. **Fim:** depois da última ronda aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
@@ -140,6 +140,7 @@ Outros pormenores:
 - Em cada partida saem perguntas diferentes, escolhidas ao acaso entre as 346 do banco (ou só entre as do tema escolhido). Na mesma sala, as perguntas só se repetem depois de todas terem saído.
 - Se alguém recarregar a página ou perder a ligação, volta a entrar automaticamente como o mesmo jogador (a app guarda um identificador no browser) e mantém os pontos.
 - Se o apresentador se desligar a meio de uma ronda, qualquer jogador pode sortear um novo apresentador. Nesse caso usa-se uma pergunta nova, porque o apresentador anterior já tinha visto a resposta.
+- O anfitrião pode expulsar um jogador (no lobby ou durante a partida, com confirmação em dois toques). Se o expulso estava a responder, os botões reabrem; se era o apresentador, sorteia-se outro com uma pergunta nova; se ficarem menos de 2 jogadores, a sala volta ao lobby.
 - Se o anfitrião sair, o papel passa para outro jogador ligado.
 - Salas vazias são apagadas ao fim de 10 minutos.
 
@@ -236,7 +237,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os 101 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`) e dos utilitários de animação (`motion.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 113 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`) e dos utilitários de animação (`motion.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -254,7 +255,7 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm run dev` | Servidor com `node --watch` na porta 3000 e Vite na porta 5173, em paralelo (`concurrently`) |
 | `npm run build` | Compila a app Vue para `client/dist` |
 | `npm start` | Arranca o servidor (`node src/index.js`), que serve o jogo e a app compilada |
-| `npm test` | Corre os 101 testes de `server/test` com `node:test` |
+| `npm test` | Corre os 113 testes de `server/test` com `node:test` |
 | `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados (`server/scripts/smoke.js`) |
 | `npm run preview -w client` | Pré-visualização do build do Vite (só o cliente, sem jogo) |
 | `npm audit --audit-level=high` | Procura vulnerabilidades conhecidas nas dependências (o CI falha se houver de nível alto) |
@@ -270,7 +271,7 @@ PORT=3000
 MIN_PLAYERS=2
 MAX_PLAYERS=16
 MAX_CONSECUTIVE_ATTEMPTS=3
-HINT1_MS=60000
+HINT1_MS=30000
 HINT2_MS=30000
 HINT3_MS=30000
 DRAW_MS=3500
@@ -299,7 +300,7 @@ Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/s
 | `MIN_PLAYERS` | 2 | Jogadores prontos necessários para começar |
 | `MAX_PLAYERS` | 16 | Jogadores por sala (quem já estava na sala pode sempre voltar a entrar) |
 | `MAX_CONSECUTIVE_ATTEMPTS` | 3 | Tentativas erradas seguidas antes do bloqueio |
-| `HINT1_MS` | 60000 | Tempo até à pista 1 (ms) |
+| `HINT1_MS` | 30000 | Tempo até à pista 1 (ms) |
 | `HINT2_MS` | 30000 | Tempo entre a pista 1 e a pista 2 (ms) |
 | `HINT3_MS` | 30000 | Tempo entre a pista 2 e a pista 3 (ms) |
 | `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |

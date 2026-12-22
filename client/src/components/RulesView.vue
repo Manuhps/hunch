@@ -1,6 +1,6 @@
 <!--
   Página /regras: todas as regras do jogo, escritas a partir do comportamento do servidor e da configuração
-  (6, 12 ou 18 rondas, mínimo de 2 jogadores prontos, pistas aos 60, 90 e 120 s, 3 s para responder, 3 tentativas seguidas).
+  (6, 12 ou 18 rondas, mínimo de 2 jogadores prontos, pistas aos 30, 60 e 90 s, 3 s para responder, 3 tentativas seguidas).
 -->
 <script setup>
 import LogoHunch from './LogoHunch.vue';
@@ -38,7 +38,7 @@ function back(event) {
     <h3>Rondas e apresentador</h3>
     <ul>
       <li>Uma partida tem 6, 12 ou 18 rondas e cada ronda tem uma pergunta, lida em voz alta.</li>
-      <li>No início de cada ronda, a app sorteia o apresentador ao acaso entre os jogadores ligados. A mesma pessoa pode ser sorteada mais do que uma vez.</li>
+      <li>No início de cada ronda, a app sorteia o apresentador entre os jogadores ligados que apresentaram menos vezes nessa partida, por isso todos apresentam de forma equilibrada e ninguém apresenta duas vezes seguidas se houver alternativa.</li>
       <li>O apresentador vê a pergunta, a resposta certa e as pistas. Não responde nem ganha pontos nessa ronda.</li>
       <li>As respostas são ditas em voz alta. O apresentador carrega em «Iniciar resposta» para abrir os botões dos jogadores.</li>
     </ul>
@@ -46,7 +46,7 @@ function back(event) {
     <h3>Pistas</h3>
     <ul>
       <li>A contagem do tempo começa quando o apresentador carrega em «Iniciar resposta» pela primeira vez.</li>
-      <li>Se ninguém acertar em 60 segundos, aparece a pista 1. Aos 90 segundos aparece a pista 2 e aos 120 segundos a pista 3.</li>
+      <li>Se ninguém acertar em 30 segundos, aparece a pista 1. Aos 60 segundos aparece a pista 2 e aos 90 segundos a pista 3.</li>
       <li>As pistas aparecem só no ecrã do apresentador, para ele as ler em voz alta. São relativas: não contam um facto novo, só vão apertando o cerco.</li>
       <li>Depois da pista 3 não há mais limite de tempo. O apresentador decide quando fechar a pergunta.</li>
     </ul>
@@ -58,6 +58,7 @@ function back(event) {
       <li>Quem carrega primeiro tem 3 segundos para dizer a resposta.</li>
       <li>O apresentador pode marcar «Correta» ou «Errada» logo, dentro desses 3 segundos.</li>
       <li>Se os 3 segundos acabarem sem marcação, nada é dado como errado: a resposta fica à espera da avaliação do apresentador, sem limite de tempo, e o botão continua fechado para os outros.</li>
+      <li>Na mesma ronda, quem erra não pode carregar logo a seguir: outro jogador tem de tentar primeiro. Se mais ninguém puder tentar, pode voltar a carregar.</li>
       <li>Se a resposta estiver «Correta», o jogador ganha 1 ponto e passa-se à ronda seguinte, com novo sorteio.</li>
     </ul>
 
@@ -79,6 +80,7 @@ function back(event) {
     <h3>Ligações e anfitrião</h3>
     <ul>
       <li>Se recarregares a página ou perderes a ligação, voltas a entrar automaticamente como o mesmo jogador e manténs os pontos.</li>
+      <li>O anfitrião pode expulsar um jogador (com confirmação). Quem é expulso sai da sala e não volta a entrar nela.</li>
       <li>Se o apresentador se desligar a meio de uma ronda, qualquer jogador pode sortear um novo apresentador. Nesse caso usa-se uma pergunta nova, porque o apresentador anterior já tinha visto a resposta.</li>
       <li>Se o apresentador se desligar enquanto alguém está a responder, a contagem dos 3 segundos pára. Quando ele volta, não há novos 3 segundos: a resposta fica à espera da avaliação.</li>
       <li>Se o anfitrião sair, o papel de anfitrião passa para outro jogador ligado.</li>

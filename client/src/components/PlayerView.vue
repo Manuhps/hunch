@@ -22,6 +22,8 @@ const mode = computed(() => {
   if (q.value.wrongBy) return q.value.wrongBy === s.value.you ? 'wrongMe' : 'wrongOther';
   if (q.value.buzzedBy === s.value.you) return 'first';
   if (q.value.youBlocked) return 'blocked';
+  // Errou a última resposta: nesta ronda tem de esperar que outro jogador tente primeiro.
+  if (q.value.youWaitingTurn) return 'waitTurn';
   if (q.value.buzzedBy) return 'other';
   if (q.value.buzzOpen) return 'open';
   return 'waiting';
@@ -65,6 +67,7 @@ function press() {
       <template v-else-if="mode === 'first'">És o primeiro!<br /><small>Responde!</small></template>
       <template v-else-if="mode === 'other'">{{ q.buzzedByName }}<br /><small>carregou primeiro</small></template>
       <template v-else-if="mode === 'blocked'">Bloqueado<br /><small>até ao fim da pergunta</small></template>
+      <template v-else-if="mode === 'waitTurn'">Espera a tua vez<br /><small>Outro jogador tem de tentar primeiro</small></template>
       <template v-else>Aguarda<br /><small>o apresentador</small></template>
     </button>
 
@@ -83,6 +86,6 @@ function press() {
     <p v-if="mode === 'open'" class="status status--open">Botões abertos</p>
 
     <!-- Passa quem carregou primeiro para destacar suavemente a sua linha na classificação. -->
-    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" compact />
+    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" :kickable="s.isHost" compact />
   </section>
 </template>

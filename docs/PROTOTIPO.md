@@ -55,7 +55,7 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ### 3.4 Jogo: vista do apresentador
 ![Apresentador](screenshots/apresentador.png)
 - Tema e dificuldade, pergunta e resposta.
-- Barra de tempo de 24 blocos de 5 s com marcos P1, P2 e P3 (60, 90 e 120 s) e as pistas desbloqueadas.
+- Barra de tempo de 18 blocos de 5 s com marcos P1, P2 e P3 (30, 60 e 90 s) e as pistas desbloqueadas.
 - Estados: à espera de alguém carregar; jogador a responder (3 s); à espera da avaliação (sem limite); **Correta** / **Errada**; **Fechar pergunta**; aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
 - Lista de tentativas seguidas por jogador.
 

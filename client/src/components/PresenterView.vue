@@ -1,5 +1,5 @@
 <!--
-  Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 60, 90 e 120 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
+  Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 30, 60 e 90 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
 -->
 <script setup>
 import RulesLink from './RulesLink.vue';
@@ -89,6 +89,6 @@ function close() {
 
     <h3>Classificação</h3>
     <!-- Passa quem carregou primeiro para destacar suavemente a sua linha na classificação. -->
-    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" compact />
+    <RankingList :ranking="s.ranking" :you="s.you" :buzzed-by="q.buzzedBy || ''" :kickable="s.isHost" compact />
   </section>
 </template>
