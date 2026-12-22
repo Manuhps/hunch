@@ -6,7 +6,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ALLOWED_ROUNDS, Room, suggestedRounds } from '../src/game/Room.js';
+import { ALLOWED_ROUNDS, Room, maxSwapsForRounds, suggestedRounds } from '../src/game/Room.js';
 import { loadConfig } from '../src/config.js';
 import { fakeTime, makeBank, makeRoom, sequenceRng } from './helpers.js';
 
@@ -112,3 +112,77 @@ test('swapQuestion permite 1 troca por ronda ao apresentador, sem repetir pergun
     time.restore();
   }
 });
+
+
+// Avança uma ronda: fecha a pergunta atual sem vencedor e salta os ecrãs intermédios.
+function closeAndNext(room, time) {
+  room.closeQuestion(room.presenterId);
+  time.advance(room.config.roundEndMs);
+  time.advance(room.config.drawMs);
+}
+
+test('maxSwapsForRounds dá 1 troca com 6 rondas, 2 com 12 e 3 com 18', () => {
+  assert.equal(maxSwapsForRounds(6), 1);
+  assert.equal(maxSwapsForRounds(12), 2);
+  assert.equal(maxSwapsForRounds(18), 3);
+});
+
+test('orçamento de trocas por partida: bloqueia quando swapsLeft é 0, bloqueia 2.ª troca na mesma ronda e repõe em newMatch', () => {
+  const time = fakeTime();
+  try {
+    const room = makeRoom({ config: { rounds: 12 }, bank: makeBank(40), time });
+    const host = room.hostId;
+    room.startMatch(host);
+    time.advance(room.config.drawMs);
+    assert.equal(room.viewFor(room.presenterId).question.swapsLeft, 2);
+
+    // Ronda 1: 1.ª troca; a 2.ª na mesma ronda é recusada.
+    room.swapQuestion(room.presenterId);
+    assert.throws(() => room.swapQuestion(room.presenterId), { code: 'ALREADY_SWAPPED' });
+    assert.equal(room.viewFor(room.presenterId).question.swapsLeft, 1);
+
+    // Ronda 2: 2.ª troca, esgota o orçamento.
+    closeAndNext(room, time);
+    room.swapQuestion(room.presenterId);
+    assert.equal(room.viewFor(room.presenterId).question.swapsLeft, 0);
+
+    // Ronda 3: sem trocas disponíveis.
+    closeAndNext(room, time);
+    const view = room.viewFor(room.presenterId).question;
+    assert.equal(view.swapsLeft, 0);
+    assert.equal(view.canSwap, false);
+    assert.throws(() => room.swapQuestion(room.presenterId), { code: 'NO_SWAPS_LEFT' });
+
+    // Termina a partida e começa outra: orçamento reposto.
+    while (room.phase !== 'finished') closeAndNext(room, time);
+    room.newMatch(host);
+    assert.equal(room.swapsUsed, 0);
+  } finally {
+    time.restore();
+  }
+});
+
+test('playedThemes regista o tema no fim da partida, mas nunca o geral', () => {
+  const time = fakeTime();
+  try {
+    const room = makeRoom({ config: { rounds: 2 }, bank: makeBank(40), time });
+    const host = room.hostId;
+    // Partida em 'geral': não fica registada.
+    room.startMatch(host);
+    time.advance(room.config.drawMs);
+    while (room.phase !== 'finished') closeAndNext(room, time);
+    assert.deepEqual(room.viewFor(host).playedThemes, []);
+
+    // Partida com tema escolhido: fica registado e visível no lobby seguinte.
+    room.newMatch(host);
+    room.setTheme(host, 'teste');
+    room.startMatch(host);
+    time.advance(room.config.drawMs);
+    while (room.phase !== 'finished') closeAndNext(room, time);
+    room.newMatch(host);
+    assert.deepEqual(room.viewFor(host).playedThemes, ['teste']);
+  } finally {
+    time.restore();
+  }
+});
+

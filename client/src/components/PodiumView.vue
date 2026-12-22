@@ -41,6 +41,8 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
 
     <div class="tabwrap">
       <span v-if="winners.length" class="tab">Vencedor: {{ winnerLabel }}</span>
+      <!-- Contentor com scroll horizontal próprio: com 12 ou 18 rondas a tabela desliza sem alargar a página. -->
+      <div class="sheet-scroll">
       <table class="sheet">
         <thead>
           <tr>
@@ -60,6 +62,7 @@ const winnerLabel = computed(() => winners.value.map((p) => p.name).join(' e '))
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
     <p class="small muted legend"><span class="mk">1</span> ronda ganha <span class="dot">·</span> sem ponto</p>
 
