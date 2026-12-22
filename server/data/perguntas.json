@@ -2408,5 +2408,1055 @@
     "pista1": "É um estúdio europeu de videojogos.",
     "pista2": "Tem sede em Varsóvia e também gere a loja digital GOG.",
     "pista3": "Tem 3 palavras (2, 7 e 3 letras) e começa por «C»."
+  },
+  {
+    "id": 242,
+    "pergunta": "Qual é a capital do arquipélago da Madeira?",
+    "resposta": "Funchal",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica na costa sul da ilha principal do arquipélago.",
+    "pista2": "É famosa pelo fogo de artifício de fim de ano e pelas flores.",
+    "pista3": "Começa por «F» e tem 7 letras."
+  },
+  {
+    "id": 243,
+    "pergunta": "Qual é o rio que passa sob a Ponte Dom Luís I?",
+    "resposta": "Douro",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Nasce em Espanha e desagua no Atlântico, no norte de Portugal.",
+    "pista2": "Dá nome a uma famosa região vinhateira portuguesa.",
+    "pista3": "Começa por «D» e tem 5 letras."
+  },
+  {
+    "id": 244,
+    "pergunta": "Que cidade portuguesa é conhecida como o «Berço da Nação»?",
+    "resposta": "Guimarães",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no Minho, no distrito de Braga.",
+    "pista2": "Tem um castelo medieval ligado a Dom Afonso Henriques.",
+    "pista3": "Começa por «G» e tem 9 letras."
+  },
+  {
+    "id": 245,
+    "pergunta": "Qual é o maior distrito de Portugal em área?",
+    "resposta": "Beja",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica no sul do país, no Baixo Alentejo.",
+    "pista2": "Faz fronteira com Espanha a leste e com o Algarve a sul.",
+    "pista3": "Começa por «B» e tem 4 letras."
+  },
+  {
+    "id": 246,
+    "pergunta": "Qual é o nome do palácio colorido no topo da Serra de Sintra?",
+    "resposta": "Palácio da Pena",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Foi mandado construir no século XIX pelo rei Dom Fernando II.",
+    "pista2": "Mistura tons de amarelo e vermelho no cimo da serra.",
+    "pista3": "Tem 3 palavras e começa por «P»."
+  },
+  {
+    "id": 247,
+    "pergunta": "Que cidade é conhecida como a «Veneza de Portugal» devido aos seus canais?",
+    "resposta": "Aveiro",
+    "tema": "Portugal",
+    "dificuldade": "facil",
+    "pista1": "Fica no litoral centro, junto a uma ria.",
+    "pista2": "É famosa pelos barcos moliceiros e pelos ovos moles.",
+    "pista3": "Começa por «A» e tem 6 letras."
+  },
+  {
+    "id": 248,
+    "pergunta": "Que navegador português comandou a armada que chegou ao Brasil em 1500?",
+    "resposta": "Pedro Álvares Cabral",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Nasceu em Belmonte, na Beira Baixa.",
+    "pista2": "A sua viagem tinha como destino inicial a Índia.",
+    "pista3": "Tem 3 palavras e começa por «P»."
+  },
+  {
+    "id": 249,
+    "pergunta": "Qual é a ilha mais extensa do arquipélago dos Açores?",
+    "resposta": "São Miguel",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Pertence ao Grupo Oriental do arquipélago.",
+    "pista2": "Alberga a Lagoa das Sete Cidades e a cidade de Ponta Delgada.",
+    "pista3": "Tem 2 palavras e começa por «S»."
+  },
+  {
+    "id": 250,
+    "pergunta": "Em que cidade do Alentejo fica o Templo Romano conhecido como Templo de Diana?",
+    "resposta": "Évora",
+    "tema": "Portugal",
+    "dificuldade": "dificil",
+    "pista1": "O seu centro histórico é Património Mundial da UNESCO.",
+    "pista2": "Também é conhecida pela Capela dos Ossos.",
+    "pista3": "Começa por «E» e tem 5 letras."
+  },
+  {
+    "id": 251,
+    "pergunta": "Como se chama a ponte que liga Lisboa ao Montijo, inaugurada em 1998?",
+    "resposta": "Ponte Vasco da Gama",
+    "tema": "Portugal",
+    "dificuldade": "intermedia",
+    "pista1": "Atravessa o estuário do Tejo e tem mais de 12 quilómetros.",
+    "pista2": "Tem o nome do navegador que chegou à Índia por mar.",
+    "pista3": "Tem 4 palavras e começa por «P»."
+  },
+  {
+    "id": 252,
+    "pergunta": "Que pintor neerlandês pintou «A Ronda Noturna»?",
+    "resposta": "Rembrandt",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "Viveu no século XVII, durante a Idade de Ouro neerlandesa.",
+    "pista2": "A sua obra mais célebre está exposta no Rijksmuseum, em Amesterdão.",
+    "pista3": "Começa por «R» e tem 9 letras."
+  },
+  {
+    "id": 253,
+    "pergunta": "Que artista americano é um dos principais nomes da Pop Art, famoso pelas latas de sopa Campbell?",
+    "resposta": "Andy Warhol",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Trabalhou em Nova Iorque num estúdio chamado The Factory.",
+    "pista2": "Fez serigrafias icónicas de Marilyn Monroe.",
+    "pista3": "Tem 2 palavras e começa por «A»."
+  },
+  {
+    "id": 254,
+    "pergunta": "Que pintor austríaco pintou a obra dourada «O Beijo»?",
+    "resposta": "Gustav Klimt",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Foi um dos fundadores da Secessão de Viena.",
+    "pista2": "Usou folha de ouro em várias das suas telas mais conhecidas.",
+    "pista3": "Tem 2 palavras e começa por «G»."
+  },
+  {
+    "id": 255,
+    "pergunta": "Que pintor belga surrealista pintou «A Traição das Imagens», com um cachimbo?",
+    "resposta": "René Magritte",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "É célebre por retratar homens de chapéu de coco.",
+    "pista2": "Escreveu a frase «Isto não é um cachimbo» em francês na tela.",
+    "pista3": "Tem 2 palavras e começa por «R»."
+  },
+  {
+    "id": 256,
+    "pergunta": "Em que cidade italiana fica a Galeria Uffizi?",
+    "resposta": "Florença",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "É a capital da região da Toscana.",
+    "pista2": "Foi o grande berço do Renascimento italiano.",
+    "pista3": "Começa por «F» e tem 8 letras."
+  },
+  {
+    "id": 257,
+    "pergunta": "Que pintor espanhol pintou «O Três de Maio de 1808»?",
+    "resposta": "Francisco Goya",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Foi pintor da corte espanhola entre os séculos XVIII e XIX.",
+    "pista2": "Também é autor das chamadas Pinturas Negras.",
+    "pista3": "Tem 2 palavras e começa por «F»."
+  },
+  {
+    "id": 258,
+    "pergunta": "Que pintor russo é considerado um dos pioneiros da arte abstrata?",
+    "resposta": "Wassily Kandinsky",
+    "tema": "arte",
+    "dificuldade": "dificil",
+    "pista1": "Ensinou na escola alemã Bauhaus nos anos 1920.",
+    "pista2": "Associava cores e formas geométricas à música.",
+    "pista3": "Tem 2 palavras e começa por «W»."
+  },
+  {
+    "id": 259,
+    "pergunta": "Que artista urbano britânico anónimo ficou famoso pelas obras de stencil em paredes?",
+    "resposta": "Banksy",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Começou a pintar nas ruas de Bristol nos anos 1990.",
+    "pista2": "Uma das suas obras mais conhecidas mostra uma menina com um balão.",
+    "pista3": "Começa por «B» e tem 6 letras."
+  },
+  {
+    "id": 260,
+    "pergunta": "Em que cidade espanhola fica o Museu do Prado?",
+    "resposta": "Madrid",
+    "tema": "arte",
+    "dificuldade": "facil",
+    "pista1": "É a capital de Espanha.",
+    "pista2": "Guarda «As Meninas» de Velázquez e obras de El Greco.",
+    "pista3": "Começa por «M» e tem 6 letras."
+  },
+  {
+    "id": 261,
+    "pergunta": "Que pintora portuguesa radicada em Londres ficou célebre pelos seus quadros narrativos e figurativos?",
+    "resposta": "Paula Rego",
+    "tema": "arte",
+    "dificuldade": "intermedia",
+    "pista1": "Nasceu em Lisboa em 1935 e estudou na Slade School of Fine Art.",
+    "pista2": "Tem um museu dedicado à sua obra em Cascais, a Casa das Histórias.",
+    "pista3": "Tem 2 palavras e começa por «P»."
+  },
+  {
+    "id": 262,
+    "pergunta": "Que realizador português de cinema fez filmes como «Aniki-Bóbó» e trabalhou até passar dos 100 anos?",
+    "resposta": "Manoel de Oliveira",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Nasceu no Porto em 1908.",
+    "pista2": "É o realizador de cinema mais longevo da história.",
+    "pista3": "Tem 3 palavras e começa por «M»."
+  },
+  {
+    "id": 263,
+    "pergunta": "Que estúdio japonês de animação produziu «A Viagem de Chihiro»?",
+    "resposta": "Studio Ghibli",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Foi cofundado por Hayao Miyazaki e Isao Takahata.",
+    "pista2": "Tem Totoro como mascote oficial.",
+    "pista3": "Tem 2 palavras e começa por «S»."
+  },
+  {
+    "id": 264,
+    "pergunta": "Qual é o nome do planeta desértico onde Luke Skywalker cresceu em «Star Wars»?",
+    "resposta": "Tatooine",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É um mundo árido com dois sóis no céu.",
+    "pista2": "Também foi o planeta onde Anakin Skywalker viveu em criança.",
+    "pista3": "Começa por «T» e tem 8 letras."
+  },
+  {
+    "id": 265,
+    "pergunta": "Que realizador dirigiu a trilogia original de «O Senhor dos Anéis»?",
+    "resposta": "Peter Jackson",
+    "tema": "cinema",
+    "dificuldade": "intermedia",
+    "pista1": "É natural da Nova Zelândia.",
+    "pista2": "Também realizou a trilogia «O Hobbit».",
+    "pista3": "Tem 2 palavras e começa por «P»."
+  },
+  {
+    "id": 266,
+    "pergunta": "Qual é o apelido do agente secreto britânico com o código 007?",
+    "resposta": "Bond",
+    "tema": "cinema",
+    "dificuldade": "facil",
+    "pista1": "Foi criado pelo escritor Ian Fleming.",
+    "pista2": "O seu nome próprio é James.",
+    "pista3": "Começa por «B» e tem 4 letras."
+  },
+  {
+    "id": 267,
+    "pergunta": "Quantos jogadores de uma mesma equipa de futebol começam em campo?",
+    "resposta": "11",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É um número entre 5 e 20.",
+    "pista2": "É um número ímpar entre 9 e 15.",
+    "pista3": "É um número entre 10 e 12."
+  },
+  {
+    "id": 268,
+    "pergunta": "Qual é o único clube português que venceu a Liga dos Campeões no século XXI?",
+    "resposta": "Futebol Clube do Porto",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Ganhou a final em Gelsenkirchen, em 2004.",
+    "pista2": "Era treinado por José Mourinho nessa época.",
+    "pista3": "Tem 4 palavras e começa por «F»."
+  },
+  {
+    "id": 269,
+    "pergunta": "Que tenista espanhol venceu o torneio de Roland Garros 14 vezes?",
+    "resposta": "Rafael Nadal",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Nasceu em Maiorca e joga com a mão esquerda.",
+    "pista2": "É conhecido como o «Rei da Terra Batida».",
+    "pista3": "Tem 2 palavras e começa por «R»."
+  },
+  {
+    "id": 270,
+    "pergunta": "Qual é a distância aproximada de uma maratona em quilómetros, arredondada ao inteiro mais próximo?",
+    "resposta": "42",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "É um número entre 20 e 60.",
+    "pista2": "É um número par entre 35 e 50.",
+    "pista3": "É um número entre 41 e 43."
+  },
+  {
+    "id": 271,
+    "pergunta": "Que atleta português venceu a medalha de ouro no triplo salto nos Jogos Olímpicos de Pequim em 2008?",
+    "resposta": "Nélson Évora",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Também foi campeão do mundo de atletismo em 2007.",
+    "pista2": "Competiu no salto em comprimento e sobretudo no triplo salto.",
+    "pista3": "Tem 2 palavras e começa por «N»."
+  },
+  {
+    "id": 272,
+    "pergunta": "Que país venceu o Campeonato do Mundo de Futebol de 2022, no Catar?",
+    "resposta": "Argentina",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Fica na América do Sul.",
+    "pista2": "A equipa era capitaneada por Lionel Messi.",
+    "pista3": "Começa por «A» e tem 9 letras."
+  },
+  {
+    "id": 273,
+    "pergunta": "Que piloto britânico igualou o recorde de sete títulos mundiais de Fórmula 1?",
+    "resposta": "Lewis Hamilton",
+    "tema": "desporto",
+    "dificuldade": "intermedia",
+    "pista1": "Conquistou a maioria dos seus títulos ao serviço da Mercedes.",
+    "pista2": "Partilha o recorde de campeonatos com Michael Schumacher.",
+    "pista3": "Tem 2 palavras e começa por «L»."
+  },
+  {
+    "id": 274,
+    "pergunta": "Em que desporto se utiliza um volante com penas ou nylon em vez de uma bola?",
+    "resposta": "Badminton",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "Joga-se com raquetes num campo dividido por uma rede alta.",
+    "pista2": "É modalidade olímpica desde 1992 e muito popular na Ásia.",
+    "pista3": "Começa por «B» e tem 9 letras."
+  },
+  {
+    "id": 275,
+    "pergunta": "Que cidade europeia acolheu os Jogos Olímpicos de Verão de 2024?",
+    "resposta": "Paris",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "É a capital de França.",
+    "pista2": "A cerimónia de abertura decorreu ao longo do rio Sena.",
+    "pista3": "Começa por «P» e tem 5 letras."
+  },
+  {
+    "id": 276,
+    "pergunta": "Que modalidade de desportos de combate tem cinturões coloridos e origem no Japão, sendo criada por Jigoro Kano?",
+    "resposta": "Judo",
+    "tema": "desporto",
+    "dificuldade": "facil",
+    "pista1": "O seu nome significa «caminho suave».",
+    "pista2": "Foca-se em projeções e imobilizações no tatami.",
+    "pista3": "Começa por «J» e tem 4 letras."
+  },
+  {
+    "id": 277,
+    "pergunta": "Qual é a famosa sanduíche quente do Porto coberta com queijo derretido e molho picante?",
+    "resposta": "Francesinha",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "Leva várias carnes, linguiça e salsicha fresca entre fatias de pão.",
+    "pista2": "Costuma ser servida com batatas fritas e ovo estrelado.",
+    "pista3": "Começa por «F» e tem 11 letras."
+  },
+  {
+    "id": 278,
+    "pergunta": "Qual é o prato tradicional espanhol feito com arroz, açafrão e carne ou marisco numa frigideira larga?",
+    "resposta": "Paella",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "Tem origem na região de Valência.",
+    "pista2": "O nome vem do próprio recipiente onde é cozinhada.",
+    "pista3": "Começa por «P» e tem 6 letras."
+  },
+  {
+    "id": 279,
+    "pergunta": "Que ingrediente principal dá origem ao tofu?",
+    "resposta": "Soja",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É uma leguminosa muito usada na cozinha asiática.",
+    "pista2": "Também serve para produzir um molho escuro e salgado.",
+    "pista3": "Começa por «S» e tem 4 letras."
+  },
+  {
+    "id": 280,
+    "pergunta": "De que peixe seco e salgado se diz em Portugal existirem mais de mil receitas?",
+    "resposta": "Bacalhau",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É pescado sobretudo nas águas frias do Atlântico Norte.",
+    "pista2": "É o protagonista da ceia de Natal tradicional portuguesa.",
+    "pista3": "Começa por «B» e tem 8 letras."
+  },
+  {
+    "id": 281,
+    "pergunta": "Qual é a sobremesa italiana feita com bolachas embebidas em café, mascarpone e cacau?",
+    "resposta": "Tiramisu",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "O seu nome em italiano significa algo como «levanta-me».",
+    "pista2": "Combina queijo cremoso com espresso.",
+    "pista3": "Começa por «T» e tem 8 letras."
+  },
+  {
+    "id": 282,
+    "pergunta": "Qual é o queijo tradicional da Serra da Estrela, feito com leite de ovelha?",
+    "resposta": "Queijo da Serra",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "É coagulado com flor de cardo.",
+    "pista2": "Tem pasta amanteigada e é originário da Beira Interior.",
+    "pista3": "Tem 3 palavras e começa por «Q»."
+  },
+  {
+    "id": 283,
+    "pergunta": "Que sopa tradicional portuguesa leva couve galega cortada muito fina, batata e uma rodela de chouriço?",
+    "resposta": "Caldo verde",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É muito típica das festas dos Santos Populares.",
+    "pista2": "Tem origem no Minho, no norte do país.",
+    "pista3": "Tem 2 palavras e começa por «C»."
+  },
+  {
+    "id": 284,
+    "pergunta": "Qual é o nome do pão folha fino e mole usado nos tacos mexicanos?",
+    "resposta": "Tortilha",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "Pode ser feita de farinha de milho ou de trigo.",
+    "pista2": "Também é usada para preparar burritos e quesadillas.",
+    "pista3": "Começa por «T» e tem 8 letras."
+  },
+  {
+    "id": 285,
+    "pergunta": "De que país é originário o prato de carne e legumes grelhados chamado «kimchi»?",
+    "resposta": "Coreia",
+    "tema": "gastronomia",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no leste da Ásia.",
+    "pista2": "É um alimento fermentado feito normalmente com couve picante.",
+    "pista3": "Começa por «C» e tem 6 letras."
+  },
+  {
+    "id": 286,
+    "pergunta": "Que fruto seco é o ingrediente principal do marzipã?",
+    "resposta": "Amêndoa",
+    "tema": "gastronomia",
+    "dificuldade": "facil",
+    "pista1": "É muito cultivado no Algarve e no Douro Superior.",
+    "pista2": "Também entra nos doces tradicionais da Páscoa.",
+    "pista3": "Começa por «A» e tem 7 letras."
+  },
+  {
+    "id": 287,
+    "pergunta": "Qual foi o primeiro rei de Portugal?",
+    "resposta": "Dom Afonso Henriques",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Foi aclamado após a Batalha de São Mamede e a Batalha de Ourique.",
+    "pista2": "Ficou conhecido pelo cognome «O Conquistador».",
+    "pista3": "Tem 3 palavras e começa por «D»."
+  },
+  {
+    "id": 288,
+    "pergunta": "Que império antigo construiu o Coliseu?",
+    "resposta": "Império Romano",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Dominou toda a bacia do Mediterrâneo durante séculos.",
+    "pista2": "A sua capital ficava na península Itálica.",
+    "pista3": "Tem 2 palavras e começa por «I»."
+  },
+  {
+    "id": 289,
+    "pergunta": "Em que ano ocorreu o grande terramoto de Lisboa no século XVIII?",
+    "resposta": "1755",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Aconteceu entre 1700 e 1800.",
+    "pista2": "Aconteceu entre 1740 e 1770, na reconstrução da Baixa pombalina.",
+    "pista3": "É um ano entre 1750 e 1760."
+  },
+  {
+    "id": 290,
+    "pergunta": "Que líder militar francês se tornou imperador em 1804 e foi derrotado em Waterloo?",
+    "resposta": "Napoleão Bonaparte",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Nasceu na ilha da Córsega.",
+    "pista2": "As suas tropas invadiram Portugal três vezes no início do século XIX.",
+    "pista3": "Tem 2 palavras e começa por «N»."
+  },
+  {
+    "id": 291,
+    "pergunta": "Que civilização antiga construiu as pirâmides de Gizé?",
+    "resposta": "Egípcios",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Desenvolveu-se ao longo das margens do rio Nilo.",
+    "pista2": "Era governada por faraós.",
+    "pista3": "Começa por «E» e tem 8 letras."
+  },
+  {
+    "id": 292,
+    "pergunta": "Que invenção do século XV atribuída a Johannes Gutenberg revolucionou a difusão de livros na Europa?",
+    "resposta": "Imprensa",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Usava tipos móveis de metal.",
+    "pista2": "Permitiu imprimir a Bíblia em grande escala na Alemanha.",
+    "pista3": "Começa por «I» e tem 8 letras."
+  },
+  {
+    "id": 293,
+    "pergunta": "Em que cidade alemã foram julgados vários dirigentes nazis após a Segunda Guerra Mundial?",
+    "resposta": "Nuremberga",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Fica no estado da Baviera.",
+    "pista2": "Os julgamentos decorreram entre 1945 e 1946.",
+    "pista3": "Começa por «N» e tem 10 letras."
+  },
+  {
+    "id": 294,
+    "pergunta": "Que civilização pré-colombiana da América Central tinha Chichén Itzá como uma das suas cidades?",
+    "resposta": "Maias",
+    "tema": "história",
+    "dificuldade": "dificil",
+    "pista1": "Desenvolveu um sistema de escrita hieroglífica e calendários muito precisos.",
+    "pista2": "Habitou a península de Iucatão e regiões vizinhas.",
+    "pista3": "Começa por «M» e tem 5 letras."
+  },
+  {
+    "id": 295,
+    "pergunta": "Que navegador português organizou a primeira viagem de circum-navegação do globo, concluída em 1522?",
+    "resposta": "Fernão de Magalhães",
+    "tema": "história",
+    "dificuldade": "intermedia",
+    "pista1": "Navegou ao serviço da coroa espanhola.",
+    "pista2": "Deu o seu nome a um estreito no extremo sul da América do Sul.",
+    "pista3": "Tem 3 palavras e começa por «F»."
+  },
+  {
+    "id": 296,
+    "pergunta": "Que jovem heroína francesa liderou tropas durante a Guerra dos Cem Anos e acabou canonizada?",
+    "resposta": "Joana d'Arc",
+    "tema": "história",
+    "dificuldade": "facil",
+    "pista1": "Ficou conhecida como a Donzela de Orleães.",
+    "pista2": "Foi condenada à fogueira em Ruão em 1431.",
+    "pista3": "Tem 2 palavras e começa por «J»."
+  },
+  {
+    "id": 297,
+    "pergunta": "Quem escreveu a série de livros «Harry Potter»?",
+    "resposta": "J. K. Rowling",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "É uma escritora britânica que viveu algum tempo no Porto.",
+    "pista2": "O primeiro volume saiu em 1997.",
+    "pista3": "Tem 3 palavras e começa por «J»."
+  },
+  {
+    "id": 298,
+    "pergunta": "Que escritor britânico criou a Terra Média em «O Senhor dos Anéis»?",
+    "resposta": "J. R. R. Tolkien",
+    "tema": "literatura",
+    "dificuldade": "facil",
+    "pista1": "Era filólogo e professor na Universidade de Oxford.",
+    "pista2": "Também escreveu «O Hobbit».",
+    "pista3": "Tem 4 palavras e começa por «J»."
+  },
+  {
+    "id": 299,
+    "pergunta": "Qual é o nome do famoso detetive criado por Arthur Conan Doyle?",
+    "resposta": "Sherlock Holmes",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Vivia em Londres, na Baker Street.",
+    "pista2": "Tinha o Doutor Watson como companheiro de investigações.",
+    "pista3": "Tem 2 palavras e começa por «S»."
+  },
+  {
+    "id": 300,
+    "pergunta": "Que escritora britânica é a autora dos romances policiais com Hercule Poirot?",
+    "resposta": "Agatha Christie",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Escreveu «Um Crime no Expresso do Oriente».",
+    "pista2": "É uma das autoras mais vendidas de sempre.",
+    "pista3": "Tem 2 palavras e começa por «A»."
+  },
+  {
+    "id": 301,
+    "pergunta": "Que escritor francês escreveu clássicos de aventura como «Vinte Mil Léguas Submarinas»?",
+    "resposta": "Júlio Verne",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Viveu no século XIX e é considerado um pioneiro da ficção científica.",
+    "pista2": "Também escreveu «A Volta ao Mundo em 80 Dias».",
+    "pista3": "Tem 2 palavras e começa por «J»."
+  },
+  {
+    "id": 302,
+    "pergunta": "Que poeta grego antigo é tradicionalmente considerado o autor da «Ilíada» e da «Odisseia»?",
+    "resposta": "Homero",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "As suas obras são poemas épicos ligados à Guerra de Troia.",
+    "pista2": "A tradição retrata-o como um bardo cego.",
+    "pista3": "Começa por «H» e tem 6 letras."
+  },
+  {
+    "id": 303,
+    "pergunta": "Que escritora portuguesa escreveu «A Menina do Mar» e «O Cavaleiro da Dinamarca»?",
+    "resposta": "Sophia de Mello Breyner Andresen",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Nasceu no Porto e ganhou o Prémio Camões em 1999.",
+    "pista2": "A sua poesia evoca frequentemente o mar e a Grécia.",
+    "pista3": "Tem 5 palavras e começa por «S»."
+  },
+  {
+    "id": 304,
+    "pergunta": "Que poeta italiano do século XIV escreveu a «Divina Comédia»?",
+    "resposta": "Dante Alighieri",
+    "tema": "literatura",
+    "dificuldade": "dificil",
+    "pista1": "Nasceu em Florença e viveu no exílio.",
+    "pista2": "A obra divide-se em Inferno, Purgatório e Paraíso.",
+    "pista3": "Tem 2 palavras e começa por «D»."
+  },
+  {
+    "id": 305,
+    "pergunta": "Que escritor irlandês criou o vampiro mais famoso da literatura em «Drácula»?",
+    "resposta": "Bram Stoker",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Publicou o romance em 1897.",
+    "pista2": "A história começa na Transilvânia.",
+    "pista3": "Tem 2 palavras e começa por «B»."
+  },
+  {
+    "id": 306,
+    "pergunta": "Que escritor americano é célebre pelos contos de terror e pelo poema «O Corvo»?",
+    "resposta": "Edgar Allan Poe",
+    "tema": "literatura",
+    "dificuldade": "intermedia",
+    "pista1": "Viveu no século XIX nos Estados Unidos.",
+    "pista2": "Também é considerado um dos pais do conto policial.",
+    "pista3": "Tem 3 palavras e começa por «E»."
+  },
+  {
+    "id": 307,
+    "pergunta": "Quem era a deusa grega do amor e da beleza?",
+    "resposta": "Afrodite",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "A sua equivalente na mitologia romana era Vénus.",
+    "pista2": "Segundo o mito, nasceu da espuma do mar.",
+    "pista3": "Começa por «A» e tem 8 letras."
+  },
+  {
+    "id": 308,
+    "pergunta": "Como se chamava o cavalo alado da mitologia grega?",
+    "resposta": "Pégaso",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "Nasceu do sangue de Medusa.",
+    "pista2": "Ajudou o herói Belerofonte a derrotar a Quimera.",
+    "pista3": "Começa por «P» e tem 6 letras."
+  },
+  {
+    "id": 309,
+    "pergunta": "Que herói grego teve de cumprir doze trabalhos célebres?",
+    "resposta": "Hércules",
+    "tema": "mitologia",
+    "dificuldade": "facil",
+    "pista1": "Era filho de Zeus e famoso pela sua força sobre-humana.",
+    "pista2": "Um dos seus feitos foi derrotar o Leão de Nemeia.",
+    "pista3": "Começa por «H» e tem 8 letras."
+  },
+  {
+    "id": 310,
+    "pergunta": "Quem era o deus grego mensageiro, conhecido pelas sandálias com asas?",
+    "resposta": "Hermes",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "O seu equivalente romano chamava-se Mercúrio.",
+    "pista2": "Era também o protetor dos viajantes e do comércio.",
+    "pista3": "Começa por «H» e tem 6 letras."
+  },
+  {
+    "id": 311,
+    "pergunta": "Que deus grego do sol, da música e da profecia tinha um oráculo em Delfos?",
+    "resposta": "Apolo",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "Era irmão gémeo de Ártemis.",
+    "pista2": "Costumava ser representado com uma lira.",
+    "pista3": "Começa por «A» e tem 5 letras."
+  },
+  {
+    "id": 312,
+    "pergunta": "Qual era o nome do rei de Ítaca que levou dez anos a voltar para casa após a Guerra de Troia?",
+    "resposta": "Ulisses",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "Em grego também é chamado Odisseu.",
+    "pista2": "Foi o mentor da ideia do Cavalo de Troia.",
+    "pista3": "Começa por «U» e tem 7 letras."
+  },
+  {
+    "id": 313,
+    "pergunta": "Quem era a rainha dos deuses na mitologia grega e esposa de Zeus?",
+    "resposta": "Hera",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "Era a deusa do casamento e da família.",
+    "pista2": "O pavão era um dos seus símbolos.",
+    "pista3": "Começa por «H» e tem 4 letras."
+  },
+  {
+    "id": 314,
+    "pergunta": "Qual era o nome do deus egípcio do sol, muitas vezes representado com cabeça de falcão?",
+    "resposta": "Rá",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "Viajava todos os dias pelo céu na sua barca solar.",
+    "pista2": "Tinha um disco solar sobre a cabeça.",
+    "pista3": "Começa por «R» e tem 2 letras."
+  },
+  {
+    "id": 315,
+    "pergunta": "Que criatura mítica egípcia e grega tinha corpo de leão e cabeça humana?",
+    "resposta": "Esfinge",
+    "tema": "mitologia",
+    "dificuldade": "dificil",
+    "pista1": "Na mitologia grega, propunha um enigma aos viajantes junto a Tebas.",
+    "pista2": "Existe uma estátua monumental com este nome perto das pirâmides de Gizé.",
+    "pista3": "Começa por «E» e tem 7 letras."
+  },
+  {
+    "id": 316,
+    "pergunta": "Que deus grego da guerra corresponde a Marte na mitologia romana?",
+    "resposta": "Ares",
+    "tema": "mitologia",
+    "dificuldade": "intermedia",
+    "pista1": "Era filho de Zeus e Hera.",
+    "pista2": "Representava o lado mais violento do combate.",
+    "pista3": "Começa por «A» e tem 4 letras."
+  },
+  {
+    "id": 317,
+    "pergunta": "Que cantora portuguesa é conhecida mundialmente como a «Rainha do Fado»?",
+    "resposta": "Amália Rodrigues",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Nasceu em Lisboa em 1920 e está sepultada no Panteão Nacional.",
+    "pista2": "Cantou temas eternos como «Estranha Forma de Vida».",
+    "pista3": "Tem 2 palavras e começa por «A»."
+  },
+  {
+    "id": 318,
+    "pergunta": "Que compositor alemão compôs a Nona Sinfonia já completamente surdo?",
+    "resposta": "Ludwig van Beethoven",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Nasceu em Bona no século XVIII.",
+    "pista2": "O último andamento da sua Nona Sinfonia inclui a «Ode à Alegria».",
+    "pista3": "Tem 3 palavras e começa por «L»."
+  },
+  {
+    "id": 319,
+    "pergunta": "Que compositor austríaco foi menino prodígio e compôs «A Flauta Mágica»?",
+    "resposta": "Wolfgang Amadeus Mozart",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Nasceu em Salzburgo em 1756.",
+    "pista2": "Morreu em Viena aos 35 anos, deixando o «Requiem» inacabado.",
+    "pista3": "Tem 3 palavras e começa por «W»."
+  },
+  {
+    "id": 320,
+    "pergunta": "Que banda britânica de rock tem Mick Jagger como vocalista?",
+    "resposta": "The Rolling Stones",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Formou-se em Londres em 1962.",
+    "pista2": "O seu logótipo é uma boca com a língua de fora.",
+    "pista3": "Tem 3 palavras e começa por «T»."
+  },
+  {
+    "id": 321,
+    "pergunta": "Que cantor português venceu o Festival Eurovisão da Canção em 2017?",
+    "resposta": "Salvador Sobral",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Interpretou a canção «Amar Pelos Dois», composta pela irmã.",
+    "pista2": "Deu a Portugal a sua primeira vitória no concurso.",
+    "pista3": "Tem 2 palavras e começa por «S»."
+  },
+  {
+    "id": 322,
+    "pergunta": "Que instrumento de cordas tem quatro cordas e é o mais agudo da família do violoncelo?",
+    "resposta": "Violino",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "Toca-se apoiado no ombro com um arco.",
+    "pista2": "Os exemplares feitos por Stradivarius são os mais famosos do mundo.",
+    "pista3": "Começa por «V» e tem 7 letras."
+  },
+  {
+    "id": 323,
+    "pergunta": "Que banda irlandesa de rock gravou álbuns como «The Joshua Tree»?",
+    "resposta": "U2",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Formou-se em Dublin em 1976.",
+    "pista2": "Tem Bono como vocalista e The Edge na guitarra.",
+    "pista3": "Começa por «U» e tem 2 caracteres."
+  },
+  {
+    "id": 324,
+    "pergunta": "Que banda de grunge de Seattle tinha Kurt Cobain como vocalista?",
+    "resposta": "Nirvana",
+    "tema": "música",
+    "dificuldade": "facil",
+    "pista1": "O álbum «Nevermind» lançou-os para o sucesso mundial em 1991.",
+    "pista2": "Um dos seus maiores êxitos é «Smells Like Teen Spirit».",
+    "pista3": "Começa por «N» e tem 7 letras."
+  },
+  {
+    "id": 325,
+    "pergunta": "Que músico britânico criou a personagem Ziggy Stardust?",
+    "resposta": "David Bowie",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Lançou clássicos como «Space Oddity» e «Heroes».",
+    "pista2": "Era conhecido como o «Camaleão do Rock».",
+    "pista3": "Tem 2 palavras e começa por «D»."
+  },
+  {
+    "id": 326,
+    "pergunta": "De que país da América Latina é originário o tango?",
+    "resposta": "Argentina",
+    "tema": "música",
+    "dificuldade": "intermedia",
+    "pista1": "Desenvolveu-se na região do Rio da Prata.",
+    "pista2": "Buenos Aires é considerada a sua grande capital.",
+    "pista3": "Começa por «A» e tem 9 letras."
+  },
+  {
+    "id": 327,
+    "pergunta": "Que empresa tecnológica desenvolveu o sistema operativo Android depois de o adquirir em 2005?",
+    "resposta": "Google",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "Começou como motor de pesquisa em 1998.",
+    "pista2": "Também desenvolve o browser Chrome.",
+    "pista3": "Começa por «G» e tem 6 letras."
+  },
+  {
+    "id": 328,
+    "pergunta": "Que linguagem de programação é a língua nativa dos browsers para criar interatividade em páginas web?",
+    "resposta": "JavaScript",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "Foi criada em 1995 por Brendan Eich na Netscape.",
+    "pista2": "Também corre no servidor através do Node.js.",
+    "pista3": "Começa por «J» e tem 10 letras."
+  },
+  {
+    "id": 329,
+    "pergunta": "Que sigla designa o protocolo que traduz nomes de domínio em endereços IP?",
+    "resposta": "DNS",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Funciona como a lista telefónica da internet.",
+    "pista2": "Em inglês significa Domain Name System.",
+    "pista3": "Começa por «D» e tem 3 letras."
+  },
+  {
+    "id": 330,
+    "pergunta": "Quantos bits existem num byte?",
+    "resposta": "8",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É um número entre 2 e 20.",
+    "pista2": "É um número par entre 6 e 12.",
+    "pista3": "É um número entre 7 e 9."
+  },
+  {
+    "id": 331,
+    "pergunta": "Que tecnologia de contentores popularizou o empacotamento de aplicações em ambientes isolados desde 2013?",
+    "resposta": "Docker",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "O seu logótipo é uma baleia a transportar contentores.",
+    "pista2": "Usa ficheiros chamados Dockerfile para criar imagens.",
+    "pista3": "Começa por «D» e tem 6 letras."
+  },
+  {
+    "id": 332,
+    "pergunta": "Que linguagem padrão é usada para consultar e gerir bases de dados relacionais?",
+    "resposta": "SQL",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Inclui comandos como SELECT, INSERT e JOIN.",
+    "pista2": "Em inglês significa Structured Query Language.",
+    "pista3": "Começa por «S» e tem 3 letras."
+  },
+  {
+    "id": 333,
+    "pergunta": "Que sigla em inglês designa uma interface que permite a dois programas comunicarem entre si?",
+    "resposta": "API",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "É usada tanto em bibliotecas de código como em serviços web REST.",
+    "pista2": "Em inglês significa Application Programming Interface.",
+    "pista3": "Começa por «A» e tem 3 letras."
+  },
+  {
+    "id": 334,
+    "pergunta": "Quem fundou a Apple em 1976 juntamente com Steve Wozniak e Ronald Wayne?",
+    "resposta": "Steve Jobs",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "Apresentou o primeiro iPhone em 2007.",
+    "pista2": "Também liderou a Pixar nos anos 1990.",
+    "pista3": "Tem 2 palavras e começa por «S»."
+  },
+  {
+    "id": 335,
+    "pergunta": "Que protocolo de segurança adiciona encriptação ao HTTP na web?",
+    "resposta": "TLS",
+    "tema": "tecnologia",
+    "dificuldade": "intermedia",
+    "pista1": "É o sucessor moderno do antigo protocolo SSL.",
+    "pista2": "Em inglês significa Transport Layer Security.",
+    "pista3": "Começa por «T» e tem 3 letras."
+  },
+  {
+    "id": 336,
+    "pergunta": "Como se chama a placa principal de um computador onde se ligam o processador e a memória?",
+    "resposta": "Motherboard",
+    "tema": "tecnologia",
+    "dificuldade": "facil",
+    "pista1": "Em português também é chamada placa-mãe.",
+    "pista2": "Liga todos os componentes internos do computador.",
+    "pista3": "Começa por «M» e tem 11 letras."
+  },
+  {
+    "id": 337,
+    "pergunta": "Qual é o nome do canalizador italiano que é a mascote da Nintendo?",
+    "resposta": "Mario",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "Usa boné vermelho e bigode.",
+    "pista2": "Tem um irmão chamado Luigi.",
+    "pista3": "Começa por «M» e tem 5 letras."
+  },
+  {
+    "id": 338,
+    "pergunta": "Que jogo de blocos e sobrevivência foi originalmente criado por Markus Persson?",
+    "resposta": "Minecraft",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É o videojogo mais vendido de sempre.",
+    "pista2": "Permite construir mundos inteiros feitos de cubos.",
+    "pista3": "Começa por «M» e tem 9 letras."
+  },
+  {
+    "id": 339,
+    "pergunta": "Qual é o nome do protagonista de «The Witcher»?",
+    "resposta": "Geralt de Rívia",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É um caçador de monstros com cabelo branco.",
+    "pista2": "Carrega sempre duas espadas às costas.",
+    "pista3": "Tem 3 palavras e começa por «G»."
+  },
+  {
+    "id": 340,
+    "pergunta": "Que série de videojogos da Rockstar decorre em cidades fictícias como Los Santos e Vice City?",
+    "resposta": "Grand Theft Auto",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "É conhecida mundialmente por uma sigla muito curta.",
+    "pista2": "O quinto título saiu em 2013 e vendeu mais de 200 milhões de cópias.",
+    "pista3": "Tem 3 palavras e começa por «G»."
+  },
+  {
+    "id": 341,
+    "pergunta": "Que jogo de dedução social se passa numa nave espacial onde a tripulação procura impostores?",
+    "resposta": "Among Us",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "Tornou-se um fenómeno mundial em 2020.",
+    "pista2": "Os jogadores convocam reuniões de emergência para votar em quem suspeitam.",
+    "pista3": "Tem 2 palavras e começa por «A»."
+  },
+  {
+    "id": 342,
+    "pergunta": "Que estúdio japonês criou «Dark Souls» e «Elden Ring»?",
+    "resposta": "FromSoftware",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "Os seus jogos são conhecidos pela dificuldade elevada.",
+    "pista2": "Hidetaka Miyazaki é o seu presidente e principal realizador.",
+    "pista3": "Começa por «F» e tem 12 letras."
+  },
+  {
+    "id": 343,
+    "pergunta": "Qual é o nome do cientista mudo que protagoniza a série «Half-Life»?",
+    "resposta": "Gordon Freeman",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "Usa óculos, fato de proteção laranja e um pé de cabra.",
+    "pista2": "Trabalha no centro de investigação Black Mesa.",
+    "pista3": "Tem 2 palavras e começa por «G»."
+  },
+  {
+    "id": 344,
+    "pergunta": "Qual é o nome do reino fictício onde decorre grande parte dos jogos «The Legend of Zelda»?",
+    "resposta": "Hyrule",
+    "tema": "videojogos",
+    "dificuldade": "facil",
+    "pista1": "É protegido pela Triforce.",
+    "pista2": "A princesa Zelda governa estas terras.",
+    "pista3": "Começa por «H» e tem 6 letras."
+  },
+  {
+    "id": 345,
+    "pergunta": "Que consola híbrida da Nintendo, lançada em 2017, pode ser jogada na televisão ou em modo portátil?",
+    "resposta": "Nintendo Switch",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "Usa dois comandos destacáveis chamados Joy-Con.",
+    "pista2": "Lançou no mesmo dia que «Breath of the Wild».",
+    "pista3": "Tem 2 palavras e começa por «N»."
+  },
+  {
+    "id": 346,
+    "pergunta": "Que jogo de futebol com carros movidos a foguetão foi desenvolvido pela Psyonix?",
+    "resposta": "Rocket League",
+    "tema": "videojogos",
+    "dificuldade": "intermedia",
+    "pista1": "Saiu em 2015 e tornou-se um grande título de esports.",
+    "pista2": "Combina corridas acrobáticas com golos numa arena fechada.",
+    "pista3": "Tem 2 palavras e começa por «R»."
   }
 ]
