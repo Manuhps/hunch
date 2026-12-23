@@ -132,7 +132,7 @@ Documentação detalhada:
 8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
 9. **Tempo para responder:** quem carrega primeiro tem **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. O apresentador pode marcar **Correta** ou **Errada** logo, dentro desses 3 segundos. Se os 3 segundos acabarem sem marcação, **nada é dado como errado**: a resposta fica **à espera da avaliação do apresentador**, sem limite de tempo, e o botão continua fechado para os outros. O jogador que respondeu vê «Tempo de resposta acabou» e «à espera da avaliação do apresentador»; os outros jogadores veem «Rui carregou primeiro» e «a aguardar avaliação do apresentador» (durante e depois dos 3 segundos); o apresentador vê «Tempo de resposta acabou, avalia a resposta». Uma marcação para uma resposta que já terminou e foi substituída por outra é recusada. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára; quando ele volta não há novos 3 segundos: a resposta fica à espera da avaliação e ele só tem de avaliar.
 10. **Errada:** os botões voltam a abrir, mas quem errou espera que outro jogador tente primeiro (só nessa ronda; se mais ninguém puder tentar, pode voltar a carregar). Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
-11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **30 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **30 segundos** (60 no total) aparece a **pista 2**, e mais **30 segundos** depois (90 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **10 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **5 segundos** (15 no total) aparece a **pista 2**, e mais **5 segundos** depois (20 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
 12. **Fim:** depois da última ronda aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
@@ -271,9 +271,9 @@ PORT=3000
 MIN_PLAYERS=2
 MAX_PLAYERS=16
 MAX_CONSECUTIVE_ATTEMPTS=3
-HINT1_MS=30000
-HINT2_MS=30000
-HINT3_MS=30000
+HINT1_MS=10000
+HINT2_MS=5000
+HINT3_MS=5000
 DRAW_MS=3500
 ANSWER_MS=3000
 ROUND_END_MS=6000
@@ -300,9 +300,9 @@ Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/s
 | `MIN_PLAYERS` | 2 | Jogadores prontos necessários para começar |
 | `MAX_PLAYERS` | 16 | Jogadores por sala (quem já estava na sala pode sempre voltar a entrar) |
 | `MAX_CONSECUTIVE_ATTEMPTS` | 3 | Tentativas erradas seguidas antes do bloqueio |
-| `HINT1_MS` | 30000 | Tempo até à pista 1 (ms) |
-| `HINT2_MS` | 30000 | Tempo entre a pista 1 e a pista 2 (ms) |
-| `HINT3_MS` | 30000 | Tempo entre a pista 2 e a pista 3 (ms) |
+| `HINT1_MS` | 10000 | Tempo até à pista 1 (ms) |
+| `HINT2_MS` | 5000 | Tempo entre a pista 1 e a pista 2 (ms); pista 2 aos 15 s no total |
+| `HINT3_MS` | 5000 | Tempo entre a pista 2 e a pista 3 (ms); pista 3 aos 20 s no total |
 | `DRAW_MS` | 3500 | Duração da animação do sorteio (ms) |
 | `ANSWER_MS` | 3000 | Tempo para responder depois de carregar no botão (ms); depois a resposta fica à espera da avaliação do apresentador |
 | `ROUND_END_MS` | 6000 | Tempo do ecrã de fim de ronda (ms) |

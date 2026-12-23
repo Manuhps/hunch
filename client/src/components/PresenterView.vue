@@ -1,5 +1,5 @@
 <!--
-  Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 30, 60 e 90 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
+  Ecrã do apresentador: pergunta, resposta, barra de tempo com as pistas aos 10, 15 e 20 s, e os botões para abrir as respostas, avaliar (Correta ou Errada) e fechar a pergunta.
 -->
 <script setup>
 import RulesLink from './RulesLink.vue';

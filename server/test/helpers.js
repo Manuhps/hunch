@@ -10,9 +10,9 @@ export const TEST_CONFIG = Object.freeze({
   rounds: 5,
   minPlayers: 2,
   maxConsecutiveAttempts: 3,
-  hint1Ms: 30_000, // pista 1 aos 30 s, 2 aos 60 s e 3 aos 90 s
-  hint2Ms: 30_000,
-  hint3Ms: 30_000,
+  hint1Ms: 10_000, // pista 1 aos 10 s, 2 aos 15 s e 3 aos 20 s
+  hint2Ms: 5_000,
+  hint3Ms: 5_000,
   drawMs: 3_000,
   answerMs: 3_000,
   roundEndMs: 5_000,

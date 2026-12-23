@@ -1,6 +1,6 @@
 <!--
   Página /regras: todas as regras do jogo, escritas a partir do comportamento do servidor e da configuração
-  (6, 12 ou 18 rondas, mínimo de 2 jogadores prontos, pistas aos 30, 60 e 90 s, 3 s para responder, 3 tentativas seguidas).
+  (6, 12 ou 18 rondas, mínimo de 2 jogadores prontos, pistas aos 10, 15 e 20 s, 3 s para responder, 3 tentativas seguidas).
 -->
 <script setup>
 import LogoHunch from './LogoHunch.vue';
@@ -46,7 +46,7 @@ function back(event) {
     <h3>Pistas</h3>
     <ul>
       <li>A contagem do tempo começa quando o apresentador carrega em «Iniciar resposta» pela primeira vez.</li>
-      <li>Se ninguém acertar em 30 segundos, aparece a pista 1. Aos 60 segundos aparece a pista 2 e aos 90 segundos a pista 3.</li>
+      <li>Se ninguém acertar em 10 segundos, aparece a pista 1. Aos 15 segundos aparece a pista 2 e aos 20 segundos a pista 3.</li>
       <li>As pistas aparecem só no ecrã do apresentador, para ele as ler em voz alta. São relativas: não contam um facto novo, só vão apertando o cerco.</li>
       <li>Depois da pista 3 não há mais limite de tempo. O apresentador decide quando fechar a pergunta.</li>
     </ul>

@@ -372,7 +372,7 @@ export class Room {
     }
   }
 
-  /** Desbloqueia a pista n (por omissão 1 aos 30 s, 2 aos 60 s, 3 aos 90 s). As pistas só são enviadas ao apresentador. */
+  /** Desbloqueia a pista n (por omissão 1 aos 10 s, 2 aos 15 s, 3 aos 20 s). As pistas só são enviadas ao apresentador. */
   _unlockHint(n) {
     if (this.phase !== PHASES.QUESTION || !this.question) return;
     this.question.hintsUnlocked = Math.max(this.question.hintsUnlocked, n);
