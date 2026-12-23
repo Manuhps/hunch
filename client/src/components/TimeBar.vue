@@ -1,5 +1,5 @@
 <!--
-  Barra de tempo do apresentador: blocos de 5 s até à pista 3, com marcas P1, P2 e P3 nos tempos enviados pelo servidor (por omissão 30, 60 e 90 s). O número conta para cima o tempo total decorrido, em passos de 5 s.
+  Barra de tempo do apresentador: blocos de 1 s até à pista 3, com marcas P1, P2 e P3 nos tempos enviados pelo servidor (por omissão 10, 15 e 20 s). O número conta para cima o tempo total decorrido, em passos de 1 s.
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
@@ -8,9 +8,9 @@ import { formatSeconds } from '../format.js';
 
 // O servidor envia o tempo decorrido em cada sinal; entre sinais o telemóvel conta localmente.
 // O movimento é só CSS (ver style.css) e respeita prefers-reduced-motion.
-const BLOCK_MS = 5000;
+const BLOCK_MS = 1000; // blocos de 1 s: com pistas aos 10, 15 e 20 s, blocos de 5 s ficavam grosseiros
 // Tempos das pistas vêm do servidor (hintAtMs), para a barra bater sempre certo com a configuração.
-const hintAt = computed(() => store.state?.hintAtMs ?? [30000, 60000, 90000]);
+const hintAt = computed(() => store.state?.hintAtMs ?? [10000, 15000, 20000]);
 const BLOCKS = computed(() => Math.max(1, Math.ceil(hintAt.value[2] / BLOCK_MS)));
 const MARKS = computed(() => hintAt.value.map((at, i) => ({ label: 'P' + (i + 1), at })));
 

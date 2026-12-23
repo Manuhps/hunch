@@ -203,7 +203,7 @@ input::placeholder { color: var(--color-text-3); }
 .timebar__blocks { display: flex; gap: 2px; }
 .timebar__blocks i { flex: 1; height: 18px; border-radius: 2px; background: var(--color-surface-high); display: block; position: relative; overflow: hidden; }
 .timebar__blocks i.on { background: var(--color-text); }
-.timebar__blocks i.cur::after { content: ''; position: absolute; inset: 0; background: var(--color-text); transform-origin: left; animation: fillblock 5s linear var(--offset, 0ms) forwards; }
+.timebar__blocks i.cur::after { content: ''; position: absolute; inset: 0; background: var(--color-text); transform-origin: left; animation: fillblock 1s linear var(--offset, 0ms) forwards; }
 .timebar__marks { position: relative; height: 30px; margin-top: 5px; font-size: 11px; font-weight: var(--weight-bold); letter-spacing: 0.08em; color: var(--color-text-2); }
 .timebar__marks span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; line-height: 1.1; }
 .timebar__marks span:last-child { transform: translateX(-100%); }

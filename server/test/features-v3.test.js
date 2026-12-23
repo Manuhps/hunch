@@ -1,7 +1,7 @@
 /**
  * Testes das regras novas:
  * - na mesma ronda, quem erra espera que outro jogador tente primeiro (sem bloquear a ronda com 1 só jogador);
- * - pistas por omissão aos 30, 60 e 90 s;
+ * - pistas por omissão aos 10, 15 e 20 s;
  * - sorteio justo do apresentador (quem apresentou menos vezes primeiro, sem repetir seguido);
  * - expulsar jogador (só o anfitrião), no lobby e a meio da ronda, também por Socket.IO.
  */
@@ -83,11 +83,11 @@ test('mesma ronda: a espera não passa para a ronda seguinte', () => {
   }
 });
 
-test('pistas por omissão aos 30, 60 e 90 s, configuráveis por variável de ambiente', () => {
+test('pistas por omissão aos 10, 15 e 20 s, configuráveis por variável de ambiente', () => {
   const cfg = loadConfig({});
-  assert.equal(cfg.hint1Ms, 30_000);
-  assert.equal(cfg.hint1Ms + cfg.hint2Ms, 60_000);
-  assert.equal(cfg.hint1Ms + cfg.hint2Ms + cfg.hint3Ms, 90_000);
+  assert.equal(cfg.hint1Ms, 10_000);
+  assert.equal(cfg.hint1Ms + cfg.hint2Ms, 15_000);
+  assert.equal(cfg.hint1Ms + cfg.hint2Ms + cfg.hint3Ms, 20_000);
   assert.equal(loadConfig({ HINT1_MS: '45000' }).hint1Ms, 45_000);
 });
 
@@ -137,10 +137,18 @@ test('sorteio justo: quem entra a meio começa no mínimo atual', () => {
     const room = makeRoom({ players: ['Ana', 'Bruno'], config: { rounds: 6 }, time });
     startAndSkipDraw(room, time);
     closeAndNext(room, time);
-    closeAndNext(room, time); // Ana e Bruno já apresentaram 1 vez
+    closeAndNext(room, time); // rondas 1 a 3 já sorteadas só entre a Ana e o Bruno
     room.addPlayer({ id: 'carla', name: 'Carla' });
     closeAndNext(room, time);
-    assert.equal(room.presenterId, 'carla', 'a Carla ainda não apresentou e é a única no mínimo');
+    // A Carla entra no mínimo atual (1), por isso fica empatada com os outros sem os desequilibrar;
+    // e o apresentador anterior não repete enquanto houver alternativa empatada.
+    const counts = ['ana', 'bruno', 'carla'].map((id) => room.presenterCounts.get(id));
+    assert.ok(counts.every((c) => c >= 1 && c <= 2), 'contagens: ' + counts);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 1);
+    closeAndNext(room, time);
+    closeAndNext(room, time);
+    // Ao fim de 5 rondas, com a Carla a entrar na 3.ª, ela já apresentou pelo menos 1 vez.
+    assert.ok(room.presenterCounts.get('carla') >= 2, 'a Carla teve a sua vez');
   } finally {
     time.restore();
   }

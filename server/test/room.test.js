@@ -233,12 +233,12 @@ describe('answers and scoring', () => {
 
 describe('timer and hints', () => {
   test('hint 3 comes hint3Ms after hint 2, and the delay is configurable', () => {
-    assert.equal(loadConfig({}).hint3Ms, 30_000);
+    assert.equal(loadConfig({}).hint3Ms, 5_000);
     assert.equal(loadConfig({ HINT3_MS: '45000' }).hint3Ms, 45_000);
     const room = makeRoom({ time, config: { hint3Ms: 45_000 } });
     startAndSkipDraw(room, time);
     room.openBuzz(room.presenterId);
-    time.advance(60_000); // pista 2 aos 60 s
+    time.advance(15_000); // pista 2 aos 15 s
     assert.equal(room.question.hintsUnlocked, 2);
     time.advance(44_999);
     assert.equal(room.question.hintsUnlocked, 2);
@@ -246,18 +246,18 @@ describe('timer and hints', () => {
     assert.equal(room.question.hintsUnlocked, 3);
   });
 
-  test('closing the question after hint 2 but before 90 s cancels hint 3', () => {
+  test('closing the question after hint 2 but before 20 s cancels hint 3', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     room.openBuzz(room.presenterId);
-    time.advance(70_000); // entre a pista 2 (60 s) e a pista 3 (90 s)
+    time.advance(17_000); // entre a pista 2 (15 s) e a pista 3 (20 s)
     assert.equal(room.question.hintsUnlocked, 2);
     room.closeQuestion(room.presenterId);
     time.advance(60_000);
     assert.notEqual(room.phase, PHASES.QUESTION);
   });
 
-  test('hint 1 unlocks 30 s after buzzing opens, hint 2 at 60 s and hint 3 at 90 s, only for the presenter', () => {
+  test('hint 1 unlocks 10 s after buzzing opens, hint 2 at 15 s and hint 3 at 20 s, only for the presenter', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const [p1] = nonPresenters(room);
@@ -267,7 +267,7 @@ describe('timer and hints', () => {
     assert.equal(room.timerInfo(), null);
 
     room.openBuzz(room.presenterId);
-    time.advance(29_999); // pista 1 aos 30 s
+    time.advance(9_999); // pista 1 aos 10 s
     assert.equal(room.question.hintsUnlocked, 0);
     assert.equal(room.timerInfo().nextHintInMs, 1);
 
@@ -277,15 +277,15 @@ describe('timer and hints', () => {
     assert.equal(room.viewFor(p1).question.hints, undefined, 'players never get the hint text');
     assert.equal(room.viewFor(p1).question.hintsUnlocked, 1);
 
-    time.advance(29_999);
+    time.advance(4_999);
     assert.equal(room.question.hintsUnlocked, 1);
     time.advance(1);
     assert.equal(room.question.hintsUnlocked, 2);
     assert.equal(room.viewFor(room.presenterId).question.hints.length, 2);
     assert.equal(room.timerInfo().nextHint, 3);
-    assert.equal(room.timerInfo().nextHintInMs, 30_000, 'hint 3 is announced after hint 2');
+    assert.equal(room.timerInfo().nextHintInMs, 5_000, 'hint 3 is announced after hint 2');
 
-    time.advance(29_999);
+    time.advance(4_999);
     assert.equal(room.question.hintsUnlocked, 2);
     assert.equal(room.timerInfo().nextHintInMs, 1);
     time.advance(1);
@@ -307,15 +307,15 @@ describe('timer and hints', () => {
     startAndSkipDraw(room, time);
     const [p1] = nonPresenters(room);
     room.openBuzz(room.presenterId);
-    time.advance(20_000);
+    time.advance(7_000);
     room.buzz(p1);
     room.judge(room.presenterId, false);
     time.advance(2000); // espera o aviso de "Errada" (2 s) até os botões reabrirem
-    time.advance(10_000); // 32 s no total: só a pista 1 (30 s) já saiu
+    time.advance(3_000); // 12 s no total: só a pista 1 (10 s) já saiu
     assert.equal(room.question.hintsUnlocked, 1);
   });
 
-  test('a correct answer before 30 s cancels the hints', () => {
+  test('a correct answer before 10 s cancels the hints', () => {
     const changes = [];
     const room = makeRoom({ time });
     room.onChange = () => changes.push(room.phase);
@@ -669,7 +669,7 @@ describe('answer countdown (3 s to answer, then awaiting judgement)', () => {
 });
 
 describe('hint times in the state', () => {
-  test('viewFor exposes when each hint unlocks (30, 60 and 90 s with the test config)', () => {
+  test('viewFor exposes when each hint unlocks (10, 15 and 20 s with the test config)', () => {
     const room = makeRoom({ time });
     startAndSkipDraw(room, time);
     const c = room.config;

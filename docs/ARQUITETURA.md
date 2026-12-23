@@ -54,7 +54,7 @@ Tempos lidos de `server/src/config.js` (todos configuráveis por variável de am
 | Rondas por partida (`ROUNDS`) | 5 |
 | Jogadores prontos para começar (`MIN_PLAYERS`) | 2 |
 | Sorteio do apresentador (`DRAW_MS`) | 3,5 s |
-| Pista 1 / 2 / 3 (`HINT1_MS`, `HINT2_MS`, `HINT3_MS`) | 30 s, depois +30 s, depois +30 s (30, 60 e 90 s) |
+| Pista 1 / 2 / 3 (`HINT1_MS`, `HINT2_MS`, `HINT3_MS`) | 10 s, depois +5 s, depois +5 s (10, 15 e 20 s) |
 | Tempo para responder (`ANSWER_MS`) | 3 s |
 | Aviso "Errada" (`WRONG_FEEDBACK_MS`) | 2 s |
 | Tentativas erradas seguidas (`MAX_CONSECUTIVE_ATTEMPTS`) | 3 |
