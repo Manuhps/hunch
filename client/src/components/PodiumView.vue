@@ -1,5 +1,5 @@
 <!--
-  Folha de pontos no fim da partida: uma linha por jogador, uma coluna por ronda (R1 a R5) e o total. As linhas dos vencedores ficam a amarelo e a etiqueta diz quem venceu.
+  Folha de pontos no fim da partida: uma linha por jogador, uma coluna por ronda (R1 até ao total da partida) e o total. As linhas dos vencedores ficam a amarelo e a etiqueta diz quem venceu.
 -->
 <script setup>
 import RulesLink from './RulesLink.vue';

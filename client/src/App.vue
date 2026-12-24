@@ -17,6 +17,7 @@ import RulesView from './components/RulesView.vue';
 import PrivacyView from './components/PrivacyView.vue';
 import TermsView from './components/TermsView.vue';
 import LoadingView from './components/LoadingView.vue';
+import RulesDialog from './components/RulesDialog.vue';
 
 // Ecrã de entrada: só aparece no arranque, até o jogador carregar em "Entrar".
 const introDone = ref(false);
@@ -54,5 +55,7 @@ const view = computed(() => {
     <component :is="view" />
     </template>
     </template>
+    <!-- Pop-up das regras: fica montado para gerir o foco; só aparece quando alguém o abre. -->
+    <RulesDialog />
   </main>
 </template>

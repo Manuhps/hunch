@@ -1,7 +1,7 @@
 /**
  * Navegação simples com o histórico do browser (URLs reais como /regras), sem biblioteca extra.
- * As páginas de informação (/regras, /privacidade, /termos) abrem em novo separador quando se está numa sala,
- * por isso a ligação do jogo e a sessão deste separador não se perdem.
+ * /privacidade e /termos continuam a ser páginas próprias. /regras também abre em página inteira
+ * quando se visita o endereço; na app, um clique simples em «Regras» abre um pop-up e não muda de página.
  */
 import { ref } from 'vue';
 
