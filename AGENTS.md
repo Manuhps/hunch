@@ -1,0 +1,55 @@
+# Hunch
+
+Jogo de perguntas com botão de resposta em tempo real. Node, Express, Socket.IO e Vue 3.
+Repositório: https://github.com/Manuhps/hunch
+App publicada: https://hunch-fpz3.onrender.com
+
+## Comunicação
+- Responde ao Manuel em português de Portugal.
+- Explica o raciocínio, sê crítico e aponta trade-offs em vez de aceitar um pedido sem o questionar.
+- Não inventes resultados. Se não verificaste, diz que não verificaste.
+- Antes de uma alteração relevante, propõe o plano e espera a aprovação do Manuel.
+
+## Git
+- Não trabalhes diretamente em `main`.
+- Cria uma branch, faz commits claros e abre um pull request.
+- Não faças merge. O merge só acontece quando o Manuel o aprovar explicitamente.
+- Não apagues branches, não forces push e não reescrevas histórico já publicado.
+
+## Código
+- Comenta o código em português, em cada alteração.
+- Mantém o estilo e a estrutura que já existem no projeto.
+- Não alargues o âmbito: faz só o que foi pedido e aprovado.
+
+## Segurança
+- Nunca exponhas `.git`, ficheiros `.env`, segredos ou código-fonte em rotas públicas.
+- As permissões de anfitrião e a identidade do jogador não podem ser contornadas por um cabeçalho ou por um pedido do cliente.
+- Antes de publicar, verifica limite de pedidos, injeção, XSS, CSRF, dependências (`npm audit`) e logs sem dados sensíveis.
+- Guarda só os dados necessários. Privacidade e termos devem continuar alinhados com o RGPD.
+
+## Testes e verificação
+- Não apagues nem desatives testes que falhem para a verificação passar.
+- Corre `npm test`, `npm run build` e `npm audit --audit-level=high`.
+- No fim, corre a app real e testa os botões, os fluxos e os casos limite, incluindo ecrã de telemóvel.
+- Diz o que passou, o que falhou e o que não foi testado.
+
+## Visual
+- Mantém a paleta Soft Dark v2 já aprovada.
+- Hierarquia sóbria e monocromática. Não uses caixas dentro de caixas.
+- Evita vermelho, roxo, gradientes, brilhos, neon, glassmorphism, travessões, ícones em emoji e letras cursivas.
+- Uma alteração visual deve ser mostrada com capturas da app real.
+
+## Jogo, estado atual
+- Partidas de 6, 12 ou 18 rondas.
+- Pistas aos 10, 15 e 20 segundos.
+- Existe «Trocar pergunta», com limite por partida: 1 troca em 6 rondas, 2 em 12 e 3 em 18.
+- Só o anfitrião pode usar «Expulsar».
+- Os temas já jogados aparecem marcados como «jogado».
+- Em `main`, as regras são a página `/regras`. O pop-up das regras está só no PR #18, ainda por rever, e mantém `/regras` como página completa.
+- Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas.
+
+## Comandos
+- `npm install`
+- `npm run dev`
+- `npm test`
+- `npm run build`
