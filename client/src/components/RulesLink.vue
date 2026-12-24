@@ -1,7 +1,12 @@
 <!--
-  Link discreto para as regras, no cabeçalho das salas e do jogo. É um <a href> real e abre num novo separador,
-  para o jogador não sair da sala nem perder a sessão.
+  Link discreto para as regras, no cabeçalho das salas e do jogo.
+  O href="/regras" é real (partilha, novo separador, teclas modificadoras).
+  Um clique simples abre o pop-up por cima do ecrã atual, sem sair da sala.
 -->
+<script setup>
+import { onRulesLinkClick } from '../rulesDialog.js';
+</script>
+
 <template>
-  <a class="rules-link" href="/regras" target="_blank" rel="noopener">Regras<span class="sr-only"> (abre num novo separador)</span></a>
+  <a class="rules-link" href="/regras" @click="onRulesLinkClick">Regras</a>
 </template>

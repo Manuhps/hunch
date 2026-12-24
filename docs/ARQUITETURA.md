@@ -91,7 +91,7 @@ Regras importantes:
 - **Estado em memória:** um jogo dura minutos e não precisa de histórico. Sem base de dados, o deploy é simples e gratuito. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão.
 - **Servidor autoritativo no buzz:** os relógios dos telemóveis não são fiáveis nem confiáveis. O servidor aceita o primeiro `buzz:press` que chega e ignora os seguintes, por isso o resultado é igual para todos. Compromisso: a latência da rede de cada jogador conta.
 - **Vistas por jogador:** a resposta e as pistas nunca saem do servidor para quem não é apresentador.
-- **Páginas informativas sem socket:** `/regras`, `/privacidade` e `/termos` são páginas leves que não abrem ligação nem tiram o jogador da sala (podem abrir noutro separador a meio do jogo).
+- **Páginas informativas sem socket:** `/regras`, `/privacidade` e `/termos` são páginas leves que não abrem ligação, para um separador extra não tirar o jogador da sala. Na app, as regras abrem em pop-up por cima do ecrã atual e a sessão mantém-se; `/regras` continua disponível como página completa.
 - **bfcache no iPhone:** o Safari pode restaurar a página com o socket fechado ao voltar atrás. O cliente ouve `pageshow` e `popstate` e volta a ligar-se quando é preciso. Ainda falta confirmar num iPhone real.
 - **Um só serviço:** em produção o Express serve a app Vue compilada; o deploy no Render é um único serviço web (`render.yaml`).
 
@@ -110,9 +110,10 @@ Regras importantes:
 | `rejoin-errada.test.js` | Voltar à sala depois de recarregar e aviso "Errada" de 2 s |
 | `themes.test.js` | Temas: só o anfitrião muda, validação, filtro por tema e mínimo de 15 por tema |
 | `motion.test.js` | Movimento reduzido, contagem de pontos e text decode |
+| `rules-dialog.test.js` | Ciclo do foco e clique simples no pop-up das regras |
 | `security.test.js` | Ficheiros ocultos, cabeçalhos, rate limiting, limite de salas, origem, payloads e ações forjadas |
 
-No total são 113 testes.
+No total são 116 testes.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`.
 

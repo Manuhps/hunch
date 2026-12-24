@@ -5,6 +5,7 @@
 import LogoHunch from './LogoHunch.vue';
 import { onMounted, ref } from 'vue';
 import { actions, store } from '../store.js';
+import { onRulesLinkClick } from '../rulesDialog.js';
 
 // Código da sala vindo do link de convite (?sala=XXXX), preservado mesmo após a introdução.
 const linkCode = store.pendingRoomCode || (new URLSearchParams(location.search).get('sala') || '').trim().toUpperCase();
@@ -59,9 +60,9 @@ const join = () => run(() => actions.joinRoom(code.value.trim(), name.value.trim
       </label>
       <button class="btn" :disabled="busy || !code.trim()" @click="join">Entrar</button>
     </template>
-      <!-- Rodapé com links reais para as páginas de informação. -->
+      <!-- Rodapé: as regras abrem em pop-up; Privacidade e Termos continuam em página própria. -->
     <footer class="home-links">
-      <a href="/regras">Regras do jogo</a>
+      <a href="/regras" @click="onRulesLinkClick">Regras do jogo</a>
       <a href="/privacidade">Privacidade</a>
       <a href="/termos">Termos</a>
     </footer>

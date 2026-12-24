@@ -91,28 +91,28 @@ Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e
 
 ## Capturas de ecrã
 
-| Introdução | Início | Sala de espera (QR code, rondas e temas) |
+| Introdução | Início | Sala de espera (QR code, rondas, temas e expulsar) |
 | --- | --- | --- |
-| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18 e o seletor de temas"> |
+| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18, temas com a marca jogado e o botão Expulsar"> |
 
 | Apresentador | Jogador (primeiro a carregar) | Folha de pontos |
 | --- | --- | --- |
-| <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo e pistas"> | <img src="docs/screenshots/jogador-primeiro.png" width="220" alt="Vista do jogador com o tema e a linha de quem carregou primeiro destacada a ciano"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com rondas R1 a R5, total e pódio"> |
+| <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo, pistas, Trocar pergunta e classificação"> | <img src="docs/screenshots/jogador-primeiro.png" width="220" alt="Vista do jogador com o tema e a linha de quem carregou primeiro destacada a ciano"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com as rondas da partida, total e pódio"> |
 
-Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [página de regras](docs/screenshots/regras.png).
+Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [regras em pop-up](docs/screenshots/regras.png). As regras abrem por cima do ecrã atual, sem sair da sala. O endereço `/regras` continua a mostrar a página completa, para quem o abrir diretamente ou o partilhar.
 
 ## Destaques técnicos
 
 - **Servidor autoritativo (Socket.IO):** o servidor decide quem carregou primeiro pela ordem de chegada dos pedidos e controla todos os tempos (pistas, 3 s para responder, 2 s de aviso "Errada"). Os clientes só mostram o estado que recebem.
 - **Máquina de estados em memória:** as regras vivem em `server/src/game/Room.js`, separadas da rede, e são testadas sem sockets. Cada jogador recebe apenas o que pode ver (a resposta e as pistas só vão para o apresentador).
-- **Reconexão:** um identificador guardado no browser permite voltar à mesma sala com os mesmos pontos depois de recarregar ou perder a ligação. Ao voltar atrás a partir das páginas informativas, o cliente volta a ligar-se se o socket estiver fechado (`pageshow`/`popstate`), o que cobre a cache de páginas (bfcache) do Safari no iPhone.
+- **Reconexão:** um identificador guardado no browser permite voltar à mesma sala com os mesmos pontos depois de recarregar ou perder a ligação. Ao voltar atrás a partir das páginas informativas, o cliente volta a ligar-se se o socket estiver fechado (`pageshow`/`popstate`), o que cobre a cache de páginas (bfcache) do Safari no iPhone. As regras abrem em pop-up por cima do ecrã atual, por isso a sala e a sessão mantêm-se; o botão Voltar do browser fecha o pop-up. `/regras` continua a ser uma página real para partilhar.
 - **Pistas validadas por código:** as pistas são relativas à resposta (primeira letra, número de letras, intervalos) e são verificadas no arranque; se uma estiver errada, o servidor não arranca.
 - **Jogar por temas:** 346 perguntas em pt-PT em 13 temas, mais o modo «Geral». Cada tema tem pelo menos 25 perguntas e nenhuma se repete na mesma partida. Só o anfitrião muda o tema, e o servidor valida-o. Os temas já jogados na sala ficam marcados com «jogado» no lobby.
 - **Convite em 1 toque:** link direto `/?sala=XXXX` (o código fica guardado mesmo passando pela introdução) e QR code gerado localmente em SVG, sem pedidos externos.
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **113 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
+- **116 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -237,7 +237,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os 113 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`) e dos utilitários de animação (`motion.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 116 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`) e do pop-up das regras (`rules-dialog.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -255,7 +255,7 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm run dev` | Servidor com `node --watch` na porta 3000 e Vite na porta 5173, em paralelo (`concurrently`) |
 | `npm run build` | Compila a app Vue para `client/dist` |
 | `npm start` | Arranca o servidor (`node src/index.js`), que serve o jogo e a app compilada |
-| `npm test` | Corre os 113 testes de `server/test` com `node:test` |
+| `npm test` | Corre os 116 testes de `server/test` com `node:test` |
 | `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados (`server/scripts/smoke.js`) |
 | `npm run preview -w client` | Pré-visualização do build do Vite (só o cliente, sem jogo) |
 | `npm audit --audit-level=high` | Procura vulnerabilidades conhecidas nas dependências (o CI falha se houver de nível alto) |

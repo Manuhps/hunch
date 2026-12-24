@@ -52,8 +52,9 @@ export const store = reactive({
   pendingRoomCode: initialInviteCode(),
 });
 
-// Nas páginas de informação abertas num novo separador não se liga ao servidor: se ligasse com o mesmo
+// Nas páginas de informação (/regras, /privacidade, /termos) não se liga ao servidor: se ligasse com o mesmo
 // identificador, o separador do jogo receberia «replaced» e o jogador sairia da sala.
+// O pop-up das regras não muda de URL, por isso a ligação da sala mantém-se.
 const INFO_PATHS = ['/regras', '/privacidade', '/termos'];
 const onInfoPage = () => INFO_PATHS.includes(location.pathname.replace(/\/+$/, '') || '/');
 const socket = io({ autoConnect: !onInfoPage() });

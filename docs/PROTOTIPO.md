@@ -44,19 +44,22 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ### 3.2 Início
 ![Início](screenshots/inicio.png)
 - Nome, **Criar sala**, ou código da sala e **Entrar**.
-- Rodapé com Regras do jogo, Privacidade e Termos.
+- Rodapé com Regras do jogo (abre um pop-up por cima do início), Privacidade e Termos.
 
 ### 3.3 Sala de espera
 ![Sala de espera](screenshots/sala-de-espera.png)
 - Código da sala e **Copiar link**; lista de jogadores com estado (À espera / Pronto), anfitrião e "Tu".
 - **Começar partida** bloqueado até haver pelo menos 2 jogadores prontos.
 - Seletor de tema para o anfitrião ("Geral" por defeito) e vista só de leitura do tema para os outros jogadores.
+- Temas já jogados nesta sala marcados com «jogado».
+- Botão **Expulsar** do anfitrião em cada jogador, excepto na própria linha.
 
 ### 3.4 Jogo: vista do apresentador
 ![Apresentador](screenshots/apresentador.png)
 - Tema e dificuldade, pergunta e resposta.
 - Barra de tempo de 20 blocos de 1 s com marcos P1, P2 e P3 (10, 15 e 20 s) e as pistas desbloqueadas.
-- Estados: à espera de alguém carregar; jogador a responder (3 s); à espera da avaliação (sem limite); **Correta** / **Errada**; **Fechar pergunta**; aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
+- Estados: à espera de **Iniciar resposta**; à espera de alguém carregar; jogador a responder (3 s); à espera da avaliação (sem limite); **Correta** / **Errada**; **Trocar pergunta**; **Fechar pergunta**; aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
+- Classificação no fundo do ecrã.
 - Lista de tentativas seguidas por jogador.
 
 ### 3.5 Jogo: vista do jogador
@@ -71,12 +74,14 @@ Outro estado: [aviso «Errada»](screenshots/jogador-errada.png).
 
 ### 3.6 Folha de pontos
 ![Folha de pontos](screenshots/folha-de-pontos.png)
-- Tabela R1 a R5 e Total.
+- Tabela com uma coluna por ronda (R1 até R6, R12 ou R18, conforme a partida) e Total. Com muitas rondas a tabela desliza na horizontal.
 - Pódio: com 5 ou mais jogadores destacam-se as posições 1 a 3 (2.º e 3.º com badge preenchido); com 4 ou menos, só o 1.º. Empates partilham a posição (1, 1, 3). Sem pontos, não há pódio.
 - **Nova partida** (anfitrião) e **Sair da sala**.
 
-### 3.7 Páginas informativas
-- `/regras` ([captura](screenshots/regras.png)), `/privacidade` e `/termos`. Abrem sem tirar o jogador da sala.
+### 3.7 Regras e páginas informativas
+![Regras em pop-up](screenshots/regras.png)
+- Clicar em **Regras** ou **Regras do jogo** abre um pop-up por cima do ecrã atual, sem sair da sala. Fecha com **Fechar**, com Escape, com o botão Voltar do browser e com um clique fora do painel. O texto faz scroll dentro do painel.
+- O endereço `/regras` continua a mostrar a página completa, para abrir diretamente ou partilhar. `/privacidade` e `/termos` mantêm-se como páginas próprias.
 
 ## 4. Microinterações e motion design (implementado)
 
