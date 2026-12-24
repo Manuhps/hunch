@@ -1,6 +1,8 @@
 /**
  * Estado do pop-up das regras. O texto vive só em RulesContent.vue;
  * o endereço /regras continua a ser a página completa, para partilhar ou abrir direto.
+ * Abrir o pop-up acrescenta uma entrada no histórico com o mesmo URL, para o botão
+ * Voltar do browser (e o gesto no telemóvel) fecharem o pop-up sem sair da sala.
  */
 import { ref } from 'vue';
 import { isPlainLeftClick } from './rulesFocus.js';
@@ -8,17 +10,28 @@ import { isPlainLeftClick } from './rulesFocus.js';
 /** Verdadeiro enquanto o pop-up está visível por cima do ecrã atual. */
 export const rulesOpen = ref(false);
 
+// Marca no history.state a entrada criada ao abrir o pop-up.
+const HISTORY_KEY = 'hunchRules';
+
 // Elemento que abriu o pop-up, para lhe devolver o foco ao fechar.
 let opener = null;
 
 /** Abre o pop-up e guarda quem o pediu. */
 export function openRules(fromEl) {
   opener = fromEl instanceof HTMLElement ? fromEl : document.activeElement;
+  if (!rulesOpen.value) {
+    history.pushState({ [HISTORY_KEY]: true }, '', location.href);
+  }
   rulesOpen.value = true;
 }
 
-/** Fecha o pop-up. O diálogo devolve o foco ao abrir. */
+/** Fecha o pop-up. Se a entrada do histórico ainda estiver ativa, recua-a. */
 export function closeRules() {
+  if (!rulesOpen.value) return;
+  if (history.state && history.state[HISTORY_KEY]) {
+    history.back();
+    return;
+  }
   rulesOpen.value = false;
 }
 
@@ -41,3 +54,10 @@ export function onRulesLinkClick(event) {
   event.preventDefault();
   openRules(event.currentTarget);
 }
+
+// Voltar ou avançar no browser: se o pop-up estava aberto, fecha-o e mantém o ecrã atual.
+window.addEventListener('popstate', () => {
+  if (rulesOpen.value && !(history.state && history.state[HISTORY_KEY])) {
+    rulesOpen.value = false;
+  }
+});

@@ -80,7 +80,7 @@ Outro estado: [aviso «Errada»](screenshots/jogador-errada.png).
 
 ### 3.7 Regras e páginas informativas
 ![Regras em pop-up](screenshots/regras.png)
-- Clicar em **Regras** ou **Regras do jogo** abre um pop-up por cima do ecrã atual, sem sair da sala. Fecha com **Fechar**, com Escape e com um clique fora do painel. O texto faz scroll dentro do painel.
+- Clicar em **Regras** ou **Regras do jogo** abre um pop-up por cima do ecrã atual, sem sair da sala. Fecha com **Fechar**, com Escape, com o botão Voltar do browser e com um clique fora do painel. O texto faz scroll dentro do painel.
 - O endereço `/regras` continua a mostrar a página completa, para abrir diretamente ou partilhar. `/privacidade` e `/termos` mantêm-se como páginas próprias.
 
 ## 4. Microinterações e motion design (implementado)
