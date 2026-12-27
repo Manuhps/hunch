@@ -4,7 +4,18 @@
  * são permitidas. As mudanças feitas por temporizadores (fim do sorteio, pistas, ronda seguinte) chamam
  * onChange para a camada de rede as enviar aos jogadores.
  */
-import { DEFAULT_THEME, filterBankByTheme, listThemes, pickQuestions, randomItem, themeLabel } from './questions.js';
+import {
+  ALLOWED_DIFFICULTY_CHOICES,
+  DEFAULT_THEME,
+  DIFFICULTY_ALL,
+  difficultyChoiceLabel,
+  filterBank,
+  filterBankByTheme,
+  listThemes,
+  pickQuestions,
+  randomItem,
+  themeLabel,
+} from './questions.js';
 
 /** Fases da sala, pela ordem em que acontecem numa partida. */
 export const PHASES = Object.freeze({
@@ -65,6 +76,7 @@ export class Room {
     this.hostId = null;
     this.phase = PHASES.LOBBY;
     this.theme = DEFAULT_THEME; // tema escolhido pelo anfitrião ('geral' por omissão)
+    this.difficulty = DIFFICULTY_ALL; // dificuldade escolhida pelo anfitrião ('todas' por omissão)
     this.round = 0;
     // Número de rondas da partida: começa no valor da config e ajusta automaticamente no lobby se autoRounds estiver ativo.
     this.totalRounds = this.config.autoRounds ? suggestedRounds(0) : this.config.rounds;
@@ -184,6 +196,8 @@ export class Room {
   _syncAutoRounds() {
     if (this.phase !== PHASES.LOBBY || !this.config.autoRounds || this.roundsManual) return;
     this.totalRounds = suggestedRounds(this.connectedPlayers().length);
+    // As rondas podem subir com mais jogadores: se a dificuldade deixar de chegar, volta a 'todas'.
+    this._resetDifficultyIfUnavailable();
   }
 
   /**
@@ -199,6 +213,8 @@ export class Room {
     }
     this.totalRounds = rounds;
     this.roundsManual = true;
+    // Mais rondas podem exigir mais perguntas do que a dificuldade escolhida tem.
+    this._resetDifficultyIfUnavailable();
   }
 
   /** Lista de temas válidos para esta sala (exige pelo menos minPerTheme perguntas, no máximo 15). */
@@ -224,6 +240,59 @@ export class Room {
       throw new GameError('INVALID_THEME', 'Esse tema não existe ou não tem perguntas suficientes.');
     }
     this.theme = match.id;
+    // O novo tema pode não ter perguntas suficientes na dificuldade escolhida.
+    this._resetDifficultyIfUnavailable();
+  }
+
+  /** Mínimo de perguntas exigido para uma escolha ser jogável: igual ao dos temas (rondas, no máximo 15). */
+  _requiredQuestions() {
+    return Math.min(this.totalRounds, 15);
+  }
+
+  /**
+   * Opções de dificuldade para o tema e as rondas atuais: para cada uma ('todas', 'facil', 'intermedia',
+   * 'dificil'), quantas perguntas existem e se chega para jogar (count >= mínimo exigido).
+   */
+  availableDifficulties() {
+    const pool = filterBankByTheme(this.bank, this.theme);
+    const required = this._requiredQuestions();
+    return ALLOWED_DIFFICULTY_CHOICES.map((id) => {
+      const count = filterBank(pool, null, id).length;
+      return { id, label: difficultyChoiceLabel(id), count, available: count >= required };
+    });
+  }
+
+  /** Repõe a dificuldade em 'todas' quando a escolha atual já não tem perguntas suficientes. */
+  _resetDifficultyIfUnavailable() {
+    if (this.difficulty === DIFFICULTY_ALL) return;
+    const current = this.availableDifficulties().find((d) => d.id === this.difficulty);
+    if (!current || !current.available) this.difficulty = DIFFICULTY_ALL;
+  }
+
+  /**
+   * Altera a dificuldade da sala. Só o anfitrião, apenas no lobby, e só para uma opção com perguntas
+   * suficientes para o tema e as rondas atuais.
+   */
+  setDifficulty(requesterId, difficulty) {
+    this._requireHost(requesterId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes mudar a dificuldade na sala de espera.');
+    }
+    if (typeof difficulty !== 'string') {
+      throw new GameError('INVALID_DIFFICULTY', 'Escolhe uma dificuldade válida.');
+    }
+    const clean = difficulty.trim();
+    const match = this.availableDifficulties().find((d) => d.id === clean);
+    if (!match) {
+      throw new GameError('INVALID_DIFFICULTY', 'Escolhe uma dificuldade válida.');
+    }
+    if (!match.available) {
+      throw new GameError(
+        'DIFFICULTY_UNAVAILABLE',
+        'Não há perguntas suficientes nesta dificuldade para o tema e as rondas escolhidos.',
+      );
+    }
+    this.difficulty = match.id;
   }
 
   // ---------- match flow ----------
@@ -243,6 +312,8 @@ export class Room {
     this.presenterCounts = new Map(); // contagem de apresentações recomeça em cada partida
     this.lastPresenterId = null;
     this.lastResult = null;
+    // Proteção final: nunca começar uma partida com menos perguntas do que o mínimo exigido.
+    this._resetDifficultyIfUnavailable();
     this._nextRound();
   }
 
@@ -262,7 +333,8 @@ export class Room {
    * as de partidas anteriores na mesma sala.
    */
   _takeQuestion() {
-    const pool = filterBankByTheme(this.bank, this.theme);
+    // Perguntas do tema e da dificuldade escolhidos (usado nas rondas, nas trocas e no novo sorteio).
+    const pool = filterBank(this.bank, this.theme, this.difficulty);
     const [question] = pickQuestions(pool, {
       count: 1,
       usedIds: this.usedQuestionIds,
@@ -775,6 +847,9 @@ export class Room {
       themeLabel: themeLabel(this.theme),
       themes: this.availableThemes(),
       playedThemes: [...this.playedThemes], // temas já jogados nesta sala
+      difficulty: this.difficulty,
+      difficultyLabel: difficultyChoiceLabel(this.difficulty),
+      availableDifficulties: this.availableDifficulties(),
 
       round: this.round,
       totalRounds: this.totalRounds,

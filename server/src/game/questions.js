@@ -120,6 +120,31 @@ export function randomItem(items, rng = Math.random) {
   return items[Math.floor(rng() * items.length)];
 }
 
+/** Dificuldade por omissão: junta perguntas de todas as dificuldades. */
+export const DIFFICULTY_ALL = 'todas';
+
+/** Valores aceites para a dificuldade escolhida no lobby. */
+export const ALLOWED_DIFFICULTY_CHOICES = Object.freeze([DIFFICULTY_ALL, ...ALLOWED_DIFFICULTIES]);
+
+/** Nome da dificuldade escolhida para mostrar na interface. */
+export function difficultyChoiceLabel(difficulty) {
+  const labels = { todas: 'Todas', facil: 'Fácil', intermedia: 'Intermédia', dificil: 'Difícil' };
+  return labels[difficulty] ?? 'Todas';
+}
+
+/**
+ * Filtra o banco pela dificuldade escolhida. Para "todas" (ou sem valor), devolve o banco recebido.
+ */
+export function filterBankByDifficulty(bank, difficulty) {
+  if (!difficulty || difficulty === DIFFICULTY_ALL) return bank;
+  return bank.filter((q) => q.dificuldade === difficulty);
+}
+
+/** Filtra o banco pelo tema e pela dificuldade escolhidos. */
+export function filterBank(bank, theme, difficulty) {
+  return filterBankByDifficulty(filterBankByTheme(bank, theme), difficulty);
+}
+
 /** Tema por omissão: junta todas as perguntas do banco. */
 export const DEFAULT_THEME = 'geral';
 
