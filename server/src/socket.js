@@ -222,6 +222,39 @@ export function registerSocketHandlers(io, manager, config = manager.config || {
       return { room };
     });
 
+    // O anfitrião liga ou desliga as perguntas do grupo no lobby.
+    on('room:setCustomQuestionsEnabled', ({ enabled }) => {
+      const { room, playerId } = current();
+      room.setCustomQuestionsEnabled(playerId, enabled);
+      return { room };
+    });
+
+    // Um jogador adiciona uma pergunta do grupo (máximo 2 por jogador).
+    on('room:addCustomQuestion', ({ pergunta, resposta, pista1, pista2, pista3 }) => {
+      // Limites de tamanho antes de chegar à sala; a sala volta a validar o conteúdo.
+      for (const [value, max] of [[pergunta, 240], [resposta, 120], [pista1, 200], [pista2, 200], [pista3, 200]]) {
+        if (value !== undefined && value !== null) {
+          assertString(value, { maxLength: max, code: 'INVALID_CUSTOM_QUESTION', message: 'Texto inválido ou demasiado longo.' });
+        }
+      }
+      const { room, playerId } = current();
+      room.addCustomQuestion(playerId, { pergunta, resposta, pista1, pista2, pista3 });
+      return { room };
+    });
+
+    // Um jogador remove uma das suas próprias perguntas do grupo.
+    on('room:removeCustomQuestion', ({ questionId }) => {
+      const safeId = assertString(questionId, {
+        maxLength: 40,
+        required: true,
+        code: 'CUSTOM_NOT_FOUND',
+        message: 'Pergunta inválida.',
+      });
+      const { room, playerId } = current();
+      room.removeCustomQuestion(playerId, safeId);
+      return { room };
+    });
+
     // O anfitrião escolhe o número de rondas da partida no lobby (6, 12 ou 18).
     on('set_rounds', ({ rounds }) => {
       if (typeof rounds !== 'number' || !Number.isInteger(rounds)) {

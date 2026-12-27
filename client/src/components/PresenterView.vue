@@ -16,6 +16,8 @@ const q = computed(() => s.value.question);
 // Verdadeiro antes de o apresentador carregar em "Iniciar resposta".
 const waitingToOpen = computed(() => !q.value.buzzOpen && !q.value.buzzedBy);
 // Hora a que a pista i abre, no formato mm:ss, para as pistas ainda bloqueadas.
+// Número de pistas da pergunta (3 no banco oficial; 0 a 3 nas perguntas do grupo).
+const hintSlots = computed(() => q.value?.hintCount ?? 3);
 const unlockAt = (i) => formatSeconds(s.value.hintAtMs[i]).replace(/^(\d):/, '0$1:');
 
 /** Fechar a pergunta sem pontos, com confirmação porque não se pode desfazer. */
@@ -35,7 +37,10 @@ function close() {
     <div class="tabwrap">
       <span class="tab">Apresentador</span>
       <div class="card">
-        <p class="muted small">{{ q.temaLabel || q.tema }} · {{ DIFFICULTY_LABEL[q.dificuldade] || q.dificuldade }}</p>
+        <!-- Perguntas do grupo não têm dificuldade: mostra só o tema. -->
+        <p class="muted small">
+          {{ q.temaLabel || q.tema }}<template v-if="DIFFICULTY_LABEL[q.dificuldade]"> · {{ DIFFICULTY_LABEL[q.dificuldade] }}</template>
+        </p>
         <p class="muted small label">Pergunta</p>
         <p class="question">{{ q.pergunta }}</p>
         <p class="muted small label">Resposta</p>
@@ -47,9 +52,10 @@ function close() {
     <TimeBar />
 
     <!-- Pistas: as desbloqueadas a amarelo, as bloqueadas com contorno tracejado -->
-    <h3>Pistas</h3>
-    <div class="hints">
-      <div v-for="i in 3" :key="i" class="hint" :class="i <= q.hints.length ? 'hint--open' : 'hint--locked'">
+    <!-- Só aparecem as pistas que a pergunta tem: as perguntas do grupo podem ter menos de 3. -->
+    <h3 v-if="hintSlots > 0">Pistas</h3>
+    <div v-if="hintSlots > 0" class="hints">
+      <div v-for="i in hintSlots" :key="i" class="hint" :class="i <= q.hints.length ? 'hint--open' : 'hint--locked'">
         <span class="hint__label">Pista {{ i }}</span>
         <span v-if="i <= q.hints.length" class="hint__text">{{ q.hints[i - 1] }}</span>
         <span v-else class="hint__text">Desbloqueia aos {{ unlockAt(i - 1) }}</span>

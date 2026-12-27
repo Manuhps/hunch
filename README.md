@@ -91,9 +91,9 @@ Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e
 
 ## Capturas de ecrã
 
-| Introdução | Início | Sala de espera (QR code, rondas, temas e expulsar) |
+| Introdução | Início | Sala de espera (QR code, rondas, temas, dificuldade, perguntas do grupo e expulsar) |
 | --- | --- | --- |
-| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18, temas com a marca jogado e o botão Expulsar"> |
+| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala e entrar com código"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18, temas com a marca jogado, dificuldade, perguntas do grupo e o botão Expulsar"> |
 
 | Apresentador | Jogador (primeiro a carregar) | Folha de pontos |
 | --- | --- | --- |
@@ -109,10 +109,13 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [
 - **Pistas validadas por código:** as pistas são relativas à resposta (primeira letra, número de letras, intervalos) e são verificadas no arranque; se uma estiver errada, o servidor não arranca.
 - **Jogar por temas:** 346 perguntas em pt-PT em 13 temas, mais o modo «Geral». Cada tema tem pelo menos 25 perguntas e nenhuma se repete na mesma partida. Só o anfitrião muda o tema, e o servidor valida-o. Os temas já jogados na sala ficam marcados com «jogado» no lobby.
 - **Convite em 1 toque:** link direto `/?sala=XXXX` (o código fica guardado mesmo passando pela introdução) e QR code gerado localmente em SVG, sem pedidos externos.
+- **Filtro por dificuldade:** no lobby, o anfitrião pode escolher Todas, Fácil, Intermédia ou Difícil. Uma dificuldade só fica disponível quando há perguntas suficientes para o tema e as rondas escolhidos (o mínimo é o número de rondas, até 15). Se uma mudança de tema ou de rondas deixar a dificuldade sem perguntas suficientes, o servidor volta a «Todas».
+- **Perguntas do grupo:** no lobby, o anfitrião pode ligar este modo. Cada jogador escreve até 2 perguntas secretas, com até 3 pistas opcionais, e só vê as suas. Na partida, essas perguntas misturam-se com o banco oficial; se houver mais perguntas do grupo do que rondas, entra primeiro uma de cada jogador. Quem escreveu uma pergunta apresenta essa ronda. Se o autor já não estiver presente, a pergunta é substituída por uma do banco. As perguntas do grupo ficam só na memória da sala.
+- **PostgreSQL opcional:** o banco oficial pode ficar em PostgreSQL, com migrações SQL e um script de importação (`server/src/db/`). No arranque, se `DATABASE_URL` estiver definida, o servidor lê o banco da base; se a base falhar, estiver vazia ou `DATABASE_URL` não estiver definida, usa `server/data/perguntas.json`. `/api/health` indica a origem em `bankSource` (`postgres`, `json` ou `json-fallback`).
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **116 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
+- **157 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -124,16 +127,17 @@ Documentação detalhada:
 
 1. **Criar sala:** um jogador cria uma sala. A app gera um código curto (por exemplo `K7QM`) e um link para partilhar (`/?sala=K7QM`).
 2. **Entrar:** os outros abrem o link, leem o QR code do lobby (ou escrevem o código), põem o nome e entram. No lobby vê-se quem está ligado e cada um carrega em **Pronto**.
-3. **Começar:** quem criou a sala (o anfitrião) começa a partida quando houver pelo menos 2 jogadores prontos (o apresentador e pelo menos 1 jogador).
-4. **Partida:** uma partida tem **6, 12 ou 18 rondas** (sugestão automática: 2 a 5 jogadores, 6; 6 a 10, 12; 11 a 16, 18; o anfitrião pode escolher outra) e cada ronda tem **uma pergunta**. Cabem no máximo 16 jogadores por sala.
-5. **Sorteio justo:** no início de cada ronda a app sorteia o apresentador entre os jogadores ligados que apresentaram menos vezes nessa partida e, havendo empate, evita repetir o da ronda anterior. Com 6 jogadores e 6 rondas, todos apresentam exatamente 1 vez.
-6. **Ecrã do apresentador:** vê a pergunta, a resposta certa, as pistas quando ficam disponíveis, quem carregou primeiro, as tentativas de cada jogador e os botões **Iniciar resposta**, **Correta**, **Errada**, **Fechar pergunta** e **Trocar pergunta** (antes de alguém carregar, no máximo 1 vez por ronda; 1 troca por partida com 6 rondas, 2 com 12 e 3 com 18).
-7. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
-8. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
-9. **Tempo para responder:** quem carrega primeiro tem **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. O apresentador pode marcar **Correta** ou **Errada** logo, dentro desses 3 segundos. Se os 3 segundos acabarem sem marcação, **nada é dado como errado**: a resposta fica **à espera da avaliação do apresentador**, sem limite de tempo, e o botão continua fechado para os outros. O jogador que respondeu vê «Tempo de resposta acabou» e «à espera da avaliação do apresentador»; os outros jogadores veem «Rui carregou primeiro» e «a aguardar avaliação do apresentador» (durante e depois dos 3 segundos); o apresentador vê «Tempo de resposta acabou, avalia a resposta». Uma marcação para uma resposta que já terminou e foi substituída por outra é recusada. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára; quando ele volta não há novos 3 segundos: a resposta fica à espera da avaliação e ele só tem de avaliar.
-10. **Errada:** os botões voltam a abrir, mas quem errou espera que outro jogador tente primeiro (só nessa ronda; se mais ninguém puder tentar, pode voltar a carregar). Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
-11. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **10 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **5 segundos** (15 no total) aparece a **pista 2**, e mais **5 segundos** depois (20 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
-12. **Fim:** depois da última ronda aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
+3. **Lobby:** o anfitrião escolhe o tema, o número de rondas e a dificuldade, e pode ligar «Perguntas do grupo», em que cada jogador escreve até 2 perguntas secretas.
+4. **Começar:** quem criou a sala (o anfitrião) começa a partida quando houver pelo menos 2 jogadores prontos (o apresentador e pelo menos 1 jogador).
+5. **Partida:** uma partida tem **6, 12 ou 18 rondas** (sugestão automática: 2 a 5 jogadores, 6; 6 a 10, 12; 11 a 16, 18; o anfitrião pode escolher outra) e cada ronda tem **uma pergunta**. Cabem no máximo 16 jogadores por sala.
+6. **Sorteio justo:** no início de cada ronda a app sorteia o apresentador entre os jogadores ligados que apresentaram menos vezes nessa partida e, havendo empate, evita repetir o da ronda anterior. Com 6 jogadores e 6 rondas, todos apresentam exatamente 1 vez.
+7. **Ecrã do apresentador:** vê a pergunta, a resposta certa, as pistas quando ficam disponíveis, quem carregou primeiro, as tentativas de cada jogador e os botões **Iniciar resposta**, **Correta**, **Errada**, **Fechar pergunta** e **Trocar pergunta** (antes de alguém carregar, no máximo 1 vez por ronda; 1 troca por partida com 6 rondas, 2 com 12 e 3 com 18).
+8. **Ecrã dos jogadores:** um botão grande, que só fica ativo quando o apresentador carrega em **Iniciar resposta**. O primeiro a carregar vê o ecrã mudar de cor com a mensagem "És o primeiro! Responde!"; os outros ficam com o botão bloqueado e veem quem carregou. As respostas são ditas em voz alta.
+9. **Correta:** o jogador ganha 1 ponto, a classificação atualiza e passa-se à ronda seguinte (com novo sorteio).
+10. **Tempo para responder:** quem carrega primeiro tem **3 segundos** para responder. A contagem começa quando o servidor decide quem carregou primeiro e aparece em todos os ecrãs. O apresentador pode marcar **Correta** ou **Errada** logo, dentro desses 3 segundos. Se os 3 segundos acabarem sem marcação, **nada é dado como errado**: a resposta fica **à espera da avaliação do apresentador**, sem limite de tempo, e o botão continua fechado para os outros. O jogador que respondeu vê «Tempo de resposta acabou» e «à espera da avaliação do apresentador»; os outros jogadores veem «Rui carregou primeiro» e «a aguardar avaliação do apresentador» (durante e depois dos 3 segundos); o apresentador vê «Tempo de resposta acabou, avalia a resposta». Uma marcação para uma resposta que já terminou e foi substituída por outra é recusada. Se o apresentador se desligar enquanto alguém está a responder, a contagem pára; quando ele volta não há novos 3 segundos: a resposta fica à espera da avaliação e ele só tem de avaliar.
+11. **Errada:** os botões voltam a abrir, mas quem errou espera que outro jogador tente primeiro (só nessa ronda; se mais ninguém puder tentar, pode voltar a carregar). Cada jogador pode falhar no máximo **3 vezes seguidas** na mesma pergunta; à 3.ª resposta errada seguida fica bloqueado até ao fim dessa pergunta. A contagem de seguidas **reinicia quando outro jogador responde**. No ecrã do jogador aparece «Seguidas: 1 de 3» com a nota «reinicia quando outro responde»; quem está bloqueado vê «Bloqueado até ao fim da pergunta».
+12. **Tempo e pistas:** quando o apresentador carrega em **Iniciar resposta** pela primeira vez, começa a contagem. Se ninguém acertar em **10 segundos**, aparece a **pista 1** no ecrã do apresentador, para ele a ler. Passados mais **5 segundos** (15 no total) aparece a **pista 2**, e mais **5 segundos** depois (20 no total) aparece a **pista 3**, também só no ecrã do apresentador. As pistas são **relativas**: não contam um facto novo, só vão apertando o cerco. A pista 1 é vaga (continente, século, tipo de coisa), a pista 2 é mais apertada (país vizinho, década, intervalo) e a pista 3 está quase lá (primeira letra, número de letras e palavras, ou um intervalo curto e o último algarismo). Depois disso não há mais limite: o apresentador decide quando fechar com **Fechar pergunta** (sem pontos). A contagem aparece em todos os ecrãs e é controlada pelo servidor.
+13. **Fim:** depois da última ronda aparece o pódio e a classificação final. O anfitrião pode começar uma **Nova partida** (a classificação volta a zero).
 
 Outros pormenores:
 
@@ -237,7 +241,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os 116 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`) e do pop-up das regras (`rules-dialog.test.js`), cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 157 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`) e do pop-up das regras (`rules-dialog.test.js`), cobre também a dificuldade, as perguntas do grupo e a camada PostgreSQL (estes últimos só correm com `DATABASE_URL`). Cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -255,14 +259,16 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm run dev` | Servidor com `node --watch` na porta 3000 e Vite na porta 5173, em paralelo (`concurrently`) |
 | `npm run build` | Compila a app Vue para `client/dist` |
 | `npm start` | Arranca o servidor (`node src/index.js`), que serve o jogo e a app compilada |
-| `npm test` | Corre os 116 testes de `server/test` com `node:test` |
+| `npm test` | Corre os 157 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
+| `npm run db:migrate` | Aplica as migrações SQL pendentes no PostgreSQL indicado por `DATABASE_URL` |
+| `npm run db:seed` | Aplica as migrações pendentes e importa o banco oficial (`server/data/perguntas.json`) para o PostgreSQL; pode repetir-se sem duplicar |
 | `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados (`server/scripts/smoke.js`) |
 | `npm run preview -w client` | Pré-visualização do build do Vite (só o cliente, sem jogo) |
 | `npm audit --audit-level=high` | Procura vulnerabilidades conhecidas nas dependências (o CI falha se houver de nível alto) |
 
 ## Configuração
 
-Todos os valores têm um valor por omissão (em `server/src/config.js`) e podem ser mudados com variáveis de ambiente. O servidor não carrega um ficheiro `.env` sozinho: define as variáveis no terminal, no painel do Render, ou usa a opção do Node para ler um ficheiro (o `.env` nunca deve ir para o Git).
+Todos os valores têm um valor por omissão (em `server/src/config.js`) e podem ser mudados com variáveis de ambiente. Existe um modelo comentado em `.env.example`, que podes copiar para `.env`. O servidor não carrega um ficheiro `.env` sozinho: define as variáveis no terminal, no painel do Render, ou usa a opção do Node para ler um ficheiro (o `.env` nunca deve ir para o Git).
 
 Exemplo de `.env` pronto a copiar (valores por omissão; `ROUNDS` fica de fora para as rondas se adaptarem ao grupo):
 
@@ -289,6 +295,8 @@ SOCKET_EVENT_RATE_LIMIT_MAX=40
 SOCKET_EVENT_RATE_LIMIT_WINDOW_MS=10000
 MAX_HTTP_BUFFER_SIZE=16384
 ALLOWED_ORIGINS=
+# DATABASE_URL=postgresql://hunch@localhost:5432/hunch
+# DATABASE_SSL=false
 ```
 
 Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/src/index.js`. Para mudar só um valor: `PORT=8080 npm start`.
@@ -318,12 +326,15 @@ Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/s
 | `SOCKET_EVENT_RATE_LIMIT_WINDOW_MS` | 10000 | Janela do limite de eventos Socket.IO (ms) |
 | `MAX_HTTP_BUFFER_SIZE` | 16384 | Tamanho máximo de uma mensagem Socket.IO (bytes) |
 | `ALLOWED_ORIGINS` | (vazio) | Origens extra aceites, separadas por vírgulas (a própria origem e `localhost` já são aceites) |
+| `DATABASE_URL` | (vazio) | Ligação ao PostgreSQL. Vazia: o servidor usa `server/data/perguntas.json`. Nunca deve ir para o Git |
+| `DATABASE_SSL` | `false` | `true`, `1` ou `require` liga SSL com verificação do certificado (necessário em serviços como o Neon) |
 
 ## Estrutura do projeto
 
 ```
 hunch/
-├── package.json            scripts dev, build, start, test e smoke (npm workspaces)
+├── package.json            scripts dev, build, start, test, smoke, db:migrate e db:seed (npm workspaces)
+├── .env.example            modelo comentado das variáveis de ambiente
 ├── server/
 │   ├── data/perguntas.json banco de 346 perguntas em 13 temas, com 3 pistas cada
 │   ├── src/
@@ -332,6 +343,7 @@ hunch/
 │   │   ├── config.js       configuração por variáveis de ambiente
 │   │   ├── security.js     cabeçalhos, CSP, rate limiting, origem e validação de payloads
 │   │   ├── socket.js       eventos Socket.IO ligados às regras do jogo
+│   │   ├── db/             PostgreSQL: pool.js, migrate.js, seed.js, bankRepository.js e migrations/
 │   │   └── game/
 │   │       ├── Room.js         regras do jogo (sem rede, testável)
 │   │       ├── RoomManager.js  códigos de sala e limpeza de salas vazias
@@ -357,6 +369,9 @@ As regras do jogo estão todas em `server/src/game/Room.js`, separadas do Socket
 
 Feito:
 
+- PostgreSQL com migrações, importação do banco oficial e leitura no arranque com alternativa para o JSON (PRs #20 e #21).
+- Filtro por dificuldade no lobby: Todas, Fácil, Intermédia ou Difícil (PR #22).
+- Perguntas do grupo no lobby, com o autor como apresentador (PR #23, em revisão).
 - Jogar por temas (346 perguntas em 13 temas, pelo menos 25 por tema).
 - Convite por link direto e QR code local, «Trocar pergunta» (1, 2 ou 3 por partida), até 16 jogadores, rondas 6, 12 ou 18 e temas jogados marcados no lobby.
 - Integração contínua no GitHub Actions (testes, build e `npm audit` em cada push e PR).
@@ -365,8 +380,7 @@ Feito:
 
 Planeado:
 
-- Base de dados SQL (PostgreSQL) com migrações, para perguntas, temas e histórico de partidas.
-- Baralhos personalizados do anfitrião (criar, editar e apagar).
-- Dificuldades (fácil, médio e difícil) por pergunta.
+- Baralhos personalizados permanentes no PostgreSQL (criar, editar e apagar), para reutilizar noutros dias.
+- Histórico de partidas no PostgreSQL, se vier a ser útil.
 - Testes da interface com Playwright.
 - Protótipo de alta fidelidade no Figma (ver [docs/PROTOTIPO.md](docs/PROTOTIPO.md)).

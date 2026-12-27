@@ -45,7 +45,10 @@ App publicada: https://hunch-fpz3.onrender.com
 - Existe «Trocar pergunta», com limite por partida: 1 troca em 6 rondas, 2 em 12 e 3 em 18.
 - Só o anfitrião pode usar «Expulsar».
 - Os temas já jogados aparecem marcados como «jogado».
-- Em `main`, as regras são a página `/regras`. O pop-up das regras está só no PR #18, ainda por rever, e mantém `/regras` como página completa.
+- As regras abrem em pop-up por cima do ecrã atual. `/regras` continua a mostrar a página completa.
+- No lobby, o anfitrião pode filtrar por dificuldade: Todas, Fácil, Intermédia ou Difícil, se houver perguntas suficientes.
+- No lobby, o anfitrião pode ligar «Perguntas do grupo». Cada jogador escreve até 2 perguntas secretas, com pistas opcionais, e apresenta a ronda da sua pergunta. Ficam só na memória da sala.
+- PostgreSQL é opcional: `pg`, migrações e seed em `server/src/db/`, `postgres:16` no CI. Com `DATABASE_URL`, o banco oficial é lido da base no arranque; se falhar ou não houver `DATABASE_URL`, usa `server/data/perguntas.json`.
 - Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas.
 
 ## Comandos
@@ -53,3 +56,4 @@ App publicada: https://hunch-fpz3.onrender.com
 - `npm run dev`
 - `npm test`
 - `npm run build`
+- `npm run db:migrate` e `npm run db:seed` (precisam de `DATABASE_URL`)
