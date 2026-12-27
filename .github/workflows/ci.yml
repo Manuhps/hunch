@@ -22,6 +22,28 @@ jobs:
     name: Testes, build e segurança
     runs-on: ubuntu-latest
 
+    # PostgreSQL 16 temporário para testar migrações, importação e restrições da base de dados.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # Credenciais descartáveis, usadas só dentro deste job do CI.
+          POSTGRES_USER: hunch
+          POSTGRES_PASSWORD: hunch
+          POSTGRES_DB: hunch_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hunch -d hunch_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      # Ligação local ao serviço acima (sem SSL, porque corre na mesma máquina do job).
+      DATABASE_URL: postgresql://hunch:hunch@localhost:5432/hunch_test
+      DATABASE_SSL: "false"
+
     steps:
       - name: Obter código
         uses: actions/checkout@v4
@@ -34,6 +56,15 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+
+      - name: Aplicar migrações da base de dados
+        run: npm run db:migrate
+
+      - name: Importar o banco oficial de perguntas para a base de dados
+        run: npm run db:seed
+
+      - name: Repetir migrações e importação (confirma que são idempotentes)
+        run: npm run db:migrate && npm run db:seed
 
       - name: Correr testes automatizados
         run: npm test

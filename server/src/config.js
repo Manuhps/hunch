@@ -55,5 +55,11 @@ export function loadConfig(env = process.env) {
     socketEventRateLimitWindowMs: readNumber(env, 'SOCKET_EVENT_RATE_LIMIT_WINDOW_MS', 10_000),
     maxHttpBufferSize: readNumber(env, 'MAX_HTTP_BUFFER_SIZE', 16 * 1024),
     allowedOrigins: readOrigins(env, 'ALLOWED_ORIGINS'),
+
+    // Ligação opcional ao PostgreSQL (PR 1: o jogo continua a ler o JSON; a base só é usada pelos comandos db:*).
+    // Nunca registar este valor em logs, porque pode conter a palavra-passe da base de dados.
+    databaseUrl: typeof env.DATABASE_URL === 'string' ? env.DATABASE_URL.trim() : '',
+    // SSL da ligação: ativo com DATABASE_SSL igual a 'true', '1' ou 'require' (sem distinguir maiúsculas).
+    databaseSsl: ['true', '1', 'require'].includes(String(env.DATABASE_SSL ?? '').trim().toLowerCase()),
   };
 }

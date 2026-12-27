@@ -8,6 +8,9 @@ import { hintFalseClaims, hintLeaks, hintStyleProblems } from './hints.js';
 /** Campos obrigatórios de cada pergunta, incluindo as três pistas. */
 const REQUIRED_FIELDS = ['pergunta', 'resposta', 'tema', 'dificuldade', 'pista1', 'pista2', 'pista3'];
 
+/** Valores de dificuldade aceites no banco (os mesmos que a base de dados aceita em questions.difficulty). */
+export const ALLOWED_DIFFICULTIES = Object.freeze(['facil', 'intermedia', 'dificil']);
+
 /** Minúsculas e sem acentos, para "Vénus" e "venus" serem iguais. */
 export function normalize(text) {
   return String(text)
@@ -49,6 +52,10 @@ export function validateBank(bank) {
     ids.add(q.id);
     for (const field of REQUIRED_FIELDS) {
       if (typeof q[field] !== 'string' || q[field].trim() === '') problems.push(q.id + ': campo vazio "' + field + '"');
+    }
+    // A dificuldade tem de ser exatamente um dos valores permitidos (um campo vazio já é assinalado acima).
+    if (typeof q.dificuldade === 'string' && q.dificuldade.trim() !== '' && !ALLOWED_DIFFICULTIES.includes(q.dificuldade)) {
+      problems.push(q.id + ': dificuldade inválida "' + q.dificuldade + '"');
     }
     const hints = ['pista1', 'pista2', 'pista3'];
     for (let i = 0; i < hints.length; i++) {
