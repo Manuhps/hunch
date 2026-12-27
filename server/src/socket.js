@@ -208,6 +208,20 @@ export function registerSocketHandlers(io, manager, config = manager.config || {
       return { room };
     });
 
+    // O anfitrião escolhe a dificuldade das perguntas no lobby (todas, facil, intermedia ou dificil).
+    on('room:setDifficulty', ({ difficulty }) => {
+      const safeDifficulty = assertString(difficulty, {
+        maxLength: 20,
+        required: true,
+        code: 'INVALID_DIFFICULTY',
+        message: 'Dificuldade inválida.',
+      });
+      const { room, playerId } = current();
+      // A sala confirma se quem pede é o anfitrião, se está no lobby e se há perguntas suficientes.
+      room.setDifficulty(playerId, safeDifficulty);
+      return { room };
+    });
+
     // O anfitrião escolhe o número de rondas da partida no lobby (6, 12 ou 18).
     on('set_rounds', ({ rounds }) => {
       if (typeof rounds !== 'number' || !Number.isInteger(rounds)) {

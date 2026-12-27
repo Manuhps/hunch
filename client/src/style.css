@@ -443,6 +443,16 @@ body.rules-dialog-open { overflow: hidden; }
   transform: translateY(1px) scale(0.96);
 }
 
+/* Opção de dificuldade sem perguntas suficientes: visível mas desativada, sem cor nova. */
+.theme-chip--disabled,
+.theme-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.theme-chip:disabled:active {
+  transform: none;
+}
+
 /* Linha do jogador que carregou primeiro na classificação: eleva-se a partir da sua posição, sem caixas aninhadas. */
 .ranking li {
   transition:

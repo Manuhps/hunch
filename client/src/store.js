@@ -161,6 +161,8 @@ export const actions = {
   setReady: (ready) => request('player:ready', { ready }),
   // Só o anfitrião pode mudar o tema na sala de espera.
   setTheme: (theme) => request('room:setTheme', { theme }),
+  // Pede ao servidor para mudar a dificuldade (só o anfitrião, só no lobby).
+  setDifficulty: (difficulty) => request('room:setDifficulty', { difficulty }),
   // Só o anfitrião pode mudar o número de rondas na sala de espera (6, 12 ou 18).
   setRounds: (rounds) => request('set_rounds', { rounds }),
   // Só o apresentador pode trocar a pergunta atual (no máximo 1 vez por ronda).

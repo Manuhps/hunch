@@ -135,6 +135,31 @@ async function copyLink() {
       <span class="muted small">Escolhido pelo anfitrião</span>
     </div>
 
+    <!-- Dificuldade: o anfitrião escolhe no lobby; opções sem perguntas suficientes ficam desativadas. -->
+    <h3>Dificuldade</h3>
+    <div v-if="s.isHost" class="themes" role="radiogroup" aria-label="Dificuldade das perguntas">
+      <button
+        v-for="d in s.availableDifficulties || []"
+        :key="d.id"
+        type="button"
+        role="radio"
+        class="theme-chip"
+        :class="{ 'theme-chip--active': s.difficulty === d.id, 'theme-chip--disabled': !d.available }"
+        :aria-checked="s.difficulty === d.id"
+        :disabled="!d.available"
+        @click="actions.setDifficulty(d.id)"
+      >
+        <span>{{ d.label }}</span>
+        <small class="theme-chip__count">{{ d.count }}</small>
+        <!-- Aviso discreto quando a opção não chega para o tema e as rondas escolhidos. -->
+        <small v-if="!d.available" class="theme-chip__played">indisponível</small>
+      </button>
+    </div>
+    <div v-else class="theme-readonly">
+      <span class="theme-readonly__label">{{ s.difficultyLabel || 'Todas' }}</span>
+      <span class="muted small">Escolhida pelo anfitrião</span>
+    </div>
+
     <!-- Lista de jogadores -->
     <h3>Jogadores</h3>
     <ul class="list">
