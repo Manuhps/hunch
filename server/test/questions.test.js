@@ -65,3 +65,18 @@ test('validateBank reports duplicates, empty fields and hints that give the answ
     return true;
   });
 });
+
+test('validateBank rejects a difficulty outside facil, intermedia and dificil', () => {
+  // As três dificuldades válidas passam.
+  for (const dificuldade of ['facil', 'intermedia', 'dificil']) {
+    const bank = makeBank(2);
+    bank[0].dificuldade = dificuldade;
+    assert.equal(validateBank(bank), bank);
+  }
+  // Um valor desconhecido, com acento ou com maiúsculas é recusado.
+  for (const dificuldade of ['medio', 'fácil', 'Facil', 'muito dificil']) {
+    const bank = makeBank(2);
+    bank[1].dificuldade = dificuldade;
+    assert.throws(() => validateBank(bank), /dificuldade inválida/, 'dificuldade: ' + dificuldade);
+  }
+});
