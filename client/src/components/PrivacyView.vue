@@ -24,6 +24,8 @@ import { onLinkClick } from '../router.js';
     <h3>Onde ficam os dados</h3>
     <ul>
       <li>O estado das salas (jogadores, pontos e perguntas) fica só na memória do servidor e desaparece quando a sala é apagada ou o servidor reinicia.</li>
+      <li>As perguntas do grupo, escritas pelos jogadores na sala de espera, também ficam só na memória da sala e desaparecem quando a sala é apagada ou o servidor reinicia.</li>
+      <li>Quando o jogo usa uma base de dados, esta guarda apenas o banco oficial de perguntas e temas. Não guarda nomes, perguntas do grupo nem outros dados dos jogadores.</li>
       <li>As salas vazias são apagadas ao fim de 10 minutos.</li>
       <li>Para evitar abusos (rate limiting), o servidor mantém temporariamente o teu endereço IP apenas em memória durante alguns minutos, sem o guardar em disco.</li>
     </ul>

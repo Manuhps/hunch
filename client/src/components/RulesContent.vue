@@ -12,6 +12,9 @@
       <li>No lobby, cada jogador carrega em «Pronto» quando estiver preparado.</li>
       <li>Quem criou a sala é o anfitrião e começa a partida. São precisos pelo menos 2 jogadores prontos: o apresentador e pelo menos 1 jogador.</li>
       <li>Na sala de espera, o anfitrião pode jogar em «Geral» (todas as perguntas) ou escolher um tema específico, e mudar de tema entre partidas.</li>
+      <li>Na sala de espera, o anfitrião também pode escolher a dificuldade: Todas, Fácil, Intermédia ou Difícil. Uma dificuldade só pode ser escolhida quando há perguntas suficientes para o tema e o número de rondas.</li>
+      <li>O anfitrião pode ligar «Perguntas do grupo» na sala de espera. Cada jogador pode escrever até 2 perguntas secretas, com pistas opcionais. Os outros jogadores não veem essas perguntas antes de saírem no jogo.</li>
+      <li>Quem escreve uma pergunta do grupo apresenta essa ronda. As rondas que sobram são completadas com perguntas do banco do jogo.</li>
     </ul>
 
     <h3>Rondas e apresentador</h3>

@@ -1,6 +1,6 @@
 # Arquitetura do Hunch
 
-Este documento descreve o que existe hoje no ramo `main`. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
+Este documento descreve o estado do código nesta branch, que inclui o PR #23 (perguntas do grupo), ainda por integrar na `main`. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
 
 ## Visão geral
 
@@ -15,6 +15,8 @@ flowchart LR
   S --> M[RoomManager<br/>salas em memória]
   M --> R[Room<br/>máquina de estados e temporizadores]
   R --> Q[Banco de perguntas<br/>server/data/perguntas.json]
+  S -. arranque .-> D[(PostgreSQL opcional<br/>banco oficial)]
+  D -. se falhar .-> Q
   S -. HTTP .-> H[/api/health<br/>app Vue compilada]
 ```
 
@@ -23,6 +25,8 @@ flowchart LR
 - `server/src/game/Room.js`: todas as regras do jogo, sem dependência da rede.
 - `server/src/game/RoomManager.js`: cria e apaga salas (salas vazias são apagadas ao fim de 10 minutos).
 - `server/src/game/hints.js` e `questions.js`: validação das pistas e escolha de perguntas sem repetir.
+- `server/src/index.js`: no arranque escolhe o banco com `resolveInitialBank` (PostgreSQL ou JSON) e passa-o a `createApp`.
+- `server/src/db/`: camada PostgreSQL opcional, descrita abaixo.
 - `client/src/store.js`: ligação Socket.IO e estado partilhado; `client/src/router.js`: router próprio com links `<a href>` reais (sem vue-router).
 
 ## Eventos Socket.IO
@@ -35,6 +39,14 @@ Cliente para servidor (com confirmação `ack`):
 | `room:join` | Entra numa sala com código, nome e identificador do jogador |
 | `room:leave` | Sai da sala |
 | `player:ready` | Marca ou desmarca "Pronto" |
+| `room:setTheme` | Anfitrião escolhe o tema no lobby |
+| `set_rounds` | Anfitrião escolhe 6, 12 ou 18 rondas no lobby |
+| `room:setDifficulty` | Anfitrião escolhe Todas, Fácil, Intermédia ou Difícil no lobby, se houver perguntas suficientes |
+| `room:setCustomQuestionsEnabled` | Anfitrião liga ou desliga as perguntas do grupo no lobby |
+| `room:addCustomQuestion` | Jogador adiciona uma pergunta do grupo (máximo 2 por jogador) |
+| `room:removeCustomQuestion` | Jogador remove uma das suas próprias perguntas do grupo |
+| `swap_question` | Apresentador troca a pergunta atual, antes de alguém carregar |
+| `room:kick` | Anfitrião expulsa um jogador |
 | `match:start` | Anfitrião começa a partida |
 | `buzz:open` | Apresentador abre os botões |
 | `buzz:press` | Jogador carrega no botão |
@@ -43,7 +55,7 @@ Cliente para servidor (com confirmação `ack`):
 | `round:redraw` | Sorteia novo apresentador se o anterior se desligou |
 | `match:new` | Nova partida na mesma sala |
 
-Servidor para cliente: `state` (vista do jogador), `timer` (estado dos temporizadores) e `replaced` (a mesma identidade abriu noutro separador).
+Servidor para cliente: `state` (vista do jogador), `timer` (estado dos temporizadores), `replaced` (a mesma identidade abriu noutro separador) e `room:kicked` (o jogador foi expulso).
 
 ## Fluxo de uma ronda
 
@@ -51,7 +63,7 @@ Tempos lidos de `server/src/config.js` (todos configuráveis por variável de am
 
 | Valor | Por defeito |
 | --- | --- |
-| Rondas por partida (`ROUNDS`) | 5 |
+| Rondas por partida (`ROUNDS`) | Sem valor fixo: 6, 12 ou 18, sugeridas pelo número de jogadores e alteráveis pelo anfitrião |
 | Jogadores prontos para começar (`MIN_PLAYERS`) | 2 |
 | Sorteio do apresentador (`DRAW_MS`) | 3,5 s |
 | Pista 1 / 2 / 3 (`HINT1_MS`, `HINT2_MS`, `HINT3_MS`) | 10 s, depois +5 s, depois +5 s (10, 15 e 20 s) |
@@ -76,7 +88,7 @@ stateDiagram-v2
   BotoesAbertos --> FimRonda: Fechar pergunta (0 pontos)
   Correta --> FimRonda: +1 ponto
   FimRonda --> Sorteio: ronda seguinte
-  FimRonda --> FolhaDePontos: depois da 5.ª ronda
+  FimRonda --> FolhaDePontos: depois da última ronda (6, 12 ou 18)
 ```
 
 Regras importantes:
@@ -88,12 +100,32 @@ Regras importantes:
 
 ## Decisões técnicas e compromissos
 
-- **Estado em memória:** um jogo dura minutos e não precisa de histórico. Sem base de dados, o deploy é simples e gratuito. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão.
+- **Estado em memória:** as salas, os pontos e as perguntas do grupo vivem só na memória do servidor. Um jogo dura minutos e não precisa de histórico. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão. O PostgreSQL, quando configurado, guarda apenas o banco oficial de perguntas e temas, nunca o estado das salas.
 - **Servidor autoritativo no buzz:** os relógios dos telemóveis não são fiáveis nem confiáveis. O servidor aceita o primeiro `buzz:press` que chega e ignora os seguintes, por isso o resultado é igual para todos. Compromisso: a latência da rede de cada jogador conta.
 - **Vistas por jogador:** a resposta e as pistas nunca saem do servidor para quem não é apresentador.
 - **Páginas informativas sem socket:** `/regras`, `/privacidade` e `/termos` são páginas leves que não abrem ligação, para um separador extra não tirar o jogador da sala. Na app, as regras abrem em pop-up por cima do ecrã atual e a sessão mantém-se; `/regras` continua disponível como página completa.
 - **bfcache no iPhone:** o Safari pode restaurar a página com o socket fechado ao voltar atrás. O cliente ouve `pageshow` e `popstate` e volta a ligar-se quando é preciso. Ainda falta confirmar num iPhone real.
 - **Um só serviço:** em produção o Express serve a app Vue compilada; o deploy no Render é um único serviço web (`render.yaml`).
+
+## PostgreSQL (opcional)
+
+A camada está em `server/src/db/`:
+
+- `pool.js`: cria o `Pool` do driver `pg`. Com `DATABASE_SSL` ativo, verifica o certificado. As mensagens de erro escondem o `DATABASE_URL` e as credenciais.
+- `migrate.js`: aplica por ordem os ficheiros `.sql` de `migrations/`, cada um numa transação, e regista-os em `schema_migrations`. Correr outra vez não repete nada. Comando: `npm run db:migrate`.
+- `migrations/001_initial_schema.sql`: tabelas `themes`, `questions`, `question_hints`, `deck_owners`, `decks` e `deck_questions`. As tabelas de baralhos já existem, mas ainda não há funcionalidade que as use.
+- `seed.js`: importa `server/data/perguntas.json` (13 temas, 346 perguntas, 1038 pistas) com upsert, por isso pode repetir-se sem duplicar. Comando: `npm run db:seed`.
+- `bankRepository.js`: lê o banco oficial da base no mesmo formato do JSON e valida-o com as mesmas regras.
+
+No arranque, `resolveInitialBank` decide a origem:
+
+- sem `DATABASE_URL`: lê o JSON (`bankSource: json`);
+- com `DATABASE_URL` e base disponível: lê o PostgreSQL (`bankSource: postgres`);
+- se a ligação falhar, faltarem tabelas ou o banco estiver vazio ou inválido: usa o JSON (`bankSource: json-fallback`).
+
+O `Pool` é fechado logo depois da leitura. `/api/health` mostra `bankSource`. As queries usam parâmetros (`$1`, `$2`, ...).
+
+As perguntas do grupo não são gravadas na base: ficam apenas em memória na sala.
 
 ## Estratégia de testes
 
@@ -112,16 +144,22 @@ Regras importantes:
 | `motion.test.js` | Movimento reduzido, contagem de pontos e text decode |
 | `rules-dialog.test.js` | Ciclo do foco e clique simples no pop-up das regras |
 | `security.test.js` | Ficheiros ocultos, cabeçalhos, rate limiting, limite de salas, origem, payloads e ações forjadas |
+| `features-v2.test.js`, `features-v3.test.js` | Funcionalidades novas: rondas, trocas, temas jogados, expulsar e outras |
+| `difficulty.test.js` | Filtro por dificuldade: escolha, limites de perguntas, reposição para Todas e validação |
+| `customQuestions.test.js` | Perguntas do grupo: limites, privacidade, mistura, autor apresentador e substituição |
+| `db.test.js` | Migrações, importação e restrições do PostgreSQL (saltado sem `DATABASE_URL`) |
+| `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
 
-No total são 116 testes.
+No total são 157 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
-`npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`.
+`npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`. Nota: neste momento falha porque ainda espera 241 perguntas, mas o banco tem 346. Não faz parte do CI.
 
 ## Segurança
 
 Postura atual:
 
-- Não há contas, palavras-passe nem dados pessoais guardados; o nome do jogador vive só na memória da sala.
+- Não há contas, palavras-passe nem dados pessoais guardados; o nome do jogador e as perguntas do grupo vivem só na memória da sala.
+- Cada jogador só recebe as suas próprias perguntas do grupo; dos outros só vê o total.
 - O servidor só serve a app compilada e `/api/health`. Foi confirmado no site publicado que `/.git/config`, `/.env`, `package.json` e o código do servidor devolvem 404.
 - O nome do jogador é limpo e cortado a um tamanho máximo (`MAX_NAME_LENGTH` em `Room.js`).
 - As ações do apresentador e do anfitrião são validadas no servidor contra o papel do jogador na sala.
