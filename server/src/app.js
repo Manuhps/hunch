@@ -23,8 +23,12 @@ const defaultBankPath = fileURLToPath(new URL('../data/perguntas.json', import.m
 const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 /** Cria a aplicação sem a pôr a ouvir numa porta; o banco é validado aqui e, se estiver errado, o servidor nem arranca. */
-export function createApp({ config = loadConfig(), bankPath = defaultBankPath } = {}) {
-  const bank = loadBank(bankPath);
+export function createApp({ config = loadConfig(), bankPath = defaultBankPath, bank: providedBank, bankSource } = {}) {
+  // Se o arranque já carregou o banco (por exemplo do PostgreSQL), usa-o; senão lê o JSON como antes.
+  // Continua síncrona, para os testes existentes que chamam createApp() diretamente não mudarem.
+  const bank = providedBank ?? loadBank(bankPath);
+  // Origem do banco, mostrada em /api/health: 'postgres', 'json' ou 'json-fallback'.
+  const source = bankSource ?? 'json';
   const manager = new RoomManager({ bank, config });
 
   const app = express();
@@ -42,7 +46,7 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath } 
   app.use(httpRateLimitMiddleware(httpLimiter));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, rooms: manager.rooms.size, questions: bank.length });
+    res.json({ ok: true, rooms: manager.rooms.size, questions: bank.length, bankSource: source });
   });
 
   // Em produção o servidor também serve a app Vue já compilada, sem nunca expor ficheiros ocultos.
