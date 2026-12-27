@@ -14,6 +14,7 @@ import {
   listThemes,
   pickQuestions,
   randomItem,
+  shuffle,
   themeLabel,
 } from './questions.js';
 
@@ -35,6 +36,14 @@ export class GameError extends Error {
 }
 
 const MAX_NAME_LENGTH = 20;
+
+/** Limites das perguntas do grupo escritas no lobby. */
+export const CUSTOM_QUESTION_LIMITS = Object.freeze({
+  perPlayer: 2,
+  pergunta: 240,
+  resposta: 120,
+  pista: 200,
+});
 
 /** Valores permitidos para o número de rondas configurável no lobby. */
 export const ALLOWED_ROUNDS = Object.freeze([6, 12, 18]);
@@ -77,6 +86,11 @@ export class Room {
     this.phase = PHASES.LOBBY;
     this.theme = DEFAULT_THEME; // tema escolhido pelo anfitrião ('geral' por omissão)
     this.difficulty = DIFFICULTY_ALL; // dificuldade escolhida pelo anfitrião ('todas' por omissão)
+    // Perguntas do grupo: vivem só na memória da sala e desaparecem quando a sala é apagada.
+    this.customQuestionsEnabled = false;
+    this.customQuestions = []; // { id, authorId, pergunta, resposta, pista1, pista2, pista3, isCustom, tema, dificuldade }
+    this.customQuestionSeq = 0;
+    this.matchPlan = []; // plano das rondas desta partida: perguntas do grupo e do banco oficial, baralhadas
     this.round = 0;
     // Número de rondas da partida: começa no valor da config e ajusta automaticamente no lobby se autoRounds estiver ativo.
     this.totalRounds = this.config.autoRounds ? suggestedRounds(0) : this.config.rounds;
@@ -164,6 +178,8 @@ export class Room {
   leave(playerId) {
     if (this.phase === PHASES.LOBBY) {
       this.players.delete(playerId);
+      // Quem sai do lobby leva as suas perguntas do grupo.
+      this.customQuestions = this.customQuestions.filter((q) => q.authorId !== playerId);
       if (this.hostId === playerId) this.hostId = this.connectedPlayers()[0]?.id ?? null;
       this._syncAutoRounds();
     } else {
@@ -295,6 +311,149 @@ export class Room {
     this.difficulty = match.id;
   }
 
+  /**
+   * Liga ou desliga as perguntas do grupo. Só o anfitrião, apenas no lobby.
+   * As perguntas já escritas ficam guardadas se for desligado, mas só contam quando está ligado.
+   */
+  setCustomQuestionsEnabled(requesterId, enabled) {
+    this._requireHost(requesterId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes mudar as perguntas do grupo na sala de espera.');
+    }
+    if (typeof enabled !== 'boolean') {
+      throw new GameError('INVALID_INPUT', 'Valor inválido para as perguntas do grupo.');
+    }
+    this.customQuestionsEnabled = enabled;
+  }
+
+  /** Limpa e valida um texto das perguntas do grupo; os opcionais podem ficar vazios. */
+  _cleanCustomText(value, { max, required, label }) {
+    if (value === undefined || value === null) value = '';
+    if (typeof value !== 'string') {
+      throw new GameError('INVALID_CUSTOM_QUESTION', label + ' inválida.');
+    }
+    const clean = value.trim().replace(/\s+/g, ' ');
+    if (required && clean === '') {
+      throw new GameError('INVALID_CUSTOM_QUESTION', 'Escreve ' + label + '.');
+    }
+    if (clean.length > max) {
+      throw new GameError('INVALID_CUSTOM_QUESTION', label + ' demasiado longa (máximo ' + max + ' caracteres).');
+    }
+    return clean;
+  }
+
+  /** Adiciona uma pergunta do grupo escrita por um jogador. Máximo de 2 por jogador, só no lobby e com o modo ligado. */
+  addCustomQuestion(playerId, input = {}) {
+    this._requirePlayer(playerId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes adicionar perguntas do grupo na sala de espera.');
+    }
+    if (!this.customQuestionsEnabled) {
+      throw new GameError('CUSTOM_DISABLED', 'As perguntas do grupo não estão ativas.');
+    }
+    const mine = this.customQuestions.filter((q) => q.authorId === playerId);
+    if (mine.length >= CUSTOM_QUESTION_LIMITS.perPlayer) {
+      throw new GameError('CUSTOM_LIMIT', 'Já escreveste o máximo de ' + CUSTOM_QUESTION_LIMITS.perPlayer + ' perguntas.');
+    }
+    const pergunta = this._cleanCustomText(input.pergunta, { max: CUSTOM_QUESTION_LIMITS.pergunta, required: true, label: 'a pergunta' });
+    const resposta = this._cleanCustomText(input.resposta, { max: CUSTOM_QUESTION_LIMITS.resposta, required: true, label: 'a resposta' });
+    // Pistas opcionais: ficam pela ordem em que foram escritas, sem deixar buracos.
+    const hints = ['pista1', 'pista2', 'pista3']
+      .map((field, i) => this._cleanCustomText(input[field], { max: CUSTOM_QUESTION_LIMITS.pista, required: false, label: 'a pista ' + (i + 1) }))
+      .filter((text) => text !== '');
+    this.customQuestionSeq += 1;
+    const question = {
+      id: 'grupo-' + this.customQuestionSeq,
+      authorId: playerId,
+      pergunta,
+      resposta,
+      pista1: hints[0] ?? '',
+      pista2: hints[1] ?? '',
+      pista3: hints[2] ?? '',
+      isCustom: true,
+      tema: 'grupo',
+      dificuldade: null,
+    };
+    this.customQuestions.push(question);
+    return question;
+  }
+
+  /** Remove uma pergunta do grupo. Cada jogador só pode remover as suas próprias perguntas, e só no lobby. */
+  removeCustomQuestion(playerId, questionId) {
+    this._requirePlayer(playerId);
+    if (this.phase !== PHASES.LOBBY) {
+      throw new GameError('WRONG_PHASE', 'Só podes remover perguntas do grupo na sala de espera.');
+    }
+    const index = this.customQuestions.findIndex((q) => q.id === questionId && q.authorId === playerId);
+    if (index === -1) {
+      throw new GameError('CUSTOM_NOT_FOUND', 'Essa pergunta não existe ou não é tua.');
+    }
+    this.customQuestions.splice(index, 1);
+  }
+
+  /** Verdadeiro se o autor ainda está na sala e ligado. */
+  _authorPresent(authorId) {
+    return Boolean(this.players.get(authorId)?.connected);
+  }
+
+  /** Perguntas do grupo que podem ser jogadas: modo ligado e autor presente na sala. */
+  _playableCustomQuestions() {
+    if (!this.customQuestionsEnabled) return [];
+    return this.customQuestions.filter((q) => this.players.has(q.authorId) && this._authorPresent(q.authorId));
+  }
+
+  /**
+   * Monta o plano das rondas da partida. Sem perguntas do grupo, fica vazio e o jogo escolhe como antes.
+   * Com perguntas do grupo: se houver mais do que rondas, escolhe primeiro uma de cada autor (baralhado)
+   * e só depois as segundas; se houver menos, completa com o banco oficial (tema e dificuldade escolhidos).
+   * No fim baralha a ordem, para as perguntas do grupo não ficarem todas seguidas.
+   */
+  _buildMatchPlan() {
+    this.matchPlan = [];
+    const custom = this._playableCustomQuestions();
+    if (custom.length === 0) return;
+
+    let chosen;
+    if (custom.length > this.totalRounds) {
+      const byAuthor = new Map();
+      for (const q of custom) {
+        if (!byAuthor.has(q.authorId)) byAuthor.set(q.authorId, []);
+        byAuthor.get(q.authorId).push(q);
+      }
+      const groups = shuffle([...byAuthor.values()].map((list) => shuffle(list, this.rng)), this.rng);
+      const firsts = groups.map((list) => list[0]);
+      const seconds = shuffle(groups.flatMap((list) => list.slice(1)), this.rng);
+      chosen = [...firsts, ...seconds].slice(0, this.totalRounds);
+    } else {
+      chosen = [...custom];
+    }
+
+    const plan = chosen.map((question) => ({ question, custom: true }));
+    // Completa com perguntas oficiais distintas, sem repetir as já usadas na sala enquanto possível.
+    const missing = this.totalRounds - plan.length;
+    if (missing > 0) {
+      const pool = filterBank(this.bank, this.theme, this.difficulty);
+      const officials = pickQuestions(pool, { count: missing, usedIds: this.usedQuestionIds, rng: this.rng });
+      for (const question of officials) {
+        this.usedQuestionIds.add(question.id);
+        this.matchQuestionIds.add(question.id);
+        plan.push({ question, custom: false });
+      }
+    }
+    this.matchPlan = shuffle(plan, this.rng);
+  }
+
+  /** Próxima pergunta do plano; null quando o plano não existe ou já foi todo usado. */
+  _nextPlannedQuestion() {
+    while (this.matchPlan.length > 0) {
+      const item = this.matchPlan.shift();
+      // Pergunta do grupo cujo autor já não está presente: descarta e passa à seguinte do plano.
+      if (item.custom && !this._authorPresent(item.question.authorId)) continue;
+      return item.question;
+    }
+    return null;
+  }
+
   // ---------- match flow ----------
 
   /** Começa a partida: só o anfitrião, e só com jogadores prontos suficientes. Reinicia pontos e histórico. */
@@ -314,6 +473,8 @@ export class Room {
     this.lastResult = null;
     // Proteção final: nunca começar uma partida com menos perguntas do que o mínimo exigido.
     this._resetDifficultyIfUnavailable();
+    // Prepara a mistura de perguntas do grupo com o banco oficial (vazio se o modo estiver desligado).
+    this._buildMatchPlan();
     this._nextRound();
   }
 
@@ -332,7 +493,12 @@ export class Room {
    * Uma pergunta do tema escolhido ainda não usada nesta partida, evitando também, enquanto possível,
    * as de partidas anteriores na mesma sala.
    */
-  _takeQuestion() {
+  _takeQuestion({ officialOnly = false } = {}) {
+    // Pergunta do grupo planeada para esta ronda, se houver e se não for preciso uma oficial (troca ou novo sorteio).
+    if (!officialOnly) {
+      const planned = this._nextPlannedQuestion();
+      if (planned) return planned;
+    }
     // Perguntas do tema e da dificuldade escolhidos (usado nas rondas, nas trocas e no novo sorteio).
     const pool = filterBank(this.bank, this.theme, this.difficulty);
     const [question] = pickQuestions(pool, {
@@ -363,7 +529,13 @@ export class Room {
       this.phase = PHASES.LOBBY;
       return;
     }
-    this.presenterId = this._pickPresenter(candidates);
+    // Pergunta do grupo: o autor apresenta sempre essa ronda e não pode carregar no botão.
+    if (question.isCustom && this._authorPresent(question.authorId)) {
+      this.presenterId = question.authorId;
+      this.lastPresenterId = question.authorId;
+    } else {
+      this.presenterId = this._pickPresenter(candidates);
+    }
     this.drawCount += 1;
     this.phase = PHASES.DRAW;
     this.question = {
@@ -383,9 +555,28 @@ export class Room {
     };
     this._stopAnswerTimer();
     this._schedule(this.config.drawMs, () => {
+      // O autor da pergunta do grupo saiu durante o sorteio: descarta-a e usa uma pergunta oficial.
+      if (this.question?.data?.isCustom && !this._authorPresent(this.question.data.authorId)) {
+        this._startRound(this._takeQuestion({ officialOnly: true }));
+        this.onChange();
+        return;
+      }
       this.phase = PHASES.QUESTION;
       this.onChange();
     });
+  }
+
+  /**
+   * Se a ronda atual é uma pergunta do grupo cujo autor já não está presente (saiu ou foi expulso),
+   * substitui-a por uma pergunta oficial com apresentador escolhido pela rotação justa.
+   */
+  _replaceCustomIfAuthorGone() {
+    if (this.phase !== PHASES.DRAW && this.phase !== PHASES.QUESTION) return false;
+    const data = this.question?.data;
+    if (!data?.isCustom || this._authorPresent(data.authorId)) return false;
+    this._clearTimers();
+    this._startRound(this._takeQuestion({ officialOnly: true }));
+    return true;
   }
 
   /**
@@ -578,7 +769,8 @@ export class Room {
       throw new GameError('CANNOT_SWAP_NOW', 'Não podes trocar a pergunta enquanto há uma resposta em curso.');
     }
     this._clearTimers();
-    const nextQuestion = this._takeQuestion();
+    // A substituta vem sempre do banco oficial: assim ninguém joga contra uma pergunta do grupo escrita por si.
+    const nextQuestion = this._takeQuestion({ officialOnly: true });
     this.swapsUsed += 1; // gasta uma troca do orçamento da partida
     this.question = {
       data: nextQuestion,
@@ -658,8 +850,11 @@ export class Room {
       this._resetToLobby();
     } else if ((this.phase === PHASES.DRAW || this.phase === PHASES.QUESTION) && targetId === this.presenterId) {
       // O apresentador já viu a resposta: novo sorteio com uma pergunta nova, na mesma ronda.
+      // Se era uma pergunta do grupo, a substituta é oficial.
       this._clearTimers();
-      this._startRound(this._takeQuestion());
+      this._startRound(this._takeQuestion({ officialOnly: Boolean(this.question?.data?.isCustom) }));
+    } else if (this._replaceCustomIfAuthorGone()) {
+      // O autor de uma pergunta do grupo ainda por jogar nesta ronda foi expulso: passa a uma pergunta oficial.
     } else if (this.phase === PHASES.QUESTION && this.question) {
       const q = this.question;
       q.blocked.delete(targetId);
@@ -713,7 +908,8 @@ export class Room {
     this._requirePlayer(requesterId);
     if (!this.presenterAway()) throw new GameError('PRESENTER_HERE', 'O apresentador continua ligado.');
     this._clearTimers();
-    this._startRound(this._takeQuestion());
+    // Se a ronda era uma pergunta do grupo, a substituta é oficial, para o autor não jogar contra a sua pergunta.
+    this._startRound(this._takeQuestion({ officialOnly: Boolean(this.question?.data?.isCustom) }));
   }
 
   /** Fim da partida: passa à folha de pontos. */
@@ -819,7 +1015,13 @@ export class Room {
           id: q.data.id,
           pergunta: q.data.pergunta,
           resposta: q.data.resposta,
-          hints: [q.data.pista1, q.data.pista2, q.data.pista3].slice(0, q.hintsUnlocked),
+          // Só as pistas desbloqueadas que têm texto: perguntas do grupo podem ter menos de 3 pistas.
+          hints: [q.data.pista1, q.data.pista2, q.data.pista3]
+            .slice(0, q.hintsUnlocked)
+            .filter((hint) => typeof hint === 'string' && hint.trim() !== ''),
+          hintCount: [q.data.pista1, q.data.pista2, q.data.pista3].filter((hint) => typeof hint === 'string' && hint.trim() !== '')
+            .length,
+          isCustom: Boolean(q.data.isCustom),
           swapsLeft: this.swapsLeft(),
           canSwap: this.phase === PHASES.QUESTION && this.swapsLeft() > 0 && !q.swapped && !q.buzzedBy && !q.awaitingJudgement && !q.wrongBy,
         });
@@ -850,6 +1052,13 @@ export class Room {
       difficulty: this.difficulty,
       difficultyLabel: difficultyChoiceLabel(this.difficulty),
       availableDifficulties: this.availableDifficulties(),
+      // Perguntas do grupo: só o total e as perguntas do próprio jogador. Nunca as dos outros.
+      customQuestionsEnabled: this.customQuestionsEnabled,
+      customQuestionsCount: this._playableCustomQuestions().length,
+      myCustomQuestions: this.customQuestions
+        .filter((q) => q.authorId === playerId)
+        .map(({ id, pergunta, resposta, pista1, pista2, pista3 }) => ({ id, pergunta, resposta, pista1, pista2, pista3 })),
+      customQuestionLimits: CUSTOM_QUESTION_LIMITS,
 
       round: this.round,
       totalRounds: this.totalRounds,

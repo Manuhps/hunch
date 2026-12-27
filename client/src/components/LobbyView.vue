@@ -14,6 +14,25 @@ const link = computed(() => shareLink(s.value.code));
 const copied = ref(false);
 const showQr = ref(false);
 
+// Formulário das perguntas do grupo: só os textos do próprio jogador ficam aqui até serem enviados.
+const draft = ref({ pergunta: '', resposta: '', pista1: '', pista2: '', pista3: '' });
+const showHints = ref(false);
+const sending = ref(false);
+const myQuestions = computed(() => s.value?.myCustomQuestions || []);
+const maxPerPlayer = computed(() => s.value?.customQuestionLimits?.perPlayer ?? 2);
+
+/** Envia a pergunta escrita e limpa o formulário se o servidor a aceitar. */
+async function addQuestion() {
+  if (sending.value) return;
+  sending.value = true;
+  const res = await actions.addCustomQuestion({ ...draft.value });
+  sending.value = false;
+  if (res.ok) {
+    draft.value = { pergunta: '', resposta: '', pista1: '', pista2: '', pista3: '' };
+    showHints.value = false;
+  }
+}
+
 /** Copia texto mesmo em HTTP simples, onde navigator.clipboard não está disponível. */
 function copyText(text) {
   const area = document.createElement('textarea');
@@ -159,6 +178,75 @@ async function copyLink() {
       <span class="theme-readonly__label">{{ s.difficultyLabel || 'Todas' }}</span>
       <span class="muted small">Escolhida pelo anfitrião</span>
     </div>
+
+    <!-- Perguntas do grupo: o anfitrião liga ou desliga; cada jogador escreve até 2 perguntas secretas. -->
+    <h3>Perguntas do grupo</h3>
+    <div v-if="s.isHost" class="themes" role="radiogroup" aria-label="Perguntas do grupo">
+      <button
+        type="button"
+        role="radio"
+        class="theme-chip"
+        :class="{ 'theme-chip--active': !s.customQuestionsEnabled }"
+        :aria-checked="!s.customQuestionsEnabled"
+        @click="actions.setCustomQuestionsEnabled(false)"
+      >
+        Desligadas
+      </button>
+      <button
+        type="button"
+        role="radio"
+        class="theme-chip"
+        :class="{ 'theme-chip--active': s.customQuestionsEnabled }"
+        :aria-checked="s.customQuestionsEnabled"
+        @click="actions.setCustomQuestionsEnabled(true)"
+      >
+        Ligadas
+      </button>
+    </div>
+    <div v-else class="theme-readonly">
+      <span class="theme-readonly__label">{{ s.customQuestionsEnabled ? 'Ligadas' : 'Desligadas' }}</span>
+      <span class="muted small">Definido pelo anfitrião</span>
+    </div>
+
+    <template v-if="s.customQuestionsEnabled">
+      <p class="muted small">
+        {{ s.customQuestionsCount }} {{ s.customQuestionsCount === 1 ? 'pergunta do grupo pronta' : 'perguntas do grupo prontas' }}.
+        Máximo {{ maxPerPlayer }} por jogador. Quem escreve apresenta essa ronda. O resto completa-se com o banco do jogo.
+      </p>
+
+      <!-- Só as perguntas do próprio jogador: as dos outros nunca chegam a este ecrã. -->
+      <ul v-if="myQuestions.length" class="list list--compact">
+        <li v-for="q in myQuestions" :key="q.id" class="list__item">
+          <span class="who">
+            <span class="who__name">{{ q.pergunta }}</span>
+            <small class="muted">Resposta: {{ q.resposta }}</small>
+          </span>
+          <button type="button" class="btn btn--small" @click="actions.removeCustomQuestion(q.id)">Remover</button>
+        </li>
+      </ul>
+
+      <form v-if="myQuestions.length < maxPerPlayer" class="group-form" @submit.prevent="addQuestion">
+        <label class="field">
+          Pergunta
+          <input v-model="draft.pergunta" maxlength="240" autocomplete="off" placeholder="Ex.: Quem é a pessoa mais alta do grupo?" />
+        </label>
+        <label class="field">
+          Resposta
+          <input v-model="draft.resposta" maxlength="120" autocomplete="off" placeholder="Ex.: Rui" />
+        </label>
+        <button type="button" class="btn btn--ghost btn--small group-form__toggle" :aria-expanded="showHints" @click="showHints = !showHints">
+          {{ showHints ? 'Esconder pistas' : 'Adicionar pistas (opcional)' }}
+        </button>
+        <template v-if="showHints">
+          <label v-for="n in 3" :key="n" class="field">
+            Pista {{ n }}
+            <input v-model="draft['pista' + n]" maxlength="200" autocomplete="off" />
+          </label>
+        </template>
+        <button type="submit" class="btn" :disabled="sending || !draft.pergunta.trim() || !draft.resposta.trim()">Adicionar pergunta</button>
+      </form>
+      <p v-else class="muted small">Já escreveste {{ maxPerPlayer }} perguntas. Remove uma se quiseres trocar.</p>
+    </template>
 
     <!-- Lista de jogadores -->
     <h3>Jogadores</h3>

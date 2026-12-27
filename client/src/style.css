@@ -613,3 +613,13 @@ body.rules-dialog-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .kick { transition: none; }
 }
+
+/* Formulário das perguntas do grupo no lobby: campos simples, sem caixas dentro de caixas. */
+.group-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.group-form__toggle {
+  align-self: flex-start;
+}

@@ -163,6 +163,10 @@ export const actions = {
   setTheme: (theme) => request('room:setTheme', { theme }),
   // Pede ao servidor para mudar a dificuldade (só o anfitrião, só no lobby).
   setDifficulty: (difficulty) => request('room:setDifficulty', { difficulty }),
+  // Perguntas do grupo: ligar/desligar (anfitrião), adicionar e remover as próprias perguntas.
+  setCustomQuestionsEnabled: (enabled) => request('room:setCustomQuestionsEnabled', { enabled }),
+  addCustomQuestion: (question) => request('room:addCustomQuestion', question),
+  removeCustomQuestion: (questionId) => request('room:removeCustomQuestion', { questionId }),
   // Só o anfitrião pode mudar o número de rondas na sala de espera (6, 12 ou 18).
   setRounds: (rounds) => request('set_rounds', { rounds }),
   // Só o apresentador pode trocar a pergunta atual (no máximo 1 vez por ronda).
