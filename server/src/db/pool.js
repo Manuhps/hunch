@@ -59,7 +59,7 @@ export function createPool({ databaseUrl, databaseSsl = false } = {}) {
   const pool = new pg.Pool({
     connectionString,
     ssl: databaseSsl ? { rejectUnauthorized: true } : undefined,
-    // Poucas ligações chegam: a base só é usada no arranque e pelos comandos de migração e importação.
+    // Poucas ligações chegam: o arranque lê o banco oficial e, com o pool persistente, as rotas de baralhos.
     max: 5,
     connectionTimeoutMillis: 10_000,
   });
