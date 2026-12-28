@@ -8,14 +8,29 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { io } from 'socket.io-client';
+import { loadBank } from '../src/game/questions.js';
 
 const PORT = 4000 + Math.floor(Math.random() * 1000);
 const URL_BASE = 'http://localhost:' + PORT;
 const TIMERS = { HINT1_MS: 1200, HINT2_MS: 800, HINT3_MS: 800, DRAW_MS: 300, ROUND_END_MS: 300, ANSWER_MS: 1500 };
 
+// O número esperado vem do banco real, para o smoke acompanhar o JSON sem um total fixo.
+const bankPath = fileURLToPath(new URL('../data/perguntas.json', import.meta.url));
+const expectedQuestions = loadBank(bankPath).length;
+// Com 4 jogadores, as rondas sugeridas são 6 (o Hunch usa 6, 12 ou 18).
+const expectedRounds = 6;
+// Respostas certas: rondas 1, 2, 3, 5 e 6. A ronda 4 é fechada sem pontos.
+const expectedCorrectAnswers = expectedRounds - 1;
+
 const serverEntry = fileURLToPath(new URL('../src/index.js', import.meta.url));
 const server = spawn(process.execPath, [serverEntry], {
-  env: { ...process.env, PORT: String(PORT), ...Object.fromEntries(Object.entries(TIMERS).map(([k, v]) => [k, String(v)])) },
+  env: {
+    ...process.env,
+    PORT: String(PORT),
+    // Isola o smoke do ambiente: sem DATABASE_URL o servidor lê o JSON, mesmo no CI com PostgreSQL.
+    DATABASE_URL: '',
+    ...Object.fromEntries(Object.entries(TIMERS).map(([k, v]) => [k, String(v)])),
+  },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 
@@ -74,8 +89,9 @@ async function waitForServer() {
 
 async function main() {
   const health = await waitForServer();
-  assert.equal(health.questions, 241);
-  step('servidor arrancou com 241 perguntas');
+  assert.equal(health.questions, expectedQuestions);
+  assert.equal(health.bankSource, 'json');
+  step('servidor arrancou com ' + expectedQuestions + ' perguntas (JSON, sem DATABASE_URL)');
 
   const page = await fetch(URL_BASE + '/');
   if (page.ok && (page.headers.get('content-type') || '').includes('text/html')) step('o servidor serve a app Vue compilada em /');
@@ -97,6 +113,7 @@ async function main() {
   const dup = await new Phone('Intruso').send('room:join', { code, name: 'ana', playerId: 'smoke-intruso-123456' });
   assert.equal(dup.ok, false);
   await ana.waitFor((s) => s.players.length === 4, '4 players');
+  assert.equal(ana.state.totalRounds, expectedRounds, '4 jogadores sugerem 6 rondas');
   step('sala ' + code + ' criada, 3 jogadores entraram pelo código; nome repetido rejeitado');
 
   // Not enough ready players yet.
@@ -108,7 +125,9 @@ async function main() {
   assert.equal(notHost.ok, false);
   await ana.waitFor((s) => s.canStart, 'canStart');
   await ana.must('match:start');
-  step('só o anfitrião pode começar, e só com 2+ prontos');
+  await ana.waitFor((s) => s.totalRounds === expectedRounds && (s.phase === 'draw' || s.phase === 'question'), 'partida com 6 rondas');
+  assert.equal(ana.state.totalRounds, expectedRounds);
+  step('só o anfitrião pode começar, e só com 2+ prontos; a partida tem ' + expectedRounds + ' rondas');
 
   const questionIds = new Set();
   let blockedChecked = false;
@@ -117,9 +136,12 @@ async function main() {
   let rejoinChecked = false;
   let awaitJudgementChecked = false;
 
-  for (let round = 1; round <= 5; round++) {
+  for (let round = 1; round <= expectedRounds; round++) {
     await ana.waitFor((s) => s.phase === 'draw' && s.round === round || s.phase === 'question' && s.round === round, 'round ' + round);
+    assert.equal(ana.state.round, round);
+    assert.equal(ana.state.totalRounds, expectedRounds);
     await ana.waitFor((s) => s.phase === 'question', 'question phase');
+    assert.equal(ana.state.round, round);
     let presenter = byId(ana.state.presenterId);
     await presenter.waitFor((s) => s.isPresenter && s.question?.pergunta, 'presenter view');
 
@@ -168,8 +190,15 @@ async function main() {
       for (const p of players) if (p !== first) await p.waitFor((s) => s.question.buzzedByName === first.name, 'sees who buzzed');
       step('ronda 1: 3 jogadores carregam ao mesmo tempo, só um ganha (' + first.name + ')');
 
-      // Three consecutive wrong answers block that player.
+      // Três respostas erradas seguidas bloqueiam o jogador. Com as regras atuais, quem errou
+      // espera que outro tente primeiro; só consegue as 3 seguidas se mais ninguém puder carregar.
       await presenter.must('answer:judge', { correct: false });
+      await presenter.waitFor((s) => s.question.buzzOpen, 'reopened');
+      assert.equal((await first.send('buzz:press')).won, false);
+      await first.waitFor((s) => s.question.youWaitingTurn === true, 'waiting turn');
+      const waitingOthers = players.filter((p) => p !== first);
+      for (const p of waitingOthers) p.socket.disconnect();
+      await presenter.waitFor((s) => s.players.length === 2, 'só restam o apresentador e quem errou');
       for (let i = 0; i < 2; i++) {
         await presenter.waitFor((s) => s.question.buzzOpen, 'reopened');
         assert.equal((await first.send('buzz:press')).won, true);
@@ -182,6 +211,14 @@ async function main() {
       assert.equal(row.total, 3);
       blockedChecked = true;
       step('"Errada" reabre os botões; à 3.ª resposta errada seguida ' + first.name + ' fica com o botão bloqueado');
+
+      // Os outros voltam com o mesmo id, para as pistas e o resto da ronda terem os 4 jogadores.
+      for (const p of waitingOthers) {
+        await p.connect();
+        await p.must('room:join', { code, name: p.name, playerId: p.playerId });
+        await p.waitFor((s) => s.phase === 'question' && s.round === 1, 'voltou à ronda 1');
+      }
+      await presenter.waitFor((s) => s.players.length === 4, 'os 4 jogadores outra vez ligados');
 
       // As pistas aparecem só no telemóvel do apresentador (tempos encurtados).
       await presenter.waitFor((s) => s.question.hints?.length >= 1, 'hint 1', 3000);
@@ -236,11 +273,13 @@ async function main() {
   }
 
   await ana.waitFor((s) => s.phase === 'finished', 'podium');
+  assert.equal(ana.state.round, expectedRounds);
+  assert.equal(ana.state.totalRounds, expectedRounds);
   const ranking = ana.state.ranking;
   const total = ranking.reduce((sum, p) => sum + p.score, 0);
-  assert.equal(total, 4, '4 correct answers (round 4 was closed)');
-  assert.equal(questionIds.size, 5, '5 different questions');
-  step('pódio: ' + ranking.map((p) => p.name + ' ' + p.score).join(', ') + ' (5 perguntas diferentes)');
+  assert.equal(total, expectedCorrectAnswers, expectedCorrectAnswers + ' correct answers (round 4 was closed)');
+  assert.equal(questionIds.size, expectedRounds, expectedRounds + ' different questions');
+  step('pódio: ' + ranking.map((p) => p.name + ' ' + p.score).join(', ') + ' (' + expectedRounds + ' perguntas diferentes)');
 
   // O anfitrião pode ter mudado se o anfitrião original se desligou durante a partida.
   await byId(ana.state.hostId).must('match:new');

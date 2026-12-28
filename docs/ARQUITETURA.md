@@ -153,7 +153,7 @@ As perguntas do grupo não são gravadas na base: ficam apenas em memória na sa
 
 No total são 159 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
-`npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`. Nota: neste momento falha porque ainda espera 241 perguntas, mas o banco tem 346. Não faz parte do CI.
+`npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa de 6 rondas com `socket.io-client`. O número de perguntas é lido do banco real (`loadBank()`), e o servidor do smoke corre com `DATABASE_URL` vazia para usar o JSON mesmo quando o ambiente tem PostgreSQL. Este teste falhava porque ainda esperava 241 perguntas (o banco tem 346) e uma partida de 5 rondas; passou a fazer parte do CI.
 
 ## Segurança
 
