@@ -29,6 +29,7 @@ App publicada: https://hunch-fpz3.onrender.com
 
 ## Testes e verificação
 - Não apagues nem desatives testes que falhem para a verificação passar.
+- As variáveis lidas por `server/src/config.js` têm de estar no `.env.example` e no README. `DATABASE_URL` fica comentada no `.env.example`.
 - Corre `npm test`, `npm run build` e `npm audit --audit-level=high`.
 - No fim, corre a app real e testa os botões, os fluxos e os casos limite, incluindo ecrã de telemóvel.
 - Diz o que passou, o que falhou e o que não foi testado.

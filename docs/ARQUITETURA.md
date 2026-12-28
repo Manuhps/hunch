@@ -1,6 +1,6 @@
 # Arquitetura do Hunch
 
-Este documento descreve o estado do código nesta branch, que inclui o PR #23 (perguntas do grupo), ainda por integrar na `main`. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
+Este documento descreve o estado do código na `main`, incluindo o PostgreSQL opcional, o filtro por dificuldade e as perguntas do grupo. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
 
 ## Visão geral
 
@@ -140,7 +140,8 @@ As perguntas do grupo não são gravadas na base: ficam apenas em memória na sa
 | `bank.test.js` | Integridade do banco de perguntas |
 | `podium.test.js` | Regras do pódio na folha de pontos |
 | `rejoin-errada.test.js` | Voltar à sala depois de recarregar e aviso "Errada" de 2 s |
-| `themes.test.js` | Temas: só o anfitrião muda, validação, filtro por tema e mínimo de 15 por tema |
+| `themes.test.js` | Temas: só o anfitrião muda, validação, filtro por tema e mínimo de 25 por tema |
+| `env-docs.test.js` | Cada variável lida por `loadConfig` está no `.env.example` e no README; `DATABASE_URL` fica comentada |
 | `motion.test.js` | Movimento reduzido, contagem de pontos e text decode |
 | `rules-dialog.test.js` | Ciclo do foco e clique simples no pop-up das regras |
 | `security.test.js` | Ficheiros ocultos, cabeçalhos, rate limiting, limite de salas, origem, payloads e ações forjadas |
@@ -150,7 +151,7 @@ As perguntas do grupo não são gravadas na base: ficam apenas em memória na sa
 | `db.test.js` | Migrações, importação e restrições do PostgreSQL (saltado sem `DATABASE_URL`) |
 | `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
 
-No total são 157 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
+No total são 159 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa com `socket.io-client`. Nota: neste momento falha porque ainda espera 241 perguntas, mas o banco tem 346. Não faz parte do CI.
 

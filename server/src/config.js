@@ -56,7 +56,8 @@ export function loadConfig(env = process.env) {
     maxHttpBufferSize: readNumber(env, 'MAX_HTTP_BUFFER_SIZE', 16 * 1024),
     allowedOrigins: readOrigins(env, 'ALLOWED_ORIGINS'),
 
-    // Ligação opcional ao PostgreSQL (PR 1: o jogo continua a ler o JSON; a base só é usada pelos comandos db:*).
+    // Ligação opcional ao PostgreSQL. Com DATABASE_URL, o arranque lê o banco oficial da base;
+    // sem ela, ou se a base falhar, o servidor usa server/data/perguntas.json.
     // Nunca registar este valor em logs, porque pode conter a palavra-passe da base de dados.
     databaseUrl: typeof env.DATABASE_URL === 'string' ? env.DATABASE_URL.trim() : '',
     // SSL da ligação: ativo com DATABASE_SSL igual a 'true', '1' ou 'require' (sem distinguir maiúsculas).
