@@ -18,12 +18,14 @@ import {
   securityHeadersMiddleware,
 } from './security.js';
 import { registerSocketHandlers } from './socket.js';
+import { createDecksRouter } from './decksRouter.js';
+import { safeDbErrorMessage } from './db/pool.js';
 
 const defaultBankPath = fileURLToPath(new URL('../data/perguntas.json', import.meta.url));
 const clientDist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 /** Cria a aplicação sem a pôr a ouvir numa porta; o banco é validado aqui e, se estiver errado, o servidor nem arranca. */
-export function createApp({ config = loadConfig(), bankPath = defaultBankPath, bank: providedBank, bankSource } = {}) {
+export function createApp({ config = loadConfig(), bankPath = defaultBankPath, bank: providedBank, bankSource, pool = null } = {}) {
   // Se o arranque já carregou o banco (por exemplo do PostgreSQL), usa-o; senão lê o JSON como antes.
   // Continua síncrona, para os testes existentes que chamam createApp() diretamente não mudarem.
   const bank = providedBank ?? loadBank(bankPath);
@@ -48,6 +50,10 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath, b
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, rooms: manager.rooms.size, questions: bank.length, bankSource: source });
   });
+
+  // Baralhos personalizados: JSON 64 KB, 503 sem pool, e rate limit próprio de escrita.
+  const decks = createDecksRouter({ pool, config, databaseUrl: config.databaseUrl });
+  app.use('/api/decks', decks.router);
 
   // Em produção o servidor também serve a app Vue já compilada, sem nunca expor ficheiros ocultos.
   if (existsSync(clientDist)) {
@@ -79,16 +85,29 @@ export function createApp({ config = loadConfig(), bankPath = defaultBankPath, b
 
   const stopSockets = registerSocketHandlers(io, manager, config);
   const stopSweeper = manager.startSweeper();
-  const limitSweeper = setInterval(() => httpLimiter.sweep(), 60_000);
+  const limitSweeper = setInterval(() => {
+    httpLimiter.sweep();
+    decks.createLimiter.sweep();
+    decks.writeLimiter.sweep();
+  }, 60_000);
   limitSweeper.unref?.();
 
-  /** Pára os temporizadores, as salas e o Socket.IO (útil nos testes). */
+  /** Pára os temporizadores, as salas, o Socket.IO e o pool persistente (útil nos testes e no SIGTERM). */
   function close() {
     stopSockets();
     stopSweeper();
     clearInterval(limitSweeper);
+    decks.createLimiter.sweep();
+    decks.writeLimiter.sweep();
     for (const room of manager.rooms.values()) room.destroy();
     io.close();
+    // O pool só existe quando o arranque o abriu; os testes que chamam createApp() sem pool não são afetados.
+    if (pool && typeof pool.end === 'function') {
+      return pool.end().catch((err) => {
+        console.error('[db] erro ao fechar o pool:', safeDbErrorMessage(err, config.databaseUrl));
+      });
+    }
+    return Promise.resolve();
   }
 
   return { app, httpServer, io, manager, config, bank, close };

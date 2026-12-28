@@ -100,3 +100,33 @@ export async function resolveInitialBank({ databaseUrl = '', databaseSsl = false
   }
   return { bank: loadBank(jsonPath), source: 'json-fallback' };
 }
+
+/**
+ * Abre um Pool persistente para as rotas de baralhos. Sem DATABASE_URL devolve null.
+ * Se a ligação falhar, regista um aviso seguro e devolve null: o jogo continua com o JSON
+ * e /api/decks responde 503, sem impedir o arranque.
+ */
+export async function openPersistentPool({ databaseUrl = '', databaseSsl = false } = {}) {
+  if (typeof databaseUrl !== 'string' || databaseUrl.trim() === '') return null;
+
+  let pool;
+  try {
+    pool = createPool({ databaseUrl, databaseSsl });
+    // Confirma que a base aceita pedidos antes de a entregar à aplicação.
+    await pool.query('SELECT 1');
+    return pool;
+  } catch (err) {
+    console.warn(
+      '[db] não foi possível abrir o pool persistente dos baralhos. Motivo: ' +
+        safeDbErrorMessage(err, databaseUrl),
+    );
+    if (pool) {
+      try {
+        await pool.end();
+      } catch {
+        // Fechar um Pool que nem chegou a servir não deve impedir o arranque.
+      }
+    }
+    return null;
+  }
+}

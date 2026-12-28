@@ -50,6 +50,7 @@ App publicada: https://hunch-fpz3.onrender.com
 - No lobby, o anfitrião pode filtrar por dificuldade: Todas, Fácil, Intermédia ou Difícil, se houver perguntas suficientes.
 - No lobby, o anfitrião pode ligar «Perguntas do grupo». Cada jogador escreve até 2 perguntas secretas, com pistas opcionais, e apresenta a ronda da sua pergunta. Ficam só na memória da sala.
 - PostgreSQL é opcional: `pg`, migrações e seed em `server/src/db/`, `postgres:16` no CI. Com `DATABASE_URL`, o banco oficial é lido da base no arranque; se falhar ou não houver `DATABASE_URL`, usa `server/data/perguntas.json`.
+- Baralhos personalizados (só backend neste passo): `POST/GET/PUT/DELETE /api/decks`. Sem pool, essas rotas respondem 503. O token de edição só sai na criação e vai no cabeçalho `Authorization: Bearer`. A UI e a ligação à sala ainda não usam estes baralhos.
 - Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas.
 
 ## Comandos

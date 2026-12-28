@@ -1,6 +1,6 @@
 # Arquitetura do Hunch
 
-Este documento descreve o estado do código na `main`, incluindo o PostgreSQL opcional, o filtro por dificuldade e as perguntas do grupo. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
+Este documento descreve o estado do código, incluindo o PostgreSQL opcional, o filtro por dificuldade, as perguntas do grupo e a API de baralhos personalizados. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
 
 ## Visão geral
 
@@ -15,17 +15,18 @@ flowchart LR
   S --> M[RoomManager<br/>salas em memória]
   M --> R[Room<br/>máquina de estados e temporizadores]
   R --> Q[Banco de perguntas<br/>server/data/perguntas.json]
-  S -. arranque .-> D[(PostgreSQL opcional<br/>banco oficial)]
+  S -. arranque .-> D[(PostgreSQL opcional<br/>banco oficial e baralhos)]
   D -. se falhar .-> Q
-  S -. HTTP .-> H[/api/health<br/>app Vue compilada]
+  S -. HTTP .-> H[/api/health<br/>/api/decks<br/>app Vue compilada]
 ```
 
-- `server/src/app.js`: Express. Serve `/api/health` e, em produção, a app Vue compilada (`client/dist`), incluindo as rotas `/regras`, `/privacidade` e `/termos`.
+- `server/src/app.js`: Express. Serve `/api/health`, `/api/decks` e, em produção, a app Vue compilada (`client/dist`), incluindo as rotas `/regras`, `/privacidade` e `/termos`.
 - `server/src/socket.js`: traduz eventos Socket.IO em chamadas à sala e envia a cada jogador a sua vista (`room.viewFor(playerId)`).
 - `server/src/game/Room.js`: todas as regras do jogo, sem dependência da rede.
 - `server/src/game/RoomManager.js`: cria e apaga salas (salas vazias são apagadas ao fim de 10 minutos).
 - `server/src/game/hints.js` e `questions.js`: validação das pistas e escolha de perguntas sem repetir.
-- `server/src/index.js`: no arranque escolhe o banco com `resolveInitialBank` (PostgreSQL ou JSON) e passa-o a `createApp`.
+- `server/src/index.js`: no arranque escolhe o banco com `resolveInitialBank` (PostgreSQL ou JSON), abre um pool persistente se a base estiver disponível e passa ambos a `createApp`. Fecha o pool em `SIGTERM`/`SIGINT`.
+- `server/src/decksRouter.js`: rotas HTTP dos baralhos personalizados. Sem pool, responde 503.
 - `server/src/db/`: camada PostgreSQL opcional, descrita abaixo.
 - `client/src/store.js`: ligação Socket.IO e estado partilhado; `client/src/router.js`: router próprio com links `<a href>` reais (sem vue-router).
 
@@ -100,7 +101,7 @@ Regras importantes:
 
 ## Decisões técnicas e compromissos
 
-- **Estado em memória:** as salas, os pontos e as perguntas do grupo vivem só na memória do servidor. Um jogo dura minutos e não precisa de histórico. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão. O PostgreSQL, quando configurado, guarda apenas o banco oficial de perguntas e temas, nunca o estado das salas.
+- **Estado em memória:** as salas, os pontos e as perguntas do grupo vivem só na memória do servidor. Um jogo dura minutos e não precisa de histórico. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão. O PostgreSQL, quando configurado, guarda o banco oficial e os baralhos personalizados, nunca o estado das salas.
 - **Servidor autoritativo no buzz:** os relógios dos telemóveis não são fiáveis nem confiáveis. O servidor aceita o primeiro `buzz:press` que chega e ignora os seguintes, por isso o resultado é igual para todos. Compromisso: a latência da rede de cada jogador conta.
 - **Vistas por jogador:** a resposta e as pistas nunca saem do servidor para quem não é apresentador.
 - **Páginas informativas sem socket:** `/regras`, `/privacidade` e `/termos` são páginas leves que não abrem ligação, para um separador extra não tirar o jogador da sala. Na app, as regras abrem em pop-up por cima do ecrã atual e a sessão mantém-se; `/regras` continua disponível como página completa.
@@ -113,9 +114,10 @@ A camada está em `server/src/db/`:
 
 - `pool.js`: cria o `Pool` do driver `pg`. Com `DATABASE_SSL` ativo, verifica o certificado. As mensagens de erro escondem o `DATABASE_URL` e as credenciais.
 - `migrate.js`: aplica por ordem os ficheiros `.sql` de `migrations/`, cada um numa transação, e regista-os em `schema_migrations`. Correr outra vez não repete nada. Comando: `npm run db:migrate`.
-- `migrations/001_initial_schema.sql`: tabelas `themes`, `questions`, `question_hints`, `deck_owners`, `decks` e `deck_questions`. As tabelas de baralhos já existem, mas ainda não há funcionalidade que as use.
+- `migrations/001_initial_schema.sql`: tabelas `themes`, `questions`, `question_hints`, `deck_owners`, `decks` e `deck_questions`.
 - `seed.js`: importa `server/data/perguntas.json` (13 temas, 346 perguntas, 1038 pistas) com upsert, por isso pode repetir-se sem duplicar. Comando: `npm run db:seed`.
-- `bankRepository.js`: lê o banco oficial da base no mesmo formato do JSON e valida-o com as mesmas regras.
+- `bankRepository.js`: lê o banco oficial da base no mesmo formato do JSON e valida-o com as mesmas regras. Também abre o pool persistente dos baralhos.
+- `deckRepository.js`: cria, lê, edita e apaga baralhos. SQL parametrizado e transações nas escritas.
 
 No arranque, `resolveInitialBank` decide a origem:
 
@@ -123,9 +125,25 @@ No arranque, `resolveInitialBank` decide a origem:
 - com `DATABASE_URL` e base disponível: lê o PostgreSQL (`bankSource: postgres`);
 - se a ligação falhar, faltarem tabelas ou o banco estiver vazio ou inválido: usa o JSON (`bankSource: json-fallback`).
 
-O `Pool` é fechado logo depois da leitura. `/api/health` mostra `bankSource`. As queries usam parâmetros (`$1`, `$2`, ...).
+O `Pool` da leitura inicial é fechado logo depois. Se a base aceitar ligações, `openPersistentPool` deixa um segundo pool aberto para `/api/decks`. Sem esse pool, as rotas de baralhos respondem 503 `{ ok: false, code: 'DB_UNAVAILABLE' }`. `/api/health` mostra `bankSource` e não depende dos baralhos. As queries usam parâmetros (`$1`, `$2`, ...).
 
 As perguntas do grupo não são gravadas na base: ficam apenas em memória na sala.
+
+## Baralhos personalizados (API)
+
+Ainda não há ecrã nem uso na sala. A API permite guardar um baralho para outro dia:
+
+| Método | Caminho | Auth | O que faz |
+| --- | --- | --- | --- |
+| `POST` | `/api/decks` | não | Cria o baralho. 201 com `Cache-Control: no-store`. Devolve `code`, `name`, `questionCount`, `difficulties` e `editToken` (só aqui) |
+| `GET` | `/api/decks/:code` | não | Resumo público: código, nome, número de perguntas e dificuldades. Sem perguntas, respostas nem pistas |
+| `GET` | `/api/decks/:code/editor` | `Authorization: Bearer` | Baralho completo para edição |
+| `PUT` | `/api/decks/:code` | `Authorization: Bearer` | Substitui nome e perguntas, sem deixar perguntas órfãs |
+| `DELETE` | `/api/decks/:code` | `Authorization: Bearer` | Apaga o dono; o `CASCADE` remove o resto |
+
+O código público tem 8 caracteres sem `0/O/1/I`. O token de edição é aleatório; na base fica só o SHA-256 hex em `deck_owners.token_hash`. O token nunca vai na query string nem nos logs. Sem token: 401. Token inválido: 403, sem dados do baralho. Código inexistente: 404.
+
+Limites: JSON até 64 KB só em `/api/decks`; nome 1 a 60; 1 a 50 perguntas; pergunta 1 a 240; resposta 1 a 120; dificuldade `facil`, `intermedia` ou `dificil`; 3 pistas de 1 a 200. Criação: 10 pedidos por hora por IP. Edição e remoção: 30 por hora por IP. Configurável em `config.js`.
 
 ## Estratégia de testes
 
@@ -150,8 +168,10 @@ As perguntas do grupo não são gravadas na base: ficam apenas em memória na sa
 | `customQuestions.test.js` | Perguntas do grupo: limites, privacidade, mistura, autor apresentador e substituição |
 | `db.test.js` | Migrações, importação e restrições do PostgreSQL (saltado sem `DATABASE_URL`) |
 | `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
+| `decks.test.js` | Validação, 503 sem pool, JSON malformado, Bearer e rate limit dos baralhos |
+| `deckRepository.test.js` | Criar, resumo, editor, editar, apagar e isolamento do banco oficial (saltado sem `DATABASE_URL`) |
 
-No total são 159 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
+No total são 177 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa de 6 rondas com `socket.io-client`. O número de perguntas é lido do banco real (`loadBank()`), e o servidor do smoke corre com `DATABASE_URL` vazia para usar o JSON mesmo quando o ambiente tem PostgreSQL. Este teste falhava porque ainda esperava 241 perguntas (o banco tem 346) e uma partida de 5 rondas; passou a fazer parte do CI.
 
@@ -159,16 +179,16 @@ No total são 159 testes. Os testes de PostgreSQL só correm quando `DATABASE_UR
 
 Postura atual:
 
-- Não há contas, palavras-passe nem dados pessoais guardados; o nome do jogador e as perguntas do grupo vivem só na memória da sala.
+- Não há contas, palavras-passe nem dados pessoais guardados; o nome do jogador e as perguntas do grupo vivem só na memória da sala. Os baralhos personalizados guardam o nome do baralho e as perguntas; o token de edição só existe em hash.
 - Cada jogador só recebe as suas próprias perguntas do grupo; dos outros só vê o total.
-- O servidor só serve a app compilada e `/api/health`. Foi confirmado no site publicado que `/.git/config`, `/.env`, `package.json` e o código do servidor devolvem 404.
+- O servidor serve a app compilada, `/api/health` e `/api/decks`. Foi confirmado no site publicado que `/.git/config`, `/.env`, `package.json` e o código do servidor devolvem 404.
 - O nome do jogador é limpo e cortado a um tamanho máximo (`MAX_NAME_LENGTH` em `Room.js`).
 - As ações do apresentador e do anfitrião são validadas no servidor contra o papel do jogador na sala.
 
 Revisão de segurança (feita, `server/src/security.js` e `server/test/security.test.js`):
 
 - [x] Um jogador não consegue fingir ser apresentador ou anfitrião (testado com sockets reais).
-- [x] Rate limiting: 120 pedidos HTTP por minuto por IP, 10 salas por minuto por IP e 40 eventos em 10 s por ligação, sem atrasar um buzz normal.
+- [x] Rate limiting: 120 pedidos HTTP por minuto por IP, 10 salas por minuto por IP e 40 eventos em 10 s por ligação, sem atrasar um buzz normal. Nos baralhos: 10 criações e 30 edições/remoções por hora por IP.
 - [x] Nomes com HTML ou scripts são mostrados como texto (não há `v-html` nem `innerHTML` no cliente).
 - [x] Limite de 500 salas em memória e de 20 ligações simultâneas por IP; mensagens Socket.IO até 16 KB.
 - [x] Cabeçalhos de segurança HTTP (CSP estrita, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS em HTTPS), sem `X-Powered-By`, e verificação da origem no Socket.IO.
