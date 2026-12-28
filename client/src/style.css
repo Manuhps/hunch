@@ -35,12 +35,13 @@ h3::after { content: ''; flex: 1; border-top: 2px dashed var(--color-rule); }
 .banner--error { background: var(--color-highlight); color: var(--color-ink); cursor: pointer; }
 
 .field { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-text-2); }
-input {
+input, textarea {
   font: inherit; font-size: var(--text-lg); color: var(--color-heading); width: 100%;
   min-height: var(--touch-target); padding: var(--space-3); border-radius: var(--radius-md);
   border: var(--border-width) solid var(--color-outline); background: var(--color-surface);
 }
-input::placeholder { color: var(--color-text-3); }
+textarea { resize: vertical; min-height: 88px; line-height: 1.4; }
+input::placeholder, textarea::placeholder { color: var(--color-text-3); }
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-family: var(--font-display); color: var(--color-highlight); }
 
 /* Buttons: dark offset shadow of the same hue, arrow markers on the main action */
@@ -70,6 +71,8 @@ input::placeholder { color: var(--color-text-3); }
 .btn--bad::before { content: 'X'; font-weight: var(--weight-bold); }
 .btn--bad span { text-decoration: line-through; }
 .btn--ghost { background: transparent; }
+/* Segundo passo da confirmação de apagar: destaque amarelo, sem vermelho. */
+.btn--confirm { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-ink); }
 .btn--small { min-height: 44px; width: auto; padding: var(--space-2) var(--space-4); font-size: var(--text-sm); align-self: center; }
 .btn--huge { min-height: 80px; font-size: var(--text-lg); }
 .row { display: flex; gap: var(--space-3); }
@@ -623,3 +626,17 @@ body.rules-dialog-open { overflow: hidden; }
 .group-form__toggle {
   align-self: flex-start;
 }
+
+/* Ecrã /baralhos: mobile-first, campos empilhados, sem cartões dentro de cartões. */
+.decks { gap: var(--space-3); }
+.decks .logo { margin-top: var(--space-2); }
+.decks a { color: var(--color-text); text-underline-offset: 3px; }
+.decks-question { display: flex; flex-direction: column; gap: var(--space-3); }
+.decks-diff { border: 0; margin: 0; padding: 0; }
+.decks-diff legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--text-sm); color: var(--color-text-2); }
+.decks-diff__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.decks-secret { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
+.decks-token { word-break: break-all; overflow-wrap: anywhere; font-size: var(--text-sm); color: var(--color-heading); user-select: all; -webkit-user-select: all; }
+.decks-item { flex-wrap: wrap; align-items: flex-start; }
+.decks-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.decks-item__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

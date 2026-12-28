@@ -16,6 +16,7 @@ import { route } from './router.js';
 import RulesView from './components/RulesView.vue';
 import PrivacyView from './components/PrivacyView.vue';
 import TermsView from './components/TermsView.vue';
+import DecksView from './components/DecksView.vue';
 import LoadingView from './components/LoadingView.vue';
 import RulesDialog from './components/RulesDialog.vue';
 
@@ -43,6 +44,7 @@ const view = computed(() => {
     <RulesView v-if="route === '/regras'" />
     <PrivacyView v-else-if="route === '/privacidade'" />
     <TermsView v-else-if="route === '/termos'" />
+    <DecksView v-else-if="route === '/baralhos'" />
     <template v-else>
     <!-- Avisos globais -->
     <!-- Enquanto se volta à sala guardada, mostra só um aviso calmo, sem o ecrã de entrada. -->
