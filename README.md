@@ -115,7 +115,7 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **159 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações, segurança e documentação das variáveis de ambiente), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
+- **159 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações, segurança e documentação das variáveis de ambiente), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build, o teste de fumo e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -247,7 +247,7 @@ Corre os 159 testes de `server/test`. Para além dos testes de segurança (`secu
 npm run smoke
 ```
 
-Arranca o servidor a sério com tempos encurtados e simula 4 telemóveis numa partida completa: entrada na sala, carregar ao mesmo tempo, respostas erradas e bloqueio à 3.ª tentativa, as três pistas, a espera pela avaliação depois dos 3 segundos, desligar o apresentador e sortear outro, voltar a entrar com o mesmo jogador, fechar uma pergunta, pódio e nova partida. Se correres `npm run build` antes, também confirma que o servidor serve a página.
+Arranca o servidor a sério com tempos encurtados e simula 4 telemóveis numa partida completa de 6 rondas: entrada na sala, carregar ao mesmo tempo, respostas erradas e bloqueio à 3.ª tentativa, as três pistas, a espera pela avaliação depois dos 3 segundos, desligar o apresentador e sortear outro, voltar a entrar com o mesmo jogador, fechar uma pergunta, pódio e nova partida. O número de perguntas é lido de `server/data/perguntas.json`, e o servidor do smoke ignora `DATABASE_URL` para correr isolado com o JSON. Se correres `npm run build` antes, também confirma que o servidor serve a página. O GitHub Actions corre este teste depois do build.
 
 ## Comandos npm
 
@@ -262,7 +262,7 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm test` | Corre os 159 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
 | `npm run db:migrate` | Aplica as migrações SQL pendentes no PostgreSQL indicado por `DATABASE_URL` |
 | `npm run db:seed` | Aplica as migrações pendentes e importa o banco oficial (`server/data/perguntas.json`) para o PostgreSQL; pode repetir-se sem duplicar |
-| `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados (`server/scripts/smoke.js`) |
+| `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados numa partida de 6 rondas (`server/scripts/smoke.js`) |
 | `npm run preview -w client` | Pré-visualização do build do Vite (só o cliente, sem jogo) |
 | `npm audit --audit-level=high` | Procura vulnerabilidades conhecidas nas dependências (o CI falha se houver de nível alto) |
 
@@ -374,7 +374,7 @@ Feito:
 - Perguntas do grupo no lobby, com o autor como apresentador (PR #23).
 - Jogar por temas (346 perguntas em 13 temas, pelo menos 25 por tema).
 - Convite por link direto e QR code local, «Trocar pergunta» (1, 2 ou 3 por partida), até 16 jogadores, rondas 6, 12 ou 18 e temas jogados marcados no lobby.
-- Integração contínua no GitHub Actions (testes, build e `npm audit` em cada push e PR).
+- Integração contínua no GitHub Actions (testes, build, teste de fumo e `npm audit` em cada push e PR).
 - Motion design só em CSS, logótipo interativo e text decode na introdução, com respeito por `prefers-reduced-motion`.
 - Revisão de segurança (ver [docs/ARQUITETURA.md](docs/ARQUITETURA.md#segurança)).
 

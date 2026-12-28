@@ -72,5 +72,8 @@ jobs:
       - name: Compilar cliente (build de produção)
         run: npm run build
 
+      - name: Correr teste de fumo de ponta a ponta
+        run: npm run smoke
+
       - name: Auditar dependências (nível alto/crítico)
         run: npm audit --audit-level=high
