@@ -1,6 +1,6 @@
 # Arquitetura do Hunch
 
-Este documento descreve o estado do código, incluindo o PostgreSQL opcional, o filtro por dificuldade, as perguntas do grupo e a API de baralhos personalizados. O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
+Este documento descreve o estado do código, incluindo o PostgreSQL opcional, o filtro por dificuldade, as perguntas do grupo e os baralhos personalizados (API e ecrã `/baralhos`). O que ainda não está implementado está marcado como **Planeado** ou **Em curso**.
 
 ## Visão geral
 
@@ -20,7 +20,7 @@ flowchart LR
   S -. HTTP .-> H[/api/health<br/>/api/decks<br/>app Vue compilada]
 ```
 
-- `server/src/app.js`: Express. Serve `/api/health`, `/api/decks` e, em produção, a app Vue compilada (`client/dist`), incluindo as rotas `/regras`, `/privacidade` e `/termos`.
+- `server/src/app.js`: Express. Serve `/api/health`, `/api/decks` e, em produção, a app Vue compilada (`client/dist`), incluindo as rotas `/regras`, `/privacidade`, `/termos` e `/baralhos`.
 - `server/src/socket.js`: traduz eventos Socket.IO em chamadas à sala e envia a cada jogador a sua vista (`room.viewFor(playerId)`).
 - `server/src/game/Room.js`: todas as regras do jogo, sem dependência da rede.
 - `server/src/game/RoomManager.js`: cria e apaga salas (salas vazias são apagadas ao fim de 10 minutos).
@@ -29,6 +29,7 @@ flowchart LR
 - `server/src/decksRouter.js`: rotas HTTP dos baralhos personalizados. Sem pool, responde 503.
 - `server/src/db/`: camada PostgreSQL opcional, descrita abaixo.
 - `client/src/store.js`: ligação Socket.IO e estado partilhado; `client/src/router.js`: router próprio com links `<a href>` reais (sem vue-router).
+- `client/src/decksApi.js` e `client/src/components/DecksView.vue`: ecrã `/baralhos`. Os pedidos de edição levam o token só em `Authorization: Bearer`.
 
 ## Eventos Socket.IO
 
@@ -104,7 +105,7 @@ Regras importantes:
 - **Estado em memória:** as salas, os pontos e as perguntas do grupo vivem só na memória do servidor. Um jogo dura minutos e não precisa de histórico. Compromisso: as salas perdem-se quando o servidor reinicia ou se publica uma nova versão. O PostgreSQL, quando configurado, guarda o banco oficial e os baralhos personalizados, nunca o estado das salas.
 - **Servidor autoritativo no buzz:** os relógios dos telemóveis não são fiáveis nem confiáveis. O servidor aceita o primeiro `buzz:press` que chega e ignora os seguintes, por isso o resultado é igual para todos. Compromisso: a latência da rede de cada jogador conta.
 - **Vistas por jogador:** a resposta e as pistas nunca saem do servidor para quem não é apresentador.
-- **Páginas informativas sem socket:** `/regras`, `/privacidade` e `/termos` são páginas leves que não abrem ligação, para um separador extra não tirar o jogador da sala. Na app, as regras abrem em pop-up por cima do ecrã atual e a sessão mantém-se; `/regras` continua disponível como página completa.
+- **Páginas informativas sem socket:** `/regras`, `/privacidade`, `/termos` e `/baralhos` são páginas leves que não abrem ligação, para um separador extra não tirar o jogador da sala. Na app, as regras abrem em pop-up por cima do ecrã atual e a sessão mantém-se; `/regras` continua disponível como página completa.
 - **bfcache no iPhone:** o Safari pode restaurar a página com o socket fechado ao voltar atrás. O cliente ouve `pageshow` e `popstate` e volta a ligar-se quando é preciso. Ainda falta confirmar num iPhone real.
 - **Um só serviço:** em produção o Express serve a app Vue compilada; o deploy no Render é um único serviço web (`render.yaml`).
 
@@ -129,9 +130,9 @@ O `Pool` da leitura inicial é fechado logo depois. Se a base aceitar ligações
 
 As perguntas do grupo não são gravadas na base: ficam apenas em memória na sala.
 
-## Baralhos personalizados (API)
+## Baralhos personalizados
 
-Ainda não há ecrã nem uso na sala. A API permite guardar um baralho para outro dia:
+O ecrã `/baralhos` cria, edita e apaga baralhos. A sala ainda não os usa. A API permite guardar um baralho para outro dia:
 
 | Método | Caminho | Auth | O que faz |
 | --- | --- | --- | --- |
@@ -144,6 +145,8 @@ Ainda não há ecrã nem uso na sala. A API permite guardar um baralho para outr
 O código público tem 8 caracteres sem `0/O/1/I`. O token de edição é aleatório; na base fica só o SHA-256 hex em `deck_owners.token_hash`. O token nunca vai na query string nem nos logs. Sem token: 401. Token inválido: 403, sem dados do baralho. Código inexistente: 404.
 
 Limites: JSON até 64 KB só em `/api/decks`; nome 1 a 60; 1 a 50 perguntas; pergunta 1 a 240; resposta 1 a 120; dificuldade `facil`, `intermedia` ou `dificil`; 3 pistas de 1 a 200. Criação: 10 pedidos por hora por IP. Edição e remoção: 30 por hora por IP. Configurável em `config.js`.
+
+No cliente, a validação repete estes limites antes do pedido. Depois de criar, o ecrã mostra o código e o token com Copiar (há fallback se a Clipboard API falhar) e avisa que o token só aparece uma vez. A lista deste dispositivo fica no `localStorage`, com try/catch. Esquecer tira o baralho só dessa lista. Abrir noutro dispositivo pede código e token e chama `GET /api/decks/:code/editor` com Bearer. Apagar pede confirmação em dois passos, sem `window.confirm`. Sem base, o ecrã mostra a mensagem 503 em pt-PT.
 
 ## Estratégia de testes
 
@@ -170,8 +173,9 @@ Limites: JSON até 64 KB só em `/api/decks`; nome 1 a 60; 1 a 50 perguntas; per
 | `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
 | `decks.test.js` | Validação, 503 sem pool, JSON malformado, Bearer e rate limit dos baralhos |
 | `deckRepository.test.js` | Criar, resumo, editor, editar, apagar e isolamento do banco oficial (saltado sem `DATABASE_URL`) |
+| `decks-ui.test.js` | Rota `/baralhos`, validação do cliente, erros 400/413/429/503, lista local, Bearer sem token na URL e cópia com fallback |
 
-No total são 177 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
+No total são 184 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa de 6 rondas com `socket.io-client`. O número de perguntas é lido do banco real (`loadBank()`), e o servidor do smoke corre com `DATABASE_URL` vazia para usar o JSON mesmo quando o ambiente tem PostgreSQL. Este teste falhava porque ainda esperava 241 perguntas (o banco tem 346) e uma partida de 5 rondas; passou a fazer parte do CI.
 

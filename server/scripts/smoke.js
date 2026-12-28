@@ -94,8 +94,14 @@ async function main() {
   step('servidor arrancou com ' + expectedQuestions + ' perguntas (JSON, sem DATABASE_URL)');
 
   const page = await fetch(URL_BASE + '/');
-  if (page.ok && (page.headers.get('content-type') || '').includes('text/html')) step('o servidor serve a app Vue compilada em /');
-  else console.log('  - client/dist não existe (corre npm run build para testar também a página)');
+  if (page.ok && (page.headers.get('content-type') || '').includes('text/html')) {
+    step('o servidor serve a app Vue compilada em /');
+    // Recarregar /baralhos tem de devolver a mesma app, como /regras.
+    const decksPage = await fetch(URL_BASE + '/baralhos');
+    assert.equal(decksPage.ok, true);
+    assert.match(decksPage.headers.get('content-type') || '', /html/);
+    step('o servidor serve a página /baralhos');
+  } else console.log('  - client/dist não existe (corre npm run build para testar também a página)');
 
   const names = ['Ana', 'Bruno', 'Carla', 'Duarte'];
   const phones = names.map((n) => new Phone(n));
