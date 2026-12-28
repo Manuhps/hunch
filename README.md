@@ -115,7 +115,7 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **157 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações e segurança), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
+- **159 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações, segurança e documentação das variáveis de ambiente), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -166,7 +166,7 @@ Notas:
 
 ## Stack
 
-- **Servidor:** Node.js (22 em produção), Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. O estado fica só em memória (sem base de dados).
+- **Servidor:** Node.js (22 em produção), Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. As salas e os pontos ficam só em memória. O PostgreSQL é opcional e, quando existe, guarda apenas o banco oficial de perguntas.
 - **Cliente:** Vue 3 com Vite, pensado primeiro para telemóvel (botões grandes, funciona no Safari do iPhone e no Chrome do Android).
 - **Testes:** `node:test` (o test runner que já vem com o Node) para a lógica do jogo, e um teste de ponta a ponta com `socket.io-client`.
 
@@ -241,7 +241,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os 157 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`) e do pop-up das regras (`rules-dialog.test.js`), cobre também a dificuldade, as perguntas do grupo e a camada PostgreSQL (estes últimos só correm com `DATABASE_URL`). Cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 159 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`), do pop-up das regras (`rules-dialog.test.js`) e da documentação das variáveis de ambiente (`env-docs.test.js`), cobre também a dificuldade, as perguntas do grupo e a camada PostgreSQL (estes últimos só correm com `DATABASE_URL`). Cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -259,7 +259,7 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm run dev` | Servidor com `node --watch` na porta 3000 e Vite na porta 5173, em paralelo (`concurrently`) |
 | `npm run build` | Compila a app Vue para `client/dist` |
 | `npm start` | Arranca o servidor (`node src/index.js`), que serve o jogo e a app compilada |
-| `npm test` | Corre os 157 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
+| `npm test` | Corre os 159 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
 | `npm run db:migrate` | Aplica as migrações SQL pendentes no PostgreSQL indicado por `DATABASE_URL` |
 | `npm run db:seed` | Aplica as migrações pendentes e importa o banco oficial (`server/data/perguntas.json`) para o PostgreSQL; pode repetir-se sem duplicar |
 | `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados (`server/scripts/smoke.js`) |
@@ -326,7 +326,7 @@ Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/s
 | `SOCKET_EVENT_RATE_LIMIT_WINDOW_MS` | 10000 | Janela do limite de eventos Socket.IO (ms) |
 | `MAX_HTTP_BUFFER_SIZE` | 16384 | Tamanho máximo de uma mensagem Socket.IO (bytes) |
 | `ALLOWED_ORIGINS` | (vazio) | Origens extra aceites, separadas por vírgulas (a própria origem e `localhost` já são aceites) |
-| `DATABASE_URL` | (vazio) | Ligação ao PostgreSQL. Vazia: o servidor usa `server/data/perguntas.json`. Nunca deve ir para o Git |
+| `DATABASE_URL` | (vazio) | Ligação ao PostgreSQL. Vazia: o servidor usa `server/data/perguntas.json`. Definida: o arranque lê o banco da base; se a base falhar, usa o JSON. No `.env.example` fica comentada. Nunca deve ir para o Git |
 | `DATABASE_SSL` | `false` | `true`, `1` ou `require` liga SSL com verificação do certificado (necessário em serviços como o Neon) |
 
 ## Estrutura do projeto
@@ -371,7 +371,7 @@ Feito:
 
 - PostgreSQL com migrações, importação do banco oficial e leitura no arranque com alternativa para o JSON (PRs #20 e #21).
 - Filtro por dificuldade no lobby: Todas, Fácil, Intermédia ou Difícil (PR #22).
-- Perguntas do grupo no lobby, com o autor como apresentador (PR #23, em revisão).
+- Perguntas do grupo no lobby, com o autor como apresentador (PR #23).
 - Jogar por temas (346 perguntas em 13 temas, pelo menos 25 por tema).
 - Convite por link direto e QR code local, «Trocar pergunta» (1, 2 ou 3 por partida), até 16 jogadores, rondas 6, 12 ou 18 e temas jogados marcados no lobby.
 - Integração contínua no GitHub Actions (testes, build e `npm audit` em cada push e PR).

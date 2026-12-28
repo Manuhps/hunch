@@ -50,8 +50,10 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ![Sala de espera](screenshots/sala-de-espera.png)
 - Código da sala e **Copiar link**; lista de jogadores com estado (À espera / Pronto), anfitrião e "Tu".
 - **Começar partida** bloqueado até haver pelo menos 2 jogadores prontos.
-- Seletor de tema para o anfitrião ("Geral" por defeito) e vista só de leitura do tema para os outros jogadores.
+- Seletor de rondas (6, 12 ou 18) e de tema para o anfitrião ("Geral" por defeito) e vista só de leitura para os outros jogadores.
 - Temas já jogados nesta sala marcados com «jogado».
+- Filtro de dificuldade: Todas, Fácil, Intermédia ou Difícil, se houver perguntas suficientes.
+- «Perguntas do grupo»: o anfitrião pode ligar o modo; cada jogador escreve até 2 perguntas secretas, com pistas opcionais.
 - Botão **Expulsar** do anfitrião em cada jogador, excepto na própria linha.
 
 ### 3.4 Jogo: vista do apresentador
@@ -99,4 +101,4 @@ Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers
 - Som opcional com botão para ligar e desligar.
 - Desempate final quando há empate no 1.º lugar.
 - Domínio próprio.
-- Persistência em PostgreSQL quando houver necessidade.
+- Baralhos personalizados permanentes no PostgreSQL (o banco oficial já pode viver na base; as salas continuam em memória).
