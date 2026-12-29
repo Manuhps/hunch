@@ -93,13 +93,13 @@ Num quiz presencial, decidir "quem carregou primeiro" a olho gera discussões, e
 
 | Introdução | Início | Sala de espera (QR code, rondas, temas, dificuldade, perguntas do grupo e expulsar) |
 | --- | --- | --- |
-| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala, entrar com código e o link Baralhos no rodapé"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18, temas com a marca jogado, dificuldade, perguntas do grupo e o botão Expulsar"> |
+| <img src="docs/screenshots/introducao.png" width="220" alt="Introdução com os passos 01, 02 e 03 e o botão Entrar"> | <img src="docs/screenshots/inicio.png" width="220" alt="Ecrã inicial com criar sala, entrar com código e os links Regras, Privacidade e Termos no rodapé"> | <img src="docs/screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião com o código, Copiar link, QR code, rondas 6, 12 e 18, temas com a marca jogado, dificuldade, perguntas do grupo e o botão Expulsar"> |
 
 | Apresentador | Jogador (primeiro a carregar) | Folha de pontos |
 | --- | --- | --- |
 | <img src="docs/screenshots/apresentador.png" width="220" alt="Vista do apresentador com pergunta, resposta, barra de tempo, pistas, Trocar pergunta e classificação"> | <img src="docs/screenshots/jogador-primeiro.png" width="220" alt="Vista do jogador com o tema e a linha de quem carregou primeiro destacada a ciano"> | <img src="docs/screenshots/folha-de-pontos.png" width="220" alt="Folha de pontos final com as rondas da partida, total e pódio"> |
 
-Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png), [regras em pop-up](docs/screenshots/regras.png) e [baralhos](docs/screenshots/baralhos.png). As regras abrem por cima do ecrã atual, sem sair da sala. O endereço `/regras` continua a mostrar a página completa, para quem o abrir diretamente ou o partilhar. Em `/baralhos` crias, editas e apagas baralhos personalizados.
+Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [regras em pop-up](docs/screenshots/regras.png). As regras abrem por cima do ecrã atual, sem sair da sala. O endereço `/regras` continua a mostrar a página completa, para quem o abrir diretamente ou o partilhar.
 
 ## Destaques técnicos
 
@@ -111,12 +111,11 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png), [r
 - **Convite em 1 toque:** link direto `/?sala=XXXX` (o código fica guardado mesmo passando pela introdução) e QR code gerado localmente em SVG, sem pedidos externos.
 - **Filtro por dificuldade:** no lobby, o anfitrião pode escolher Todas, Fácil, Intermédia ou Difícil. Uma dificuldade só fica disponível quando há perguntas suficientes para o tema e as rondas escolhidos (o mínimo é o número de rondas, até 15). Se uma mudança de tema ou de rondas deixar a dificuldade sem perguntas suficientes, o servidor volta a «Todas».
 - **Perguntas do grupo:** no lobby, o anfitrião pode ligar este modo. Cada jogador escreve até 2 perguntas secretas, com até 3 pistas opcionais, e só vê as suas. Na partida, essas perguntas misturam-se com o banco oficial; se houver mais perguntas do grupo do que rondas, entra primeiro uma de cada jogador. Quem escreveu uma pergunta apresenta essa ronda. Se o autor já não estiver presente, a pergunta é substituída por uma do banco. As perguntas do grupo ficam só na memória da sala.
-- **PostgreSQL opcional:** o banco oficial pode ficar em PostgreSQL, com migrações SQL e um script de importação (`server/src/db/`). No arranque, se `DATABASE_URL` estiver definida, o servidor lê o banco da base; se a base falhar, estiver vazia ou `DATABASE_URL` não estiver definida, usa `server/data/perguntas.json`. `/api/health` indica a origem em `bankSource` (`postgres`, `json` ou `json-fallback`). Com a base ligada, o servidor mantém um pool persistente para os baralhos personalizados.
-- **Baralhos personalizados:** em `/baralhos` crias um baralho (1 a 50 perguntas, 3 pistas cada), recebes um código e um token de edição (o token só aparece uma vez) e podes copiá-los. A lista deste dispositivo fica no `localStorage`. Noutro dispositivo abres com código e token; o token vai só no cabeçalho `Authorization: Bearer`, nunca na URL. `POST /api/decks` cria, `GET /api/decks/:code/editor` lê para edição, `PUT` grava e `DELETE` apaga. Sem PostgreSQL, a API responde 503. A sala ainda não usa estes baralhos.
+- **PostgreSQL opcional:** o banco oficial pode ficar em PostgreSQL, com migrações SQL e um script de importação (`server/src/db/`). No arranque, se `DATABASE_URL` estiver definida, o servidor lê o banco da base; se a base falhar, estiver vazia ou `DATABASE_URL` não estiver definida, usa `server/data/perguntas.json`. `/api/health` indica a origem em `bankSource` (`postgres`, `json` ou `json-fallback`).
 - **Rondas e trocas:** salas até 16 jogadores (`MAX_PLAYERS`), partidas de 6, 12 ou 18 rondas (sugeridas pelo tamanho do grupo, o anfitrião pode mudar) e «Trocar pergunta» para o apresentador, com 1, 2 ou 3 trocas por partida e no máximo 1 por ronda.
 - **Segurança (`server/src/security.js`):** CSP estrita e cabeçalhos HTTP de segurança, bloqueio de ficheiros ocultos (`.git`, `.env`), rate limiting em HTTP e no Socket.IO, limite de 500 salas em memória, validação da origem e dos payloads. O `npm audit` não aponta vulnerabilidades.
 - **Motion e acessibilidade:** microinterações só em CSS (buzz com mola, pontos a subir, linha de quem carregou primeiro), logótipo interativo e text decode sequencial na introdução. Com `prefers-reduced-motion: reduce` fica tudo estático.
-- **184 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações, segurança, documentação das variáveis de ambiente, API e ecrã de baralhos personalizados), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build, o teste de fumo e `npm audit` em cada push e PR para `main`.
+- **159 testes automatizados com `node:test`** (regras do jogo, temas, pistas, animações, segurança, documentação das variáveis de ambiente, dificuldade, perguntas do grupo e camada PostgreSQL), um teste de fumo de ponta a ponta com `socket.io-client` e GitHub Actions a correr testes, build, o teste de fumo e `npm audit` em cada push e PR para `main`.
 - **Código comentado e interface em português de Portugal.**
 
 Documentação detalhada:
@@ -167,7 +166,7 @@ Notas:
 
 ## Stack
 
-- **Servidor:** Node.js (22 em produção), Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. As salas e os pontos ficam só em memória. O PostgreSQL é opcional e, quando existe, guarda o banco oficial de perguntas e os baralhos personalizados.
+- **Servidor:** Node.js (22 em produção), Express e Socket.IO. O servidor é quem manda: decide quem carregou primeiro pela ordem de chegada dos pedidos, controla o tempo e as pistas. As salas e os pontos ficam só em memória. O PostgreSQL é opcional e, quando existe, guarda o banco oficial de perguntas.
 - **Cliente:** Vue 3 com Vite, pensado primeiro para telemóvel (botões grandes, funciona no Safari do iPhone e no Chrome do Android).
 - **Testes:** `node:test` (o test runner que já vem com o Node) para a lógica do jogo, e um teste de ponta a ponta com `socket.io-client`.
 
@@ -242,7 +241,7 @@ Se os telemóveis não conseguirem abrir a página, normalmente é a firewall do
 npm test
 ```
 
-Corre os 184 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`), do pop-up das regras (`rules-dialog.test.js`) e da documentação das variáveis de ambiente (`env-docs.test.js`), cobre também a dificuldade, as perguntas do grupo, a API e o ecrã de baralhos personalizados e a camada PostgreSQL (estes últimos só correm com `DATABASE_URL`). Cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
+Corre os 159 testes de `server/test`. Para além dos testes de segurança (`security.test.js`), dos temas (`themes.test.js`), dos utilitários de animação (`motion.test.js`), do pop-up das regras (`rules-dialog.test.js`) e da documentação das variáveis de ambiente (`env-docs.test.js`), cobre também a dificuldade, as perguntas do grupo e a camada PostgreSQL (estes últimos só correm com `DATABASE_URL`). Cobre a lógica do jogo: sorteio do apresentador, quem carrega primeiro ganha, limite de 3 tentativas seguidas, tempo para responder (3 segundos; depois fica à espera da avaliação do apresentador), pontuação, progressão das rondas e da partida, tempos das pistas (com relógio falso) e escolha de perguntas sem repetir. Também valida o banco de perguntas (346 perguntas em 13 temas com pelo menos 25 cada, ids únicos, sem campos vazios, pistas diferentes e sem a resposta lá dentro). As pistas são verificadas por código a partir da resposta guardada: a primeira letra, o número de letras e de palavras, os intervalos, o número de algarismos, a paridade e o último algarismo têm de estar certos, nenhuma pista pode conter a resposta ou uma palavra dela, a pista 1 e a pista 2 não podem dar letras, e nas respostas numéricas cada pista tem de ser mais apertada do que a anterior. Se uma pista estiver errada, o servidor nem arranca (`server/src/game/hints.js`).
 
 ```bash
 npm run smoke
@@ -260,7 +259,7 @@ Todos correm na raiz do projeto (npm workspaces `server` e `client`):
 | `npm run dev` | Servidor com `node --watch` na porta 3000 e Vite na porta 5173, em paralelo (`concurrently`) |
 | `npm run build` | Compila a app Vue para `client/dist` |
 | `npm start` | Arranca o servidor (`node src/index.js`), que serve o jogo e a app compilada |
-| `npm test` | Corre os 184 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
+| `npm test` | Corre os 159 testes de `server/test` com `node:test` (os testes de PostgreSQL são saltados sem `DATABASE_URL`) |
 | `npm run db:migrate` | Aplica as migrações SQL pendentes no PostgreSQL indicado por `DATABASE_URL` |
 | `npm run db:seed` | Aplica as migrações pendentes e importa o banco oficial (`server/data/perguntas.json`) para o PostgreSQL; pode repetir-se sem duplicar |
 | `npm run smoke` | Teste de ponta a ponta com 4 jogadores simulados numa partida de 6 rondas (`server/scripts/smoke.js`) |
@@ -295,10 +294,6 @@ CREATE_ROOM_RATE_LIMIT_WINDOW_MS=60000
 SOCKET_EVENT_RATE_LIMIT_MAX=40
 SOCKET_EVENT_RATE_LIMIT_WINDOW_MS=10000
 MAX_HTTP_BUFFER_SIZE=16384
-DECK_CREATE_RATE_LIMIT_MAX=10
-DECK_CREATE_RATE_LIMIT_WINDOW_MS=3600000
-DECK_WRITE_RATE_LIMIT_MAX=30
-DECK_WRITE_RATE_LIMIT_WINDOW_MS=3600000
 ALLOWED_ORIGINS=
 # DATABASE_URL=postgresql://hunch@localhost:5432/hunch
 # DATABASE_SSL=false
@@ -330,10 +325,6 @@ Para arrancar com esse ficheiro: `npm run build && node --env-file=.env server/s
 | `SOCKET_EVENT_RATE_LIMIT_MAX` | 40 | Eventos Socket.IO por ligação em cada janela |
 | `SOCKET_EVENT_RATE_LIMIT_WINDOW_MS` | 10000 | Janela do limite de eventos Socket.IO (ms) |
 | `MAX_HTTP_BUFFER_SIZE` | 16384 | Tamanho máximo de uma mensagem Socket.IO (bytes) |
-| `DECK_CREATE_RATE_LIMIT_MAX` | 10 | Baralhos criados por IP em cada janela |
-| `DECK_CREATE_RATE_LIMIT_WINDOW_MS` | 3600000 | Janela do limite de criação de baralhos (ms) |
-| `DECK_WRITE_RATE_LIMIT_MAX` | 30 | Edições e remoções de baralhos por IP em cada janela |
-| `DECK_WRITE_RATE_LIMIT_WINDOW_MS` | 3600000 | Janela do limite de edição e remoção de baralhos (ms) |
 | `ALLOWED_ORIGINS` | (vazio) | Origens extra aceites, separadas por vírgulas (a própria origem e `localhost` já são aceites) |
 | `DATABASE_URL` | (vazio) | Ligação ao PostgreSQL. Vazia: o servidor usa `server/data/perguntas.json`. Definida: o arranque lê o banco da base; se a base falhar, usa o JSON. No `.env.example` fica comentada. Nunca deve ir para o Git |
 | `DATABASE_SSL` | `false` | `true`, `1` ou `require` liga SSL com verificação do certificado (necessário em serviços como o Neon) |
@@ -352,8 +343,7 @@ hunch/
 │   │   ├── config.js       configuração por variáveis de ambiente
 │   │   ├── security.js     cabeçalhos, CSP, rate limiting, origem e validação de payloads
 │   │   ├── socket.js       eventos Socket.IO ligados às regras do jogo
-│   │   ├── db/             PostgreSQL: pool.js, migrate.js, seed.js, bankRepository.js, deckRepository.js e migrations/
-│   │   ├── decksRouter.js  rotas HTTP dos baralhos personalizados
+│   │   ├── db/             PostgreSQL: pool.js, migrate.js, seed.js, bankRepository.js e migrations/
 │   │   └── game/
 │   │       ├── Room.js         regras do jogo (sem rede, testável)
 │   │       ├── RoomManager.js  códigos de sala e limpeza de salas vazias
@@ -367,11 +357,10 @@ hunch/
     └── src/
         ├── App.vue         escolhe o ecrã conforme a fase do jogo
         ├── store.js        ligação Socket.IO e estado partilhado
-        ├── decksApi.js     pedidos HTTP, validação e lista local dos baralhos
         ├── motion.js       contagem de pontos e text decode (respeitam movimento reduzido)
         ├── tokens.css      cores, espaçamentos e tipografia (variáveis CSS)
         ├── style.css       estilos dos componentes
-        └── components/     ecrãs: início, baralhos, lobby, sorteio, apresentador, jogador, fim de ronda, pódio
+        └── components/     ecrãs: início, lobby, sorteio, apresentador, jogador, fim de ronda, pódio
 ```
 
 As regras do jogo estão todas em `server/src/game/Room.js`, separadas do Socket.IO, para poderem ser testadas sem rede. O `socket.js` só traduz eventos em chamadas a essas regras e envia a cada jogador o estado que ele pode ver (a resposta e as pistas só vão para o apresentador).
@@ -391,7 +380,6 @@ Feito:
 
 Planeado:
 
-- Baralhos personalizados permanentes: a API e o ecrã `/baralhos` já criam, editam e apagam; falta o uso na sala.
 - Histórico de partidas no PostgreSQL, se vier a ser útil.
 - Testes da interface com Playwright.
 - Protótipo de alta fidelidade no Figma (ver [docs/PROTOTIPO.md](docs/PROTOTIPO.md)).

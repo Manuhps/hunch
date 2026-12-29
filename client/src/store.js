@@ -52,10 +52,10 @@ export const store = reactive({
   pendingRoomCode: initialInviteCode(),
 });
 
-// Nas páginas de informação (/regras, /privacidade, /termos) e em /baralhos não se liga ao servidor:
+// Nas páginas de informação (/regras, /privacidade, /termos) não se liga ao servidor:
 // se ligasse com o mesmo identificador, o separador do jogo receberia «replaced» e o jogador sairia da sala.
 // O pop-up das regras não muda de URL, por isso a ligação da sala mantém-se.
-const INFO_PATHS = ['/regras', '/privacidade', '/termos', '/baralhos'];
+const INFO_PATHS = ['/regras', '/privacidade', '/termos'];
 const onInfoPage = () => INFO_PATHS.includes(location.pathname.replace(/\/+$/, '') || '/');
 const socket = io({ autoConnect: !onInfoPage() });
 
@@ -196,7 +196,7 @@ export function retryConnection() {
 
 /**
  * Voltar atrás no browser (ou o gesto de voltar no iPhone) pode restaurar a página inicial a partir da cache
- * (bfcache), tal como ficou ao sair para as Regras, Termos, Privacidade ou Baralhos. A ligação pode ter sido fechada
+ * (bfcache), tal como ficou ao sair para as Regras, Termos ou Privacidade. A ligação pode ter sido fechada
  * entretanto e o ecrã de entrada ficava à espera para sempre. Por isso, quando a página volta a aparecer e não é
  * uma página de informação, volta a ligar se estiver desligada. Nas páginas de informação continua sem ligar,
  * para não tirar o jogador da sala noutro separador.

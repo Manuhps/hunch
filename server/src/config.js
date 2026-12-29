@@ -56,12 +56,6 @@ export function loadConfig(env = process.env) {
     maxHttpBufferSize: readNumber(env, 'MAX_HTTP_BUFFER_SIZE', 16 * 1024),
     allowedOrigins: readOrigins(env, 'ALLOWED_ORIGINS'),
 
-    // Limites de escrita dos baralhos personalizados (por IP). POST é mais apertado do que PUT/DELETE.
-    deckCreateRateLimitMax: readNumber(env, 'DECK_CREATE_RATE_LIMIT_MAX', 10),
-    deckCreateRateLimitWindowMs: readNumber(env, 'DECK_CREATE_RATE_LIMIT_WINDOW_MS', 60 * 60_000),
-    deckWriteRateLimitMax: readNumber(env, 'DECK_WRITE_RATE_LIMIT_MAX', 30),
-    deckWriteRateLimitWindowMs: readNumber(env, 'DECK_WRITE_RATE_LIMIT_WINDOW_MS', 60 * 60_000),
-
     // Ligação opcional ao PostgreSQL. Com DATABASE_URL, o arranque lê o banco oficial da base;
     // sem ela, ou se a base falhar, o servidor usa server/data/perguntas.json.
     // Nunca registar este valor em logs, porque pode conter a palavra-passe da base de dados.

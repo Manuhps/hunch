@@ -626,17 +626,3 @@ body.rules-dialog-open { overflow: hidden; }
 .group-form__toggle {
   align-self: flex-start;
 }
-
-/* Ecrã /baralhos: mobile-first, campos empilhados, sem cartões dentro de cartões. */
-.decks { gap: var(--space-3); }
-.decks .logo { margin-top: var(--space-2); }
-.decks a { color: var(--color-text); text-underline-offset: 3px; }
-.decks-question { display: flex; flex-direction: column; gap: var(--space-3); }
-.decks-diff { border: 0; margin: 0; padding: 0; }
-.decks-diff legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--text-sm); color: var(--color-text-2); }
-.decks-diff__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.decks-secret { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; }
-.decks-token { word-break: break-all; overflow-wrap: anywhere; font-size: var(--text-sm); color: var(--color-heading); user-select: all; -webkit-user-select: all; }
-.decks-item { flex-wrap: wrap; align-items: flex-start; }
-.decks-item__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.decks-item__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

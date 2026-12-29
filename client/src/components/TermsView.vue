@@ -29,7 +29,6 @@ import { onLinkClick } from '../router.js';
     <h3>Disponibilidade</h3>
     <ul>
       <li>O jogo é disponibilizado tal como está. Pode haver interrupções e as salas podem perder-se se o servidor reiniciar.</li>
-      <li>Os baralhos personalizados ficam na base de dados enquanto existirem. Quem tiver o código e o token de edição pode alterá-los ou apagá-los. Sem o token, o baralho não se recupera.</li>
       <li>As perguntas servem para diversão e podem conter erros.</li>
     </ul>
 
