@@ -38,7 +38,7 @@ App publicada: https://hunch-fpz3.onrender.com
 - Mantém a paleta Soft Dark v2 já aprovada.
 - Hierarquia sóbria e monocromática. Não uses caixas dentro de caixas.
 - Evita vermelho, roxo, gradientes, brilhos, neon, glassmorphism, travessões, ícones em emoji e letras cursivas.
-- Uma alteração visual deve ser mostrada com capturas da app real.
+- Uma alteração visual deve ser mostrada com capturas da app real. Atualiza também `docs/DESIGN_SYSTEM.md` e as imagens de `docs/design-system/`.
 
 ## Jogo, estado atual
 - Partidas de 6, 12 ou 18 rondas.
@@ -52,7 +52,7 @@ App publicada: https://hunch-fpz3.onrender.com
 - No lobby, o código e a partilha ficam no topo; a seguir vêm os jogadores e «Pronto». Com «Perguntas do grupo» ligadas, o formulário vem antes do «Pronto». As definições ficam num resumo compacto: o anfitrião abre-as com um toque e quem entra só lê o resumo.
 - PostgreSQL é opcional: `pg`, migrações e seed em `server/src/db/`, `postgres:16` no CI. Com `DATABASE_URL`, o banco oficial é lido da base no arranque; se falhar ou não houver `DATABASE_URL`, usa `server/data/perguntas.json`.
 - No ecrã do apresentador, a pergunta e a resposta ficam inteiras. O lembrete e «Iniciar resposta» vêm logo a seguir, antes do tempo e das pistas.
-- Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas.
+- Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas. Se o aspeto mudar, atualiza também `docs/DESIGN_SYSTEM.md` e `docs/design-system/`.
 
 ## Comandos
 - `npm install`

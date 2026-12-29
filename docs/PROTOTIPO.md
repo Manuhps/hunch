@@ -1,30 +1,12 @@
 # Protótipo de alta fidelidade (guia para o Figma)
 
-Especificação para construir o protótipo do Hunch no Figma. Os tokens e os ecrãs descritos já existem na app (`client/src/tokens.css` e `client/src/components/`), exceto o que está marcado como **Planeado**. O protótipo no Figma ainda não foi feito.
+Especificação para construir o protótipo do Hunch no Figma. Os ecrãs descritos já existem na app (`client/src/components/`), exceto o que está marcado como **Planeado**. O protótipo no Figma ainda não foi feito.
 
 Formato base: telemóvel, 390 x 844 (iPhone), só modo escuro.
 
 ## 1. Identidade visual e tokens (Dark Mode Soft v2)
 
-| Papel | Token | Cor |
-| --- | --- | --- |
-| Fundo | `--color-bg` | `#222121` |
-| Superfície | `--color-surface` | `#2C2B2B` |
-| Superfície elevada | `--color-surface-high` | `#3A3939` |
-| Bloqueado | `--color-blocked` | `#333232` |
-| Títulos | `--color-heading` | `#E8E6E3` |
-| Texto | `--color-text` | `#C2C0BE` |
-| Texto secundário | | `#B0AEAC`, `#9C9A98` |
-| Contorno | `--color-outline` | `#6F6E6D` |
-| Tracejado | `--color-dash` | `#8A8987` |
-| Sombra | `--color-shadow` | `#121111` |
-| Linha separadora | `--color-rule` | `#454444` |
-| Ação principal (laranja) | `--color-primary` / sombra | `#E99449` / `#7E491B` |
-| Correta (verde) | `--color-ok` / sombra | `#70B15A` / `#3F6B31` |
-| Destaque (amarelo) | `--color-highlight` | `#E6CC41` |
-| Quem carregou primeiro (ciano) | `--color-first` | `#10B1E1` |
-
-O que **não** usar: vermelho (nem no botão de buzz nem em ações principais), roxo, gradientes, brilhos (glow), neon, glassmorphism, contornos creme ou brancos fortes, ícones emoji e fontes cursivas.
+As cores, a tipografia, os espaçamentos, os raios, o tamanho mínimo de toque e o que a app não usa estão em [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Os valores vêm de `client/src/tokens.css`. Este guia não os duplica.
 
 ## 2. Tipografia e logótipo
 
@@ -32,6 +14,7 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 - **Corpo:** Atkinson Hyperlegible (sem serifa, pensada para legibilidade).
 - **Logótipo:** "H" geométrico com um botão laranja na barra central. Na página inicial aparece só o símbolo.
 - **Favicon:** `client/public/favicon.svg` e ícone para iPhone `favicon-180.png` (180 px).
+- Tamanhos, pesos e amostras: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#tipografia).
 
 ## 3. Mapa de ecrãs e estados
 
@@ -88,7 +71,7 @@ Outro estado: [aviso «Errada»](screenshots/jogador-errada.png).
 
 ## 4. Microinterações e motion design (implementado)
 
-Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers-reduced-motion` ativo não há movimento.
+O detalhe das animações e da acessibilidade está em [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers-reduced-motion` ativo não há movimento.
 
 - Botão de buzz afunda e volta com efeito de mola; o evento é enviado no toque e a animação nunca o atrasa.
 - Pontos sobem a contar quando alguém acerta.
