@@ -1,7 +1,7 @@
 /**
  * Testes da interface do lobby no cliente:
  * - resumo compacto das definições;
- * - ordem do ecrã (código, jogadores, ações, formulário do grupo, definições);
+ * - ordem do ecrã (código, jogadores, formulário do grupo quando ligado, ações, definições);
  * - CSS morto dos baralhos (textarea e .btn--confirm) já não está no estilo.
  */
 import { test } from 'node:test';
@@ -12,7 +12,7 @@ import { lobbySettingsSummary } from '../../client/src/lobbySettings.js';
 const lobbyView = readFileSync(new URL('../../client/src/components/LobbyView.vue', import.meta.url), 'utf8');
 const styleCss = readFileSync(new URL('../../client/src/style.css', import.meta.url), 'utf8');
 
-test('lobbySettingsSummary: junta rondas, tema, dificuldade e perguntas do grupo numa linha', () => {
+test('lobbySettingsSummary: no estado inicial mostra só rondas e tema', () => {
   assert.equal(
     lobbySettingsSummary({
       totalRounds: 6,
@@ -22,11 +22,11 @@ test('lobbySettingsSummary: junta rondas, tema, dificuldade e perguntas do grupo
       difficultyLabel: 'Todas',
       customQuestionsEnabled: false,
     }),
-    '6 rondas · Geral · Todas · grupo desligado',
+    '6 rondas · Geral',
   );
 });
 
-test('lobbySettingsSummary: marca o tema já jogado e o modo de perguntas do grupo ligado', () => {
+test('lobbySettingsSummary: marca o tema jogado, a dificuldade filtrada e as perguntas do grupo ligadas', () => {
   assert.equal(
     lobbySettingsSummary({
       totalRounds: 12,
@@ -36,7 +36,7 @@ test('lobbySettingsSummary: marca o tema já jogado e o modo de perguntas do gru
       difficultyLabel: 'Fácil',
       customQuestionsEnabled: true,
     }),
-    '12 rondas · Ciência (jogado) · Fácil · grupo ligado',
+    '12 rondas · Ciência (jogado) · Dificuldade Fácil · Perguntas do grupo',
   );
 });
 
@@ -69,14 +69,15 @@ test('LobbyView: as definições são um resumo; o anfitrião abre-as e o convid
   assert.doesNotMatch(lobbyView, /theme-readonly/, 'os quatro blocos só de leitura do convidado devem ter saído');
 });
 
-test('LobbyView: com perguntas do grupo ligadas o formulário fica fora do painel de definições', () => {
+test('LobbyView: com perguntas do grupo ligadas o formulário vem antes do Pronto e fora das definições', () => {
   const formAt = lobbyView.indexOf('class="group-form"');
   const panelAt = lobbyView.indexOf('id="lobby-settings-panel"');
   const actionsAt = lobbyView.indexOf('class="lobby-actions"');
-  const hintAt = lobbyView.indexOf('Escreve a tua pergunta do grupo mais abaixo');
-  assert.ok(hintAt > 0 && hintAt < actionsAt, 'o aviso da pergunta do grupo deve aparecer antes das ações');
-  assert.ok(formAt > actionsAt, 'o formulário deve vir depois das ações principais');
-  assert.ok(panelAt > formAt, 'o formulário não pode ficar dentro das definições fechadas');
+  const playersAt = lobbyView.indexOf('>Jogadores<');
+  assert.ok(formAt > playersAt, 'o formulário deve vir depois da lista de jogadores');
+  assert.ok(actionsAt > formAt, 'o Pronto deve vir depois do formulário, para a pergunta ser escrita primeiro');
+  assert.ok(panelAt > actionsAt, 'o formulário não pode ficar dentro das definições fechadas');
+  assert.doesNotMatch(lobbyView, /Escreve a tua pergunta do grupo mais abaixo/);
   assert.match(lobbyView, /A tua pergunta/);
   assert.match(lobbyView, /KickButton/);
   assert.match(lobbyView, /Copiar link/);

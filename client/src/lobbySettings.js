@@ -4,7 +4,9 @@
  */
 
 /**
- * Monta uma linha com rondas, tema, dificuldade e perguntas do grupo.
+ * Monta o resumo: rondas e tema vêm sempre.
+ * A dificuldade só aparece quando não é «Todas», com a palavra Dificuldade.
+ * As perguntas do grupo só aparecem quando estão ligadas, escritas por extenso.
  * Se o tema atual já foi jogado nesta sala, acrescenta a marca «jogado».
  */
 export function lobbySettingsSummary({
@@ -15,10 +17,15 @@ export function lobbySettingsSummary({
   difficultyLabel,
   customQuestionsEnabled,
 } = {}) {
-  const rounds = `${totalRounds || 6} rondas`;
+  const parts = [`${totalRounds || 6} rondas`];
   const played = (playedThemes || []).includes(theme) ? ' (jogado)' : '';
-  const themeText = `${themeLabel || 'Geral'}${played}`;
+  parts.push(`${themeLabel || 'Geral'}${played}`);
   const difficulty = difficultyLabel || 'Todas';
-  const group = customQuestionsEnabled ? 'grupo ligado' : 'grupo desligado';
-  return `${rounds} · ${themeText} · ${difficulty} · ${group}`;
+  if (difficulty !== 'Todas') {
+    parts.push(`Dificuldade ${difficulty}`);
+  }
+  if (customQuestionsEnabled) {
+    parts.push('Perguntas do grupo');
+  }
+  return parts.join(' · ');
 }

@@ -127,7 +127,7 @@ Documentação detalhada:
 
 1. **Criar sala:** um jogador cria uma sala. A app gera um código curto (por exemplo `K7QM`) e um link para partilhar (`/?sala=K7QM`).
 2. **Entrar:** os outros abrem o link, leem o QR code do lobby (ou escrevem o código), põem o nome e entram. No lobby vê-se quem está ligado e cada um carrega em **Pronto**.
-3. **Lobby:** o código e a partilha ficam no topo; a seguir aparecem os jogadores e **Pronto**. As definições (rondas, tema, dificuldade e «Perguntas do grupo») ficam num resumo compacto. O anfitrião abre-as com um toque para as mudar; quem entra só lê o resumo. Com «Perguntas do grupo» ligadas, cada jogador escreve até 2 perguntas secretas no próprio lobby.
+3. **Lobby:** o código e a partilha ficam no topo; a seguir aparecem os jogadores e **Pronto**. As definições ficam num resumo compacto: rondas e tema vêm sempre; a dificuldade só aparece quando não é «Todas»; «Perguntas do grupo» só aparece quando está ligado. O anfitrião abre o resumo com um toque para mudar; quem entra só lê. Com «Perguntas do grupo» ligadas, o formulário para escrever a pergunta vem antes do **Pronto**.
 4. **Começar:** quem criou a sala (o anfitrião) começa a partida quando houver pelo menos 2 jogadores prontos (o apresentador e pelo menos 1 jogador).
 5. **Partida:** uma partida tem **6, 12 ou 18 rondas** (sugestão automática: 2 a 5 jogadores, 6; 6 a 10, 12; 11 a 16, 18; o anfitrião pode escolher outra) e cada ronda tem **uma pergunta**. Cabem no máximo 16 jogadores por sala.
 6. **Sorteio justo:** no início de cada ronda a app sorteia o apresentador entre os jogadores ligados que apresentaram menos vezes nessa partida e, havendo empate, evita repetir o da ronda anterior. Com 6 jogadores e 6 rondas, todos apresentam exatamente 1 vez.

@@ -1,7 +1,7 @@
 <!--
   Sala de espera: código e partilha no topo; a seguir jogadores e ações (Pronto, Começar partida).
   As definições ficam num resumo compacto. O anfitrião abre-as com um toque; quem entra só lê o resumo.
-  Com perguntas do grupo ligadas, o formulário fica visível fora das definições.
+  Com perguntas do grupo ligadas, o formulário vem antes do Pronto, para ninguém marcar presença antes de escrever.
 -->
 <script setup>
 import RulesLink from './RulesLink.vue';
@@ -129,27 +129,8 @@ async function copyLink() {
         <KickButton v-if="s.isHost && p.id !== s.you" :target-id="p.id" :name="p.name" />
       </li>
     </ul>
-    <!-- Em ecrãs baixos o formulário pode ficar abaixo da dobra; o aviso diz onde escrever. -->
-    <p v-if="s.customQuestionsEnabled" class="muted small center">Escreve a tua pergunta do grupo mais abaixo.</p>
 
-    <!-- Ações principais: o passo seguinte fica visível sem deslizar num grupo pequeno. -->
-    <div class="lobby-actions">
-      <p v-if="!me?.ready" class="muted small center">Carrega em Pronto quando estiveres preparado.</p>
-      <button class="btn" @click="actions.setReady(!me?.ready)">
-        {{ me?.ready ? 'Já não estou pronto' : 'Pronto' }}
-      </button>
-
-      <template v-if="s.isHost">
-        <button class="btn btn--primary" :disabled="!s.canStart" @click="actions.startMatch()">Começar partida</button>
-        <p v-if="!s.canStart" class="muted small center">
-          São precisos pelo menos {{ s.minPlayers }} jogadores prontos ({{ s.readyCount }}/{{ s.minPlayers }}).
-        </p>
-        <p v-else class="muted small center">{{ s.totalRounds }} rondas · 1 pergunta por ronda</p>
-      </template>
-      <p v-else class="muted small center">À espera que o anfitrião comece a partida.</p>
-    </div>
-
-    <!-- Perguntas do grupo: o formulário fica fora das definições, para ninguém ter de o procurar. -->
+    <!-- Com o modo ligado, escrever a pergunta vem antes do Pronto. Com o modo desligado este bloco não aparece. -->
     <template v-if="s.customQuestionsEnabled">
       <h3>A tua pergunta</h3>
       <p class="muted small">
@@ -190,6 +171,23 @@ async function copyLink() {
       </form>
       <p v-else class="muted small">Já escreveste {{ maxPerPlayer }} perguntas. Remove uma se quiseres trocar.</p>
     </template>
+
+    <!-- Ações principais: o passo seguinte fica visível sem deslizar num grupo pequeno, com as perguntas do grupo desligadas. -->
+    <div class="lobby-actions">
+      <p v-if="!me?.ready" class="muted small center">Carrega em Pronto quando estiveres preparado.</p>
+      <button class="btn" @click="actions.setReady(!me?.ready)">
+        {{ me?.ready ? 'Já não estou pronto' : 'Pronto' }}
+      </button>
+
+      <template v-if="s.isHost">
+        <button class="btn btn--primary" :disabled="!s.canStart" @click="actions.startMatch()">Começar partida</button>
+        <p v-if="!s.canStart" class="muted small center">
+          São precisos pelo menos {{ s.minPlayers }} jogadores prontos ({{ s.readyCount }}/{{ s.minPlayers }}).
+        </p>
+        <p v-else class="muted small center">{{ s.totalRounds }} rondas · 1 pergunta por ronda</p>
+      </template>
+      <p v-else class="muted small center">À espera que o anfitrião comece a partida.</p>
+    </div>
 
     <!-- Resumo compacto: o anfitrião abre as definições; quem entra só lê o que o anfitrião escolheu. -->
     <h3>Definições</h3>

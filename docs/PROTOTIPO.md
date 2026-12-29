@@ -50,8 +50,9 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 ![Sala de espera](screenshots/sala-de-espera.png)
 - Código da sala, **Copiar link** e **QR code** no topo.
 - Lista de jogadores com estado (À espera / Pronto), anfitrião e "Tu", logo a seguir ao código.
+- Com «Perguntas do grupo» ligadas, o formulário para escrever a pergunta vem antes do **Pronto**.
 - **Pronto** e, para o anfitrião, **Começar partida** (bloqueado até haver pelo menos 2 jogadores prontos).
-- Resumo compacto das definições. O anfitrião abre-o com um toque para escolher rondas (6, 12 ou 18), tema, dificuldade e «Perguntas do grupo». Quem entra só lê o resumo.
+- Resumo compacto das definições: rondas e tema sempre; dificuldade só quando não é «Todas»; «Perguntas do grupo» só quando está ligado. O anfitrião abre-o com um toque. Quem entra só lê o resumo.
 - Temas já jogados nesta sala marcados com «jogado».
 - Filtro de dificuldade: Todas, Fácil, Intermédia ou Difícil, se houver perguntas suficientes.
 - «Perguntas do grupo»: o anfitrião pode ligar o modo; cada jogador escreve até 2 perguntas secretas, com pistas opcionais, num formulário visível no lobby.
