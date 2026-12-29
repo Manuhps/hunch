@@ -101,4 +101,3 @@ Só CSS, curtas e interrompíveis, sem animações ao fazer scroll. Com `prefers
 - Som opcional com botão para ligar e desligar.
 - Desempate final quando há empate no 1.º lugar.
 - Domínio próprio.
-- Baralhos personalizados permanentes no PostgreSQL (o banco oficial já pode viver na base; as salas continuam em memória).
