@@ -167,7 +167,7 @@ O botão (`.buzzer`) é um círculo:
 | Primeiro | `--color-first` | Nenhum; sombra `--color-shadow` | És o primeiro! / Responde! |
 | Errada | `--color-blocked` | Tracejado | Errada / Os botões voltam a abrir |
 
-![Ecrã do jogador com o botão aberto, telemóvel](design-system/jogador-telemovel.png)
+![Ecrã de um jogador que não é anfitrião, com o botão de resposta aberto, telemóvel](design-system/jogador-telemovel.png)
 
 ![Ecrã do apresentador num telemóvel de 360 px](design-system/apresentador-telemovel.png)
 
