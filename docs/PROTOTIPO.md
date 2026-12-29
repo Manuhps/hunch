@@ -60,11 +60,10 @@ O que **não** usar: vermelho (nem no botão de buzz nem em ações principais),
 
 ### 3.4 Jogo: vista do apresentador
 ![Apresentador](screenshots/apresentador.png)
-- Tema e dificuldade, pergunta e resposta.
-- Barra de tempo de 20 blocos de 1 s com marcos P1, P2 e P3 (10, 15 e 20 s) e as pistas desbloqueadas.
-- Estados: à espera de **Iniciar resposta**; à espera de alguém carregar; jogador a responder (3 s); à espera da avaliação (sem limite); **Correta** / **Errada**; **Trocar pergunta**; **Fechar pergunta**; aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
-- Classificação no fundo do ecrã.
-- Lista de tentativas seguidas por jogador.
+- Tema e dificuldade, pergunta e resposta, sempre por inteiro.
+- Logo a seguir: lembrete «Lê a pergunta em voz alta antes de carregar.», **Iniciar resposta**, à espera de alguém carregar, jogador a responder (3 s), à espera da avaliação (sem limite), **Correta** / **Errada**, **Trocar pergunta**, **Fechar pergunta** e o aviso "<Nome>: Errada. Os botões voltam a abrir." durante 2 s.
+- Barra de tempo de 20 blocos de 1 s com marcos P1, P2 e P3 (10, 15 e 20 s) e as pistas: as bloqueadas numa linha compacta, as desbloqueadas a amarelo.
+- Lista de tentativas seguidas por jogador e classificação.
 
 ### 3.5 Jogo: vista do jogador
 ![Jogador](screenshots/jogador-primeiro.png)

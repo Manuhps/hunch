@@ -51,6 +51,7 @@ App publicada: https://hunch-fpz3.onrender.com
 - No lobby, o anfitrião pode ligar «Perguntas do grupo». Cada jogador escreve até 2 perguntas secretas, com pistas opcionais, e apresenta a ronda da sua pergunta. Ficam só na memória da sala.
 - No lobby, o código e a partilha ficam no topo; a seguir vêm os jogadores e «Pronto». Com «Perguntas do grupo» ligadas, o formulário vem antes do «Pronto». As definições ficam num resumo compacto: o anfitrião abre-as com um toque e quem entra só lê o resumo.
 - PostgreSQL é opcional: `pg`, migrações e seed em `server/src/db/`, `postgres:16` no CI. Com `DATABASE_URL`, o banco oficial é lido da base no arranque; se falhar ou não houver `DATABASE_URL`, usa `server/data/perguntas.json`.
+- No ecrã do apresentador, a pergunta e a resposta ficam inteiras. O lembrete e «Iniciar resposta» vêm logo a seguir, antes do tempo e das pistas.
 - Quando o ecrã muda, atualiza as capturas em `docs/screenshots/` e o README, para não ficarem imagens antigas.
 
 ## Comandos
