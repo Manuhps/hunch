@@ -193,6 +193,13 @@ input::placeholder { color: var(--color-text-3); }
 .hint__label { font-size: 11px; font-weight: var(--weight-bold); letter-spacing: 0.14em; text-transform: uppercase; }
 .hint--open { background: var(--color-highlight); color: var(--color-ink); font-weight: var(--weight-bold); }
 .hint--locked { background: var(--color-surface); border: 2px dashed var(--color-dash); color: var(--color-text-2); }
+/* Pistas ainda fechadas: uma linha, sem três caixas, para o tempo caber depois das ações. */
+.hints-locked { margin: 0; }
+/* Lembrete curto junto de «Iniciar resposta», para quem apresenta pela primeira vez. */
+.presenter-read { margin: 0; }
+/* Ações logo a seguir à pergunta e à resposta, antes do tempo e das pistas. */
+.presenter-actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.presenter-actions .btn--huge { min-height: 64px; }
 .ban-first { background: var(--color-first); color: var(--color-ink); border-radius: var(--radius-md); padding: 10px 12px; display: flex; align-items: center; gap: var(--space-2); }
 .attempts__row { display: inline-flex; align-items: center; gap: var(--space-2); }
 
