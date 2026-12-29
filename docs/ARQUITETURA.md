@@ -154,7 +154,7 @@ Os baralhos personalizados permanentes (API `/api/decks` e ecrã `/baralhos`) fo
 | `customQuestions.test.js` | Perguntas do grupo: limites, privacidade, mistura, autor apresentador e substituição |
 | `lobby-ui.test.js` | Ordem do lobby no telemóvel, resumo das definições e CSS morto dos baralhos |
 | `presenter-ui.test.js` | Ecrã do apresentador: «Iniciar resposta» e o lembrete logo a seguir à pergunta, antes do tempo e das pistas |
-| `design-system.test.js` | As cores documentadas em `docs/DESIGN_SYSTEM.md` coincidem com `client/src/tokens.css` |
+| `design-system.test.js` | Cada token da tabela de cores em `docs/DESIGN_SYSTEM.md` coincide com o hex da mesma linha e com `client/src/tokens.css` |
 | `db.test.js` | Migrações, importação e restrições do PostgreSQL (saltado sem `DATABASE_URL`) |
 | `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
 

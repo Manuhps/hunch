@@ -15,15 +15,15 @@ O Hunch joga-se no telemóvel, na mesma sala. O layout parte daí:
 - Em ecrãs com menos de 700 px de altura, as pastilhas do código no lobby passam de 2,4 rem para 2 rem.
 - A folha de pontos desliza na horizontal quando há 12 ou 18 rondas; a página em si não ganha scroll lateral.
 
-![Início num telemóvel de 360 px](design-system/inicio-telemovel.png)
+<img src="screenshots/inicio.png" width="220" alt="Início num telemóvel, com o campo do nome, Criar sala e Entrar">
 
-![Lobby do convidado num telemóvel de 360 px](design-system/lobby-telemovel.png)
+<img src="screenshots/sala-de-espera.png" width="220" alt="Sala de espera do anfitrião num telemóvel, com o código, os jogadores e o resumo das definições">
 
 ## Cores
 
 Cada cor abaixo é um token de `client/src/tokens.css`. O comentário desse ficheiro pede contraste de 4,5:1 ou mais no texto do corpo sobre as superfícies, e tinta escura (`--color-ink`) sobre os preenchimentos laranja, verde, ciano e amarelo.
 
-![Paleta Soft Dark v2 com o papel de cada cor](design-system/cores.png)
+<img src="design-system/cores.png" width="420" alt="Paleta Soft Dark v2 com o papel de cada cor">
 
 | Papel | Token | Cor | Onde aparece |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ O pop-up das regras usa `--color-shadow` com opacidade (`rgba(18, 17, 17, 0.88)`
 
 As fontes estão no próprio servidor, via `@fontsource`. Não há pedido a um CDN.
 
-![Amostras de Alfa Slab One e Atkinson Hyperlegible nos tamanhos da app](design-system/tipografia.png)
+<img src="design-system/tipografia.png" width="420" alt="Amostras de Alfa Slab One e Atkinson Hyperlegible nos tamanhos da app">
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ As imagens seguintes foram tiradas da app a correr em produção local, com Chro
 
 ### Botões
 
-![Botão principal, botão secundário desativado, Correta e Errada](design-system/botoes.png)
+<img src="design-system/botoes.png" width="420" alt="Botão principal, botão secundário, Correta e Errada">
 
 - **Principal** (`.btn--primary` / `.btn--accent`): fundo `--color-primary`, texto `--color-ink`, maiúsculas, setas laterais, sombra `--color-primary-shadow`. Ao carregar, desce 3 px.
 - **Secundário** (`.btn`): fundo `--color-surface-high`, contorno `--color-outline`, texto `--color-heading`. Desativado: fundo `--color-blocked`, texto `--color-text-3`.
@@ -111,19 +111,15 @@ As imagens seguintes foram tiradas da app a correr em produção local, com Chro
 - **Errada** (`.btn--bad`): fundo `--color-surface`, contorno tracejado, texto «Errada» riscado e um X. Nunca é preenchido e nunca é vermelho.
 - **Pequeno** (`.btn--small`): 44 px de altura, largura automática. Copiar link e QR code usam este tamanho.
 
-![Campos e botões no ecrã inicial](design-system/campos-e-botoes.png)
-
 ### Campos
 
-![Campo do nome com placeholder](design-system/campo.png)
+<img src="design-system/campo.png" width="320" alt="Campo do nome com placeholder">
 
 O `input` tem fundo `--color-surface`, contorno `--color-outline`, texto `--color-heading`, altura mínima 52 px e raio 12 px. O placeholder usa `--color-text-3`. O código da sala (`.code-input`) usa Alfa Slab One, amarelo, maiúsculas e `letter-spacing: 0.3em`. A etiqueta do campo (`.field`) fica em `--text-sm` e `--color-text-2`.
 
 ### Etiquetas
 
-![Lista de jogadores com as etiquetas Tu e À espera](design-system/etiquetas.png)
-
-![A mesma lista com a etiqueta Pronto](design-system/etiquetas-pronto.png)
+<img src="design-system/etiquetas.png" width="320" alt="Lista de jogadores com as etiquetas Tu e À espera">
 
 | Classe | Aspeto | Uso |
 | --- | --- | --- |
@@ -138,7 +134,7 @@ As etiquetas usam 11 px, maiúsculas e raio 6 px. Na lista de jogadores a etique
 
 ### Opções
 
-![Chips de rondas, tema e dificuldade no lobby](design-system/opcoes.png)
+<img src="design-system/opcoes.png" width="320" alt="Chips de rondas, tema e dificuldade no lobby">
 
 As opções do lobby são chips (`.theme-chip`): fundo `--color-surface`, contorno `--color-outline`, altura mínima 38 px. A opção ativa passa a `--color-highlight` com texto `--color-ink`. Sem perguntas suficientes, o chip fica visível, desativado e com opacidade 0,45. Os grupos usam `role="radiogroup"` e cada chip `role="radio"`.
 
@@ -146,9 +142,9 @@ O resumo das definições é uma linha única, com contorno, sem caixas interior
 
 ### Cartões
 
-![Cartão da pergunta com a aba Apresentador](design-system/cartao.png)
+<img src="design-system/cartao.png" width="320" alt="Cartão da pergunta com a aba Apresentador">
 
-![Cartão do código da sala](design-system/cartao-codigo.png)
+<img src="design-system/cartao-codigo.png" width="320" alt="Cartão do código da sala">
 
 O cartão (`.card`) assenta em `--color-surface` com raio 14 px. A aba (`.tab`) fica por cima, a amarelo, e o canto superior esquerdo do cartão fica reto. A pergunta usa `--text-lg` e `--color-heading`. A resposta vai numa etiqueta verde (`.answer__tag`).
 
@@ -156,7 +152,7 @@ Pistas abertas usam o cartão amarelo; pistas fechadas, no ecrã atual, resumem-
 
 ### Botão de resposta
 
-![Botão de resposta fechado, aberto, primeiro e Errada](design-system/botao-resposta.png)
+<img src="design-system/botao-resposta.png" width="420" alt="Botão de resposta fechado, aberto, primeiro e Errada">
 
 O botão (`.buzzer`) é um círculo:
 
@@ -167,9 +163,9 @@ O botão (`.buzzer`) é um círculo:
 | Primeiro | `--color-first` | Nenhum; sombra `--color-shadow` | És o primeiro! / Responde! |
 | Errada | `--color-blocked` | Tracejado | Errada / Os botões voltam a abrir |
 
-![Ecrã de um jogador que não é anfitrião, com o botão de resposta aberto, telemóvel](design-system/jogador-telemovel.png)
+<img src="screenshots/jogador-primeiro.png" width="220" alt="Ecrã do jogador num telemóvel, com o botão de resposta no estado primeiro">
 
-![Ecrã do apresentador num telemóvel de 360 px](design-system/apresentador-telemovel.png)
+<img src="screenshots/apresentador.png" width="220" alt="Ecrã do apresentador num telemóvel, com a pergunta, a resposta e Iniciar resposta">
 
 ## Animação
 

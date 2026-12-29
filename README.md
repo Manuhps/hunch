@@ -103,7 +103,7 @@ Também: [jogador com aviso «Errada»](docs/screenshots/jogador-errada.png) e [
 
 ## Design system
 
-![Resumo da paleta Soft Dark v2, do campo do nome, do botão Criar sala e do botão de resposta](docs/design-system/resumo.png)
+<img src="docs/design-system/resumo.png" width="420" alt="Resumo da paleta Soft Dark v2, do campo do nome, do botão Criar sala e do botão de resposta">
 
 O aspeto da app está descrito em [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md): cores e o papel de cada uma, tipografia, espaçamentos, componentes e o princípio de pensar primeiro em quem joga no telemóvel.
 
