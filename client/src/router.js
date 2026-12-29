@@ -2,12 +2,11 @@
  * Navegação simples com o histórico do browser (URLs reais como /regras), sem biblioteca extra.
  * /privacidade e /termos continuam a ser páginas próprias. /regras também abre em página inteira
  * quando se visita o endereço; na app, um clique simples em «Regras» abre um pop-up e não muda de página.
- * /baralhos é o ecrã para criar, editar e apagar baralhos personalizados.
  */
 import { ref } from 'vue';
 
 // Páginas com URL próprio, servidas pela app.
-export const INFO_PATHS = ['/regras', '/privacidade', '/termos', '/baralhos'];
+export const INFO_PATHS = ['/regras', '/privacidade', '/termos'];
 
 /** Caminho atual, normalizado sem barra final (exceto a raiz). */
 function currentPath() {
