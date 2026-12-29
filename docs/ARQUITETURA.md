@@ -152,10 +152,11 @@ Os baralhos personalizados permanentes (API `/api/decks` e ecrã `/baralhos`) fo
 | `features-v2.test.js`, `features-v3.test.js` | Funcionalidades novas: rondas, trocas, temas jogados, expulsar e outras |
 | `difficulty.test.js` | Filtro por dificuldade: escolha, limites de perguntas, reposição para Todas e validação |
 | `customQuestions.test.js` | Perguntas do grupo: limites, privacidade, mistura, autor apresentador e substituição |
+| `lobby-ui.test.js` | Ordem do lobby no telemóvel, resumo das definições e CSS morto dos baralhos |
 | `db.test.js` | Migrações, importação e restrições do PostgreSQL (saltado sem `DATABASE_URL`) |
 | `bankRepository.test.js` | Leitura do banco no PostgreSQL e alternativa para o JSON (saltado sem `DATABASE_URL`) |
 
-No total são 159 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
+No total são 165 testes. Os testes de PostgreSQL só correm quando `DATABASE_URL` está definida, como no CI com `postgres:16`.
 
 `npm run smoke` arranca o servidor com tempos encurtados e simula 4 telemóveis numa partida completa de 6 rondas com `socket.io-client`. O número de perguntas é lido do banco real (`loadBank()`), e o servidor do smoke corre com `DATABASE_URL` vazia para usar o JSON mesmo quando o ambiente tem PostgreSQL. Este teste falhava porque ainda esperava 241 perguntas (o banco tem 346) e uma partida de 5 rondas; passou a fazer parte do CI.
 

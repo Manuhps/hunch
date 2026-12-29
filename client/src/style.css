@@ -35,13 +35,12 @@ h3::after { content: ''; flex: 1; border-top: 2px dashed var(--color-rule); }
 .banner--error { background: var(--color-highlight); color: var(--color-ink); cursor: pointer; }
 
 .field { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-text-2); }
-input, textarea {
+input {
   font: inherit; font-size: var(--text-lg); color: var(--color-heading); width: 100%;
   min-height: var(--touch-target); padding: var(--space-3); border-radius: var(--radius-md);
   border: var(--border-width) solid var(--color-outline); background: var(--color-surface);
 }
-textarea { resize: vertical; min-height: 88px; line-height: 1.4; }
-input::placeholder, textarea::placeholder { color: var(--color-text-3); }
+input::placeholder { color: var(--color-text-3); }
 .code-input { text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-family: var(--font-display); color: var(--color-highlight); }
 
 /* Buttons: dark offset shadow of the same hue, arrow markers on the main action */
@@ -71,8 +70,6 @@ input::placeholder, textarea::placeholder { color: var(--color-text-3); }
 .btn--bad::before { content: 'X'; font-weight: var(--weight-bold); }
 .btn--bad span { text-decoration: line-through; }
 .btn--ghost { background: transparent; }
-/* Segundo passo da confirmação de apagar: destaque amarelo, sem vermelho. */
-.btn--confirm { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-ink); }
 .btn--small { min-height: 44px; width: auto; padding: var(--space-2) var(--space-4); font-size: var(--text-sm); align-self: center; }
 .btn--huge { min-height: 80px; font-size: var(--text-lg); }
 .row { display: flex; gap: var(--space-3); }
@@ -178,6 +175,8 @@ input::placeholder, textarea::placeholder { color: var(--color-text-3); }
 .who { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .who__name { font-weight: var(--weight-bold); display: flex; align-items: center; gap: 6px; word-break: break-word; }
 .who .tag, .list__item .tag { margin-left: 0; }
+/* A etiqueta de estado não encolhe: «À espera» fica numa linha, mesmo com Expulsar ao lado. */
+.list__item .tag { flex-shrink: 0; }
 .pips { display: inline-flex; gap: 6px; vertical-align: middle; }
 .pips i { width: 14px; height: 14px; display: inline-block; background: var(--color-text); }
 .pips i.used { background: transparent; border: 2px dashed var(--color-dash); }
@@ -374,13 +373,26 @@ body.rules-dialog-open { overflow: hidden; }
 .theme-chip--active .theme-chip__count {
   color: var(--color-ink); opacity: 0.75;
 }
-.theme-readonly {
-  display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
-  padding: var(--space-3); border-radius: var(--radius-md);
-  background: var(--color-surface); border: 1px solid var(--color-rule);
+/* Resumo compacto das definições: uma linha, sem caixas dentro de caixas. */
+.lobby-settings-toggle,
+.lobby-settings-summary {
+  display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: var(--space-2);
+  width: 100%; margin: 0; padding: var(--space-3);
+  border-radius: var(--radius-md); border: var(--border-width) solid var(--color-outline);
+  background: var(--color-surface); color: var(--color-heading); text-align: left;
+  font: inherit;
 }
-.theme-readonly__label {
-  font-weight: var(--weight-bold); color: var(--color-heading);
+.lobby-settings-toggle { cursor: pointer; min-height: var(--touch-target); }
+.lobby-settings-toggle__value,
+.lobby-settings-summary__value { flex: 1; min-width: 0; font-weight: var(--weight-bold); color: var(--color-heading); }
+.lobby-settings-toggle__action,
+.lobby-settings-summary .muted { flex: none; color: var(--color-text-2); font-size: var(--text-sm); font-weight: var(--weight-bold); white-space: nowrap; }
+.lobby-settings-panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.lobby-actions { display: flex; flex-direction: column; gap: var(--space-3); }
+/* Em ecrãs baixos o código encolhe um pouco, para o Pronto continuar a caber. */
+@media (max-height: 700px) {
+  .lobby .code-tile { width: 46px; height: 56px; font-size: 2rem; }
+  .lobby .tabwrap { margin-top: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .theme-chip { transition: none; }
