@@ -23,7 +23,7 @@ O Hunch joga-se no telemóvel, na mesma sala. O layout parte daí:
 
 Cada cor abaixo é um token de `client/src/tokens.css`. O comentário desse ficheiro pede contraste de 4,5:1 ou mais no texto do corpo sobre as superfícies, e tinta escura (`--color-ink`) sobre os preenchimentos laranja, verde, ciano e amarelo.
 
-<img src="design-system/cores.png" width="420" alt="Paleta Soft Dark v2 com o papel de cada cor">
+<img src="design-system/cores.png" alt="Paleta Soft Dark v2 com o papel de cada cor">
 
 | Papel | Token | Cor | Onde aparece |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ O pop-up das regras usa `--color-shadow` com opacidade (`rgba(18, 17, 17, 0.88)`
 
 As fontes estão no próprio servidor, via `@fontsource`. Não há pedido a um CDN.
 
-<img src="design-system/tipografia.png" width="420" alt="Amostras de Alfa Slab One e Atkinson Hyperlegible nos tamanhos da app">
+<img src="design-system/tipografia.png" alt="Amostras de Alfa Slab One e Atkinson Hyperlegible nos tamanhos da app">
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ As imagens seguintes foram tiradas da app a correr em produção local, com Chro
 
 ### Botões
 
-<img src="design-system/botoes.png" width="420" alt="Botão principal, botão secundário, Correta e Errada">
+<img src="design-system/botoes.png" alt="Botão principal, botão secundário desativado, Correta e Errada">
 
 - **Principal** (`.btn--primary` / `.btn--accent`): fundo `--color-primary`, texto `--color-ink`, maiúsculas, setas laterais, sombra `--color-primary-shadow`. Ao carregar, desce 3 px.
 - **Secundário** (`.btn`): fundo `--color-surface-high`, contorno `--color-outline`, texto `--color-heading`. Desativado: fundo `--color-blocked`, texto `--color-text-3`.
@@ -152,7 +152,7 @@ Pistas abertas usam o cartão amarelo; pistas fechadas, no ecrã atual, resumem-
 
 ### Botão de resposta
 
-<img src="design-system/botao-resposta.png" width="420" alt="Botão de resposta fechado, aberto, primeiro e Errada">
+<img src="design-system/botao-resposta.png" alt="Botão de resposta fechado, aberto, primeiro e Errada">
 
 O botão (`.buzzer`) é um círculo:
 
