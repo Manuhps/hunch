@@ -4,6 +4,7 @@
  * - o tempo e as pistas vêm depois das ações;
  * - Correta, Errada, Trocar e Fechar continuam no ecrã;
  * - o cartão da pergunta não corta o texto nem ganha scroll próprio;
+ * - o estilo morto .hint--locked já não está no CSS;
  * - o ecrã dos outros jogadores não ganha estes controlos.
  */
 import { test } from 'node:test';
@@ -51,6 +52,8 @@ test('PresenterView: a pergunta e a resposta ficam inteiras, sem scroll no cart�
   assert.match(presenterView, /class="hints-locked muted small"/);
   assert.match(presenterView, /P\{\{ slot \+ 1 \}\} aos \{\{ unlockAt\(slot\) \}\}/);
   assert.match(styleCss, /\.hints-locked\b/);
+  // As pistas fechadas passaram a uma linha compacta; o cartão .hint--locked já não é usado.
+  assert.doesNotMatch(styleCss, /\.hint--locked\b/);
   assert.match(styleCss, /\.presenter-read\b/);
   assert.match(styleCss, /\.presenter-actions\b/);
   assert.doesNotMatch(styleCss, /\.presenter \.card\s*\{[^}]*overflow-y:\s*auto/);
