@@ -192,7 +192,6 @@ input::placeholder { color: var(--color-text-3); }
 .hint { border-radius: var(--radius-md); padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
 .hint__label { font-size: 11px; font-weight: var(--weight-bold); letter-spacing: 0.14em; text-transform: uppercase; }
 .hint--open { background: var(--color-highlight); color: var(--color-ink); font-weight: var(--weight-bold); }
-.hint--locked { background: var(--color-surface); border: 2px dashed var(--color-dash); color: var(--color-text-2); }
 /* Pistas ainda fechadas: uma linha, sem três caixas, para o tempo caber depois das ações. */
 .hints-locked { margin: 0; }
 /* Lembrete curto junto de «Iniciar resposta», para quem apresenta pela primeira vez. */
