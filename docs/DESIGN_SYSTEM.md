@@ -1,6 +1,6 @@
 # Design system do Hunch
 
-Este documento descreve o aspeto que a app já tem. Não acrescenta regras novas. Os valores vêm de `client/src/tokens.css`, o uso vem de `client/src/style.css` e dos componentes em `client/src/components/`. O mapa de ecrãs continua em [PROTOTIPO.md](PROTOTIPO.md).
+Este documento descreve o aspeto que a app já tem. Os valores vêm de `client/src/tokens.css`, o uso vem de `client/src/style.css` e dos componentes em `client/src/components/`. O mapa de ecrãs continua em [PROTOTIPO.md](PROTOTIPO.md).
 
 A paleta chama-se Soft Dark v2: fundo carvão, texto claro, laranja na ação principal, verde na resposta correta, ciano em quem carregou primeiro e amarelo no destaque. Só existe modo escuro.
 
@@ -51,7 +51,7 @@ O pop-up das regras usa `--color-shadow` com opacidade (`rgba(18, 17, 17, 0.88)`
 
 ## Tipografia
 
-As fontes estão no próprio servidor, via `@fontsource`. Não há pedido a um CDN.
+As fontes estão no próprio servidor.
 
 <img src="design-system/tipografia.png" alt="Amostras de Alfa Slab One e Atkinson Hyperlegible nos tamanhos da app">
 
